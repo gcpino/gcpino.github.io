@@ -1384,6 +1384,7 @@
           <div class="filter-bar" role="tablist" aria-label="Filter projects">
             <button type="button" class="filter-btn active" data-filter="all">all</button>
             <button type="button" class="filter-btn" data-filter="c11">c11</button>
+            <button type="button" class="filter-btn" data-filter="rust">rust</button>
             <button type="button" class="filter-btn" data-filter="ml">physics &amp; ml</button>
           </div>
         </div>
@@ -1523,7 +1524,126 @@
             </div>
           </article>
 
-          <!-- 1. c-infer -->
+          <!-- 1. spsc -->
+          <article class="project-block" id="proj-spsc" data-category="rust">
+            <div class="project-title-row">
+              <h3>
+                <a href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">
+                  spsc
+                </a>
+              </h3>
+              <div class="project-meta-links">
+                <a href="https://github.com/gcpino/spsc" class="source-link" target="_blank" rel="noopener">
+                  Source <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <p class="project-lead">
+              A dependency-free, lock-free Single-Producer Single-Consumer (SPSC) ring buffer
+              implemented in Rust with zero dynamic allocation in the hot path. Uses monotonic
+              head and tail counters aligned to separate 64-byte cache lines, Acquire/Release atomic
+              ordering, power-of-two bitmask indexing, and cached peer indices to minimize atomic
+              loads across threads.
+            </p>
+
+            <table class="specs-table">
+              <tr>
+                <td>CORE CONSTRAINTS</td>
+                <td>Rust (zero dependencies) &middot; Zero allocation after creation &middot; 64-byte cache-line aligned &middot; Power-of-two bitmask</td>
+              </tr>
+              <tr>
+                <td>CONCURRENCY MODEL</td>
+                <td>Lock-free SPSC (one writer per index) &middot; Acquire/Release ordering &middot; Cached peer head/tail indices</td>
+              </tr>
+              <tr>
+                <td>VERIFICATION &amp; BENCH</td>
+                <td>2M-item two-thread stress test &middot; 498.1 Mops/s (2.01 ns/op) &middot; 8.8x vs std::sync::mpsc::sync_channel (5M ops)</td>
+              </tr>
+            </table>
+
+            <div class="diagram-box">
+              <div class="diagram-caption">
+                <span>Cache-Line-Aligned Lock-Free SPSC Dataflow <span class="scroll-hint" aria-hidden="true">swipe &rarr;</span></span>
+              </div>
+              <svg viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="spsc Architecture flow">
+                <defs>
+                  <marker id="arr-spsc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                    <polygon points="0 0, 7 2.5, 0 5" fill="#8a7e6b" />
+                  </marker>
+                  <marker id="arr-acc-spsc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                    <polygon points="0 0, 7 2.5, 0 5" fill="#b25d3b" />
+                  </marker>
+                </defs>
+
+                <!-- Zone 1 -->
+                <rect x="10" y="15" width="180" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
+                <text x="100" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">PRODUCER THREAD</text>
+                <rect x="25" y="45" width="150" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="100" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">try_push(val)</text>
+                <text x="100" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">cached_tail check</text>
+                <rect x="35" y="98" width="130" height="36" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="100" y="117" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">Release store(head)</text>
+                <line x1="100" y1="87" x2="100" y2="98" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-spsc)" />
+
+                <!-- Connector 1->2 -->
+                <line class="flow-line" x1="190" y1="116" x2="230" y2="116" stroke="#b25d3b" stroke-width="1.3" marker-end="url(#arr-acc-spsc)" />
+
+                <!-- Zone 2 -->
+                <rect x="235" y="15" width="315" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
+                <text x="392" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">LOCK-FREE RING BUFFER</text>
+
+                <rect class="svg-node svg-node-accent" x="250" y="45" width="135" height="92" rx="3" fill="#fbf0e8" stroke="#b25d3b" stroke-width="1.2" />
+                <text x="317" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">64B Aligned</text>
+                <text x="317" y="84" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8" font-weight="600" text-anchor="middle">head | pad | tail</text>
+                <text x="317" y="104" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">No false sharing</text>
+                <text x="317" y="118" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Zero locks / heap</text>
+
+                <line x1="385" y1="91" x2="405" y2="91" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-spsc)" />
+
+                <rect x="410" y="45" width="125" height="92" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="472" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Slot Array</text>
+                <text x="472" y="84" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">index &amp; mask</text>
+                <text x="472" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">2^N capacity</text>
+                <text x="472" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">Bounded O(1) ops</text>
+
+                <!-- Connector 2->3 -->
+                <line class="flow-line" x1="550" y1="91" x2="585" y2="91" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr-spsc)" />
+
+                <!-- Zone 3 -->
+                <rect x="590" y="15" width="160" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
+                <text x="670" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">CONSUMER &amp; BENCH</text>
+                <rect x="605" y="45" width="130" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="670" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">try_pop()</text>
+                <text x="670" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Acquire load(head)</text>
+                <rect class="svg-node svg-node-accent" x="605" y="98" width="130" height="36" rx="3" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.1" />
+                <text x="670" y="116" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">&check; 498.1 Mops/s</text>
+                <line x1="670" y1="87" x2="670" y2="98" stroke="#4f785e" stroke-width="1" marker-end="url(#arr-acc-spsc)" />
+              </svg>
+            </div>
+
+            <div class="output-panel">
+              <button type="button" class="out-toggle" aria-expanded="false">
+                <span class="out-chevron" aria-hidden="true">&#9656;</span>
+                <span class="out-label">View benchmark &amp; stress test</span>
+              </button>
+              <div class="pcard-output">
+                <div class="pcard-output-inner">
+                  <pre class="console">$ cargo run --release --example bench
+spsc benchmark (lower is better)
+5000000 items, capacity 1024, one producer, one consumer:
+spsc (try_push/try_pop)           2.01 ns/op    498.1 Mops/s
+mpsc::sync_channel (send/recv)    17.75 ns/op    56.3 Mops/s
+mpsc costs 8.8x what spsc does on this workload
+
+$ cargo test --release
+running stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. c-infer -->
           <article class="project-block" id="proj-cinfer" data-category="c11">
             <div class="project-title-row">
               <h3>
@@ -1947,6 +2067,12 @@ ALL TESTS PASSED (8/8)</pre>
           stats: "C11 · Zero-alloc Sans-IO · RFC 4303 / 7634 / 6479",
           url: "https://github.com/gcpino/c-esp",
         },
+        spsc: {
+          desc: "cache-line-aligned lock-free SPSC ring buffer in Rust",
+          body: "Dependency-free SPSC channel with zero allocation in the hot path, 64-byte cache-line alignment, Acquire/Release atomic ordering, and cached peer indices. Stress-tested with 2M items across 2 threads.",
+          stats: "Rust · Lock-free SPSC · 498.1 Mops/s (2.01 ns/op, 8.8x vs mpsc)",
+          url: "https://github.com/gcpino/spsc",
+        },
         "c-infer": {
           desc: "pure C11 zero-alloc neural network inference engine",
           body: "Executes pre-trained models with a strict pre-allocated memory footprint and layer-by-layer parity checks against PyTorch (Linear, Conv2D, MaxPool, Activations).",
@@ -2035,6 +2161,7 @@ ALL TESTS PASSED (8/8)</pre>
             break;
           case "ls":
             printLine("c-esp/         pure C11 zero-alloc Sans-IO IPsec ESP engine", "succ");
+            printLine("spsc/          lock-free cache-line-aligned Rust SPSC ring buffer", "succ");
             printLine("c-infer/       pure C11 zero-alloc neural inference engine", "succ");
             printLine("pinn/          physics-informed neural network (1D heat PDE)", "succ");
             break;
@@ -2062,6 +2189,7 @@ ALL TESTS PASSED (8/8)</pre>
             break;
           case "skills":
             printLine("C / C11       Bare-metal, Memory Arenas, Deterministic Execution", "info");
+            printLine("Rust          Lock-free SPSC, Acquire/Release Atomics, Cache Alignment", "info");
             printLine("IPsec / Crypto RFC 4303 ESP, RFC 7634 ChaCha20-Poly1305, RFC 6479", "info");
             printLine("ML / PINNs    PyTorch, PDE Autodiff, Scientific Computing", "info");
             printLine("Physics       Differential Equations, Mathematical Modeling", "info");
