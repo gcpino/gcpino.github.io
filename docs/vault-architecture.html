@@ -3,538 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vault Architecture — Guillermo Corpas</title>
-    <meta name="theme-color" content="#f7f4ea" />
+    <title>vault — Technical Note</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      :root {
-        --color-paper: #f7f4ea;
-        --color-paper-warm: #f1ebd9;
-        --color-surface: #fdfbf7;
-        --color-surface-raised: #ffffff;
-        --color-ink: #26221d;
-        --color-ink-light: #3f3930;
-        --color-muted: #6e6557;
-        --color-soft: #918878;
-        --color-accent: #b25d3b;
-        --color-accent-soft: rgba(178, 93, 59, 0.08);
-        --color-accent-wash: #f8ece5;
-        --color-accent-border: #deac98;
-        --color-sage: #4f785e;
-        --color-sage-wash: #eaf2ed;
-        --color-slate: #48697a;
-        --color-slate-wash: #e7eff3;
-        --color-rule: #dfd7c5;
-        --color-rule-solid: #c9bfab;
-        --color-rule-strong: #8a7e6b;
-        --container-max-width: 1080px;
-        --font-serif: "Instrument Serif", Georgia, serif;
-        --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
-        --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      @media (min-width: 1440px) {
-        :root {
-          --container-max-width: 1240px;
-        }
-        body { font-size: 16px; }
-      }
-
-      @media (min-width: 1920px) {
-        :root {
-          --container-max-width: 1400px;
-        }
-        body { font-size: 17px; }
-      }
-
-      @media (min-width: 2560px) {
-        :root {
-          --container-max-width: 1580px;
-        }
-        body { font-size: 18px; }
-      }
-
-      body {
-        font-family: var(--font-sans);
-        background-color: var(--color-paper);
-        background-image:
-          linear-gradient(to right, rgba(82, 70, 58, 0.035) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(82, 70, 58, 0.035) 1px, transparent 1px),
-          radial-gradient(ellipse 90% 60% at 50% -10%, rgba(240, 226, 206, 0.55), transparent 75%);
-        background-size: 32px 32px, 32px 32px, 100% 100%;
-        min-height: 100vh;
-        color: var(--color-ink-light);
-        line-height: 1.68;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      ::selection {
-        background: #edd8c8;
-        color: var(--color-ink);
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      :focus-visible {
-        outline: 1.5px solid var(--color-accent);
-        outline-offset: 3px;
-      }
-
-      nav {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: rgba(247, 244, 234, 0.88);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--color-rule-solid);
-      }
-
-      .nav-inner {
-        max-width: var(--container-max-width);
-        margin: 0 auto;
-        padding: 0.85rem 2rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .back-link {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--color-muted);
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        transition: color 0.2s ease;
-      }
-
-      .back-link:hover {
-        color: var(--color-ink);
-      }
-
-      .back-arrow {
-        display: inline-block;
-        transition: transform 0.2s var(--ease-out-expo);
-      }
-
-      .back-link:hover .back-arrow {
-        transform: translateX(-3px);
-      }
-
-      .repo-btn {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--color-ink);
-        background: var(--color-surface);
-        border: 1px solid var(--color-rule-solid);
-        padding: 0.35rem 0.75rem;
-        border-radius: 4px;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        transition:
-          color 0.2s ease,
-          border-color 0.2s ease,
-          background-color 0.2s ease,
-          transform 0.15s ease;
-      }
-
-      .repo-btn:hover {
-        color: var(--color-accent);
-        border-color: var(--color-accent);
-        background: var(--color-accent-wash);
-        transform: translateY(-1px);
-      }
-
-      .ext-arrow {
-        display: inline-block;
-        transition: transform 0.2s var(--ease-out-expo);
-      }
-
-      .repo-btn:hover .ext-arrow {
-        transform: translate(2px, -2px);
-      }
-
-      .container {
-        max-width: var(--container-max-width);
-        margin: 0 auto;
-        padding: 3.5rem 2rem 5rem;
-      }
-
-      @keyframes fade-up {
-        from {
-          opacity: 0;
-          transform: translateY(14px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .anim-fade {
-        opacity: 0;
-        animation: fade-up 0.7s var(--ease-out-expo) forwards;
-      }
-
-      .delay-1 { animation-delay: 0.05s; }
-      .delay-2 { animation-delay: 0.14s; }
-      .delay-3 { animation-delay: 0.22s; }
-
-      .header {
-        margin-bottom: 2.25rem;
-        border-bottom: 3px double var(--color-rule-solid);
-        padding-bottom: 1.5rem;
-      }
-
-      .header-eyebrow {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--color-slate);
-        margin-bottom: 0.5rem;
-      }
-
-      h1 {
-        font-family: var(--font-serif);
-        font-size: clamp(2.2rem, 3.5vw + 1rem, 3.2rem);
-        font-weight: 400;
-        letter-spacing: -0.02em;
-        line-height: 1.08;
-        color: var(--color-ink);
-        margin-bottom: 0.75rem;
-      }
-
-      .subtitle {
-        font-size: 1.05rem;
-        color: var(--color-muted);
-        max-width: 65ch;
-        line-height: 1.68;
-      }
-
-      .diagram-container {
-        background: #fbf9f4;
-        border: 1px solid var(--color-rule-solid);
-        border-radius: 6px;
-        padding: 1.5rem;
-        overflow-x: auto;
-        margin-bottom: 2.25rem;
-        position: relative;
-        box-shadow: 0 2px 8px rgba(80, 65, 45, 0.04);
-        transition:
-          border-color 0.25s var(--ease-out-expo),
-          box-shadow 0.25s var(--ease-out-expo);
-      }
-
-      .diagram-container:hover {
-        border-color: var(--color-rule-strong);
-        box-shadow: 0 6px 18px rgba(80, 65, 45, 0.07);
-      }
-
-      svg {
-        width: 100%;
-        min-width: 960px;
-        display: block;
-      }
-
-      @keyframes flow-dash {
-        to {
-          stroke-dashoffset: -16;
-        }
-      }
-
-      .flow-line {
-        stroke-dasharray: 5 3;
-        animation: flow-dash 1.3s linear infinite;
-      }
-
-      @media print {
-        .diagram-container {
-          overflow-x: visible;
-        }
-        svg {
-          min-width: 0;
-        }
-      }
-
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-        gap: 1.25rem;
-      }
-
-      .card {
-        background: var(--color-surface);
-        border: 1px solid var(--color-rule-solid);
-        border-top: 3px solid var(--color-slate);
-        border-radius: 4px;
-        padding: 1.4rem;
-        position: relative;
-        transition:
-          border-color 0.25s ease,
-          transform 0.2s var(--ease-out-expo),
-          box-shadow 0.2s ease;
-      }
-
-      .card:nth-child(2) {
-        border-top-color: var(--color-accent);
-      }
-
-      .card:nth-child(3) {
-        border-top-color: var(--color-sage);
-      }
-
-      .card:hover {
-        border-color: var(--color-rule-strong);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(80, 65, 45, 0.06);
-      }
-
-      .card-eyebrow {
-        font-family: var(--font-mono);
-        font-size: 0.68rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--color-muted);
-        margin-bottom: 0.4rem;
-      }
-
-      .card h3 {
-        font-family: var(--font-serif);
-        font-size: 1.45rem;
-        font-weight: 400;
-        color: var(--color-ink);
-        margin-bottom: 0.45rem;
-      }
-
-      .card p {
-        font-size: 0.92rem;
-        color: var(--color-muted);
-        line-height: 1.62;
-      }
-
-      @media (max-width: 640px) {
-        .nav-inner {
-          padding: 0.75rem 1rem;
-        }
-        .container {
-          padding: 2.25rem 1rem 3.5rem;
-        }
-        .header {
-          margin-bottom: 1.5rem;
-        }
-        .diagram-container {
-          padding: 0.75rem;
-          -webkit-overflow-scrolling: touch;
-        }
-        .cards {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-        }
-        .anim-fade {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../theme.js"></script>
   </head>
-  <body>
-    <nav>
-      <div class="nav-inner">
-        <a href="../index.html#proj-vault" class="back-link">
-          <span class="back-arrow" aria-hidden="true">&larr;</span>
-          <span>Back to Portfolio</span>
-        </a>
-        <a href="https://github.com/gcpino/vault" target="_blank" rel="noopener" class="repo-btn">
-          <span>github.com/gcpino/vault</span>
-          <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-        </a>
-      </div>
-    </nav>
 
-    <main class="container">
-      <div class="header anim-fade delay-1">
-        <p class="header-eyebrow">vault &middot; Architecture Specification</p>
-        <h1>Persistent C11 Key-Value Store</h1>
-        <p class="subtitle">
-          Event-driven Linux TCP server backed by an FNV-1a chained hash table, POSIX read-write
-          locks, append-only Write-Ahead Log (WAL) crash recovery, and point-in-time snapshots.
+  <body>
+    <main class="rfc">
+      <header class="rfc-meta" aria-label="Document metadata">
+        <span>Technical Note: vault</span>
+        <span class="right">G. Corpas<button type="button" id="theme-toggle" class="theme-btn">[dark]</button></span>
+        <span><a href="../index.html#proj-vault">&lt;- Portfolio</a></span>
+        <span class="right"><a href="https://github.com/gcpino/vault" target="_blank" rel="noopener">github.com/gcpino/vault</a></span>
+      </header>
+
+      <div class="rfc-title">
+        <h1>vault — Persistent C11 Key-Value Store</h1>
+        <div class="rfc-abstract-label">Abstract</div>
+        <p>
+          Compact persistent key-value store (~605 LOC) with a write-ahead log, snapshots,
+          read-write locks, and an edge-triggered Linux epoll TCP server.
         </p>
       </div>
 
-      <div class="diagram-container anim-fade delay-2">
-        <svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vault-title vault-desc">
-          <title id="vault-title">vault Architecture Diagram</title>
-          <desc id="vault-desc">Architecture showing TCP CLI clients connecting to an edge-triggered epoll event loop, protocol parser, pthread_rwlock-guarded FNV-1a hash table, and append-only WAL plus snapshot persistence.</desc>
-
-          <defs>
-            <pattern id="grid-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="0.8" fill="rgba(90,75,55,0.08)" />
-            </pattern>
-            <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#8a7e6b" />
-            </marker>
-            <marker id="arrow-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#48697a" />
-            </marker>
-            <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#b25d3b" />
-            </marker>
-          </defs>
-
-          <!-- Canvas Background -->
-          <rect width="100%" height="100%" fill="#faf7f0" />
-          <rect width="100%" height="100%" fill="url(#grid-dots)" />
-
-          <!-- Zone 1: Network & Protocol -->
-          <rect x="20" y="30" width="265" height="420" rx="6" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-          <rect x="36" y="23" width="160" height="15" rx="2" fill="#eae2ce" stroke="#d5cbba" stroke-width="0.7" />
-          <text x="116" y="34" fill="#6e6557" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.14em">1. EPOLL TCP FRONTEND</text>
-
-          <!-- Zone 2: Storage Engine -->
-          <rect x="315" y="30" width="365" height="420" rx="6" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-          <rect x="331" y="23" width="165" height="15" rx="2" fill="#eae2ce" stroke="#d5cbba" stroke-width="0.7" />
-          <text x="413" y="34" fill="#6e6557" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.14em">2. IN-MEMORY KV ENGINE</text>
-
-          <!-- Zone 3: Durability -->
-          <rect x="710" y="30" width="270" height="420" rx="6" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-          <rect x="726" y="23" width="165" height="15" rx="2" fill="#eae2ce" stroke="#d5cbba" stroke-width="0.7" />
-          <text x="808" y="34" fill="#6e6557" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.14em">3. WAL &amp; SNAPSHOTS</text>
-
-          <!-- Zone 1 Nodes -->
-          <rect x="48" y="75" width="210" height="68" rx="4" fill="#fcfbfa" stroke="#c9bfab" stroke-width="1" />
-          <text x="153" y="101" fill="#26221d" font-family="'Geist', sans-serif" font-size="12" font-weight="600" text-anchor="middle">TCP Clients / CLI</text>
-          <text x="153" y="119" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8.5" text-anchor="middle">SET &middot; GET &middot; DEL &middot; EXISTS &middot; KEYS</text>
-          <text x="153" y="133" fill="#918878" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">client_exec() &middot; default :9000</text>
-
-          <line x1="153" y1="143" x2="153" y2="188" stroke="#8a7e6b" stroke-width="1.2" marker-end="url(#arrow)" />
-
-          <rect x="48" y="188" width="210" height="84" rx="4" fill="#e7eff3" stroke="#48697a" stroke-width="1.2" />
-          <text x="153" y="214" fill="#26221d" font-family="'Geist', sans-serif" font-size="12" font-weight="600" text-anchor="middle">Linux epoll Event Loop</text>
-          <text x="153" y="232" fill="#48697a" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">EPOLLIN | EPOLLET</text>
-          <text x="153" y="248" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">O_NONBLOCK sockets &middot; 64 events</text>
-          <text x="153" y="262" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">MSG_NOSIGNAL responses</text>
-
-          <line x1="153" y1="272" x2="153" y2="318" stroke="#8a7e6b" stroke-width="1.2" marker-end="url(#arrow)" />
-
-          <rect x="48" y="318" width="210" height="82" rx="4" fill="#fcfbfa" stroke="#c9bfab" stroke-width="1" />
-          <text x="153" y="344" fill="#26221d" font-family="'Geist', sans-serif" font-size="12" font-weight="600" text-anchor="middle">Protocol Parser</text>
-          <text x="153" y="362" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">cmd_parse() &rarr; command_t</text>
-          <text x="153" y="378" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">Key &le; 256B &middot; Value &le; 64 KiB</text>
-          <text x="153" y="391" fill="#918878" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">Line-delimited text protocol</text>
-
-          <!-- Connector 1 -> 2 -->
-          <path class="flow-line" d="M 258,359 H 295 Q 302,359 302,340 V 140 Q 302,125 315,125 H 345" fill="none" stroke="#48697a" stroke-width="1.3" marker-end="url(#arrow-slate)" />
-
-          <!-- Zone 2 Nodes -->
-          <rect x="348" y="78" width="300" height="88" rx="4" fill="#fcfbfa" stroke="#c9bfab" stroke-width="1.1" />
-          <text x="498" y="104" fill="#26221d" font-family="'Geist', sans-serif" font-size="12" font-weight="600" text-anchor="middle">Concurrency Control</text>
-          <text x="498" y="122" fill="#48697a" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">pthread_rwlock_t</text>
-          <text x="498" y="139" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">rdlock: GET / EXISTS / KEYS / SNAPSHOT</text>
-          <text x="498" y="153" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">wrlock: SET / DEL mutations</text>
-
-          <line x1="498" y1="166" x2="498" y2="210" stroke="#8a7e6b" stroke-width="1.2" marker-end="url(#arrow)" />
-
-          <rect x="348" y="210" width="300" height="190" rx="4" fill="#fbf0e8" stroke="#b25d3b" stroke-width="1.2" />
-          <text x="498" y="236" fill="#26221d" font-family="'Geist', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">FNV-1a Chained Hash Table</text>
-          <text x="498" y="254" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">1024 buckets &middot; 64-bit FNV-1a offset basis</text>
-
-          <rect x="368" y="270" width="260" height="32" rx="3" fill="#fcfbfa" stroke="#deac98" />
-          <text x="498" y="290" fill="#26221d" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">bucket[0] &rarr; entry_t(k, v, len) &rarr; next</text>
-
-          <rect x="368" y="310" width="260" height="32" rx="3" fill="#fcfbfa" stroke="#deac98" />
-          <text x="498" y="330" fill="#26221d" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">bucket[h % 1024] &rarr; in-place update / insert</text>
-
-          <rect x="368" y="352" width="260" height="30" rx="3" fill="#f4ebd9" stroke="#d5cbba" />
-          <text x="498" y="371" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">O(1) avg lookup &middot; vault_open/close lifecycle</text>
-
-          <!-- Connector 2 -> 3 -->
-          <path class="flow-line" d="M 648,285 H 690 V 140 H 736" fill="none" stroke="#b25d3b" stroke-width="1.3" marker-end="url(#arrow-accent)" />
-          <path class="flow-line" d="M 648,340 H 736" fill="none" stroke="#8a7e6b" stroke-width="1.2" marker-end="url(#arrow)" />
-
-          <!-- Zone 3 Nodes -->
-          <rect x="738" y="80" width="214" height="110" rx="4" fill="#fcfbfa" stroke="#b25d3b" stroke-width="1.2" />
-          <text x="845" y="106" fill="#26221d" font-family="'Geist', sans-serif" font-size="12" font-weight="600" text-anchor="middle">Write-Ahead Log (WAL)</text>
-          <text x="845" y="124" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">O_WRONLY | O_APPEND</text>
-          <text x="845" y="144" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">SET &lt;len&gt; &lt;key&gt;\n&lt;val&gt;\n</text>
-          <text x="845" y="159" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">DEL 0 &lt;key&gt;\n\n</text>
-          <text x="845" y="177" fill="#918878" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Replayed automatically on open</text>
-
-          <line x1="845" y1="190" x2="845" y2="232" stroke="#8a7e6b" stroke-width="1.2" marker-end="url(#arrow)" />
-
-          <rect x="738" y="232" width="214" height="76" rx="4" fill="#fcfbfa" stroke="#c9bfab" stroke-width="1" />
-          <text x="845" y="258" fill="#26221d" font-family="'Geist', sans-serif" font-size="12" font-weight="600" text-anchor="middle">Point-in-Time Snapshots</text>
-          <text x="845" y="276" fill="#48697a" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">vault_snapshot() / load()</text>
-          <text x="845" y="293" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">Compact SET dump for fast boot</text>
-
-          <line x1="845" y1="308" x2="845" y2="338" stroke="#4f785e" stroke-width="1.2" marker-end="url(#arrow)" />
-
-          <rect x="738" y="338" width="214" height="72" rx="4" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.3" />
-          <text x="845" y="364" fill="#26221d" font-family="'Geist', sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">End-to-End TCP Verified</text>
-          <text x="845" y="382" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" text-anchor="middle">&check; SET / GET / EXISTS / DEL</text>
-          <text x="845" y="397" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8" text-anchor="middle">~605 LOC C11 &middot; -Wall -Wextra -Werror</text>
-        </svg>
-      </div>
-
-      <div class="cards anim-fade delay-3">
-        <div class="card">
-          <p class="card-eyebrow">Networking</p>
-          <h3>Edge-Triggered epoll Server</h3>
-          <p>
-            Uses Linux <code>epoll_create1</code> with non-blocking sockets and
-            <code>EPOLLET</code> to multiplex client connections over a compact line-delimited TCP
-            protocol, paired with a built-in CLI client in the same binary.
-          </p>
+      <section id="flow">
+        <div class="sec-head">
+          <h2>1. Request Flow<a class="pilcrow" href="#flow" aria-label="Link to section 1">&para;</a></h2>
         </div>
-        <div class="card">
-          <p class="card-eyebrow">Storage &amp; Concurrency</p>
-          <h3>FNV-1a Hash Table + RWLock</h3>
-          <p>
-            Keys are hashed via 64-bit FNV-1a into a 1024-bucket chained table protected by
-            <code>pthread_rwlock_t</code>, allowing concurrent readers for
-            <code>GET</code>/<code>EXISTS</code>/<code>KEYS</code> while serializing mutations.
-          </p>
+        <pre>TCP client (or built-in CLI)
+  -> epoll event loop (EPOLLET + O_NONBLOCK)
+  -> Line protocol: SET / GET / DEL / EXISTS / KEYS
+  -> pthread_rwlock_t (parallel reads, exclusive writes)
+  -> 1024-bucket FNV-1a chained hash table
+  -> Append-only WAL (O_APPEND) + point-in-time snapshots</pre>
+      </section>
+
+      <section id="design">
+        <div class="sec-head">
+          <h2>2. Design Notes<a class="pilcrow" href="#design" aria-label="Link to section 2">&para;</a></h2>
         </div>
-        <div class="card">
-          <p class="card-eyebrow">Durability</p>
-          <h3>WAL Replay &amp; Snapshots</h3>
-          <p>
-            Every <code>SET</code> and <code>DEL</code> appends a length-prefixed record to the
-            Write-Ahead Log for deterministic crash recovery on <code>vault_open</code>, alongside
-            <code>vault_snapshot</code> dumps for compacted restarts.
-          </p>
+        <ul class="rfc-list">
+          <li>
+            <strong>Non-blocking I/O:</strong> uses <code>epoll_create1</code> with edge-triggered
+            events (<code>EPOLLET</code>) to multiplex concurrent clients in one loop.
+          </li>
+          <li>
+            <strong>Concurrency:</strong> <code>pthread_rwlock_t</code> allows parallel
+            <code>GET</code>, <code>EXISTS</code>, and <code>KEYS</code> while serializing writes.
+          </li>
+          <li>
+            <strong>Durability:</strong> every <code>SET</code> and <code>DEL</code> appends a
+            length-prefixed WAL record for startup replay; snapshots compact state for fast reload.
+          </li>
+        </ul>
+      </section>
+
+      <section id="summary">
+        <div class="sec-head">
+          <h2>3. Summary<a class="pilcrow" href="#summary" aria-label="Link to section 3">&para;</a></h2>
         </div>
-      </div>
+        <dl class="facts">
+          <dt>Size</dt>
+          <dd>~605 LOC C11, compiled with -Wall -Wextra -Werror</dd>
+          <dt>Limits</dt>
+          <dd>256 B max key, 64 KB max value, 1024 hash buckets</dd>
+          <dt>Tests</dt>
+          <dd>End-to-end TCP integration test (SET, GET, EXISTS, DEL)</dd>
+        </dl>
+      </section>
+
+      <footer class="rfc-footer">
+        <span><a href="../index.html#proj-vault">&lt;- Back to Portfolio</a></span>
+        <span>gcpino.github.io</span>
+      </footer>
     </main>
   </body>
 </html>

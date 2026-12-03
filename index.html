@@ -2,2569 +2,357 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Guillermo Corpas : Systems &amp; Scientific Computing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guillermo Corpas — Systems &amp; Physics</title>
     <meta
       name="description"
-      content="Physicist and software engineer focused on low-level C11 systems, mathematical modeling, and physics-informed machine learning."
+      content="Physicist and software engineer working across systems programming, scientific computing, and machine learning."
     />
     <meta name="author" content="Guillermo Corpas" />
-    <meta name="theme-color" content="#f7f4ea" />
+    <meta name="theme-color" content="#ffffff" />
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Guillermo Corpas : Systems &amp; Scientific Computing" />
+    <meta property="og:title" content="Guillermo Corpas — Systems &amp; Physics" />
     <meta
       property="og:description"
-      content="Physicist and software engineer focused on low-level C11 systems, mathematical modeling, and physics-informed machine learning."
+      content="Physicist and software engineer working across systems programming, scientific computing, and machine learning."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gcpino.github.io" />
     <meta property="og:image" content="https://gcpino.github.io/og.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta name="twitter:image" content="https://gcpino.github.io/og.png?v=2" />
-
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Guillermo Corpas : Systems &amp; Scientific Computing" />
-    <meta
-      name="twitter:description"
-      content="Physicist and software engineer focused on low-level C11 systems, mathematical modeling, and physics-informed machine learning."
-    />
+    <meta name="twitter:image" content="https://gcpino.github.io/og.png?v=2" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-
-    <style>
-      :root {
-        /* Papyrus & Parchment Substrates */
-        --color-paper: #f7f4ea;
-        --color-paper-warm: #f1ebd9;
-        --color-surface: #fdfbf7;
-        --color-surface-raised: #ffffff;
-        --color-surface-sunken: #ede6d6;
-
-        /* Archival Inks */
-        --color-ink: #26221d;
-        --color-ink-light: #3f3930;
-        --color-muted: #6e6557;
-        --color-soft: #918878;
-
-        /* Technical Drafting Hairlines */
-        --color-rule: #dfd7c5;
-        --color-rule-solid: #c9bfab;
-        --color-rule-strong: #8a7e6b;
-
-        /* Archival Pastel Accents */
-        --color-accent: #b25d3b;             /* Pastel Terracotta / Sanguine */
-        --color-accent-soft: rgba(178, 93, 59, 0.08);
-        --color-accent-wash: #f8ece5;
-        --color-accent-border: #deac98;
-
-        --color-sage: #4f785e;               /* Pastel Sage / Lichen */
-        --color-sage-soft: rgba(79, 120, 94, 0.09);
-        --color-sage-wash: #eaf2ed;
-        --color-sage-border: #a8c4b2;
-
-        --color-slate: #48697a;              /* Pastel Blueprint Slate */
-        --color-slate-soft: rgba(72, 105, 122, 0.09);
-        --color-slate-wash: #e7eff3;
-        --color-slate-border: #a4becc;
-
-        --color-ochre: #9e7534;              /* Pastel Amber Ochre */
-        --color-ochre-soft: rgba(158, 117, 52, 0.08);
-
-        /* Layout & Container Dynamics */
-        --container-max-width: 860px;
-        --content-padding: 1.5rem;
-
-        /* Typography */
-        --font-serif: "Instrument Serif", Georgia, Cambria, serif;
-        --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
-        --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      /* Ultrawide Scale Tier 1: 1440px - 1919px */
-      @media (min-width: 1440px) {
-        :root {
-          --container-max-width: 1080px;
-          --content-padding: 2.25rem;
-        }
-        body {
-          font-size: 16px;
-        }
-      }
-
-      /* Ultrawide Scale Tier 2: 1920px - 2559px */
-      @media (min-width: 1920px) {
-        :root {
-          --container-max-width: 1260px;
-          --content-padding: 2.75rem;
-        }
-        body {
-          font-size: 17px;
-        }
-      }
-
-      /* Ultrawide Scale Tier 3: 2560px+ (3440x1440 Ultrawide / 4K / 5K) */
-      @media (min-width: 2560px) {
-        :root {
-          --container-max-width: 1440px;
-          --content-padding: 3.5rem;
-        }
-        body {
-          font-size: 18px;
-        }
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        text-size-adjust: 100%;
-        -webkit-text-size-adjust: 100%;
-      }
-
-      body {
-        font-family: var(--font-sans);
-        background-color: var(--color-paper);
-        background-image:
-          linear-gradient(to right, rgba(82, 70, 58, 0.035) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(82, 70, 58, 0.035) 1px, transparent 1px),
-          radial-gradient(ellipse 90% 60% at 50% -10%, rgba(240, 226, 206, 0.55), transparent 75%),
-          radial-gradient(ellipse 70% 50% at 85% 95%, rgba(235, 219, 195, 0.35), transparent 60%);
-        background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
-        background-attachment: scroll;
-        color: var(--color-ink-light);
-        line-height: 1.68;
-        font-size: 15px;
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
-      }
-
-      ::selection {
-        background: #edd8c8;
-        color: var(--color-ink);
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      :focus-visible {
-        outline: 1.5px solid var(--color-accent);
-        outline-offset: 3px;
-      }
-
-      /* Folio Banner */
-      .manual-folio-bar {
-        border-bottom: 1px solid var(--color-rule);
-        background: rgba(241, 235, 217, 0.65);
-        font-family: var(--font-mono);
-        font-size: 0.68rem;
-        color: var(--color-muted);
-        letter-spacing: 0.04em;
-      }
-
-      .folio-inner {
-        max-width: var(--container-max-width);
-        margin: 0 auto;
-        padding: 0.35rem var(--content-padding);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .folio-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        color: var(--color-sage);
-        font-weight: 500;
-      }
-
-      .status-pip {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--color-sage);
-        display: inline-block;
-      }
-
-      /* Navigation */
-      nav {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: rgba(247, 244, 234, 0.92);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--color-rule-solid);
-        transition: border-color 0.25s var(--ease-out-expo);
-      }
-
-      .nav-inner {
-        max-width: var(--container-max-width);
-        margin: 0 auto;
-        padding: 0.85rem var(--content-padding);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .logo {
-        font-family: var(--font-mono);
-        font-weight: 500;
-        font-size: 0.88rem;
-        letter-spacing: -0.01em;
-        color: var(--color-ink);
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        transition: color 0.2s ease;
-      }
-
-      .logo-mark {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 18px;
-        height: 18px;
-        border: 1px solid var(--color-accent-border);
-        background: var(--color-accent-wash);
-        color: var(--color-accent);
-        font-size: 0.72rem;
-        font-family: var(--font-mono);
-        border-radius: 3px;
-        line-height: 1;
-      }
-
-      .logo-name-short {
-        display: none;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 1.4rem;
-        list-style: none;
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--color-muted);
-      }
-
-      .nav-links a {
-        position: relative;
-        padding: 0.2rem 0;
-        transition: color 0.2s ease;
-      }
-
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -2px;
-        width: 100%;
-        height: 1.5px;
-        background: var(--color-accent);
-        transform: scaleX(0);
-        transform-origin: right;
-        transition: transform 0.25s var(--ease-out-expo);
-      }
-
-      .nav-links a:hover {
-        color: var(--color-ink);
-      }
-
-      .nav-links a:hover::after {
-        transform: scaleX(1);
-        transform-origin: left;
-      }
-
-      .term-trigger {
-        background: var(--color-surface);
-        border: 1px solid var(--color-rule-solid);
-        color: var(--color-muted);
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        padding: 0.25rem 0.6rem;
-        border-radius: 4px;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        transition:
-          border-color 0.2s ease,
-          color 0.2s ease,
-          background-color 0.2s ease,
-          transform 0.15s ease;
-      }
-
-      .term-trigger:hover {
-        color: var(--color-ink);
-        border-color: var(--color-accent);
-        background: var(--color-accent-wash);
-        transform: translateY(-1px);
-      }
-
-      /* Main Container */
-      .container {
-        max-width: var(--container-max-width);
-        margin: 0 auto;
-        padding: 0 var(--content-padding) 5rem;
-      }
-
-      /* Animations */
-      @keyframes fade-up {
-        from {
-          opacity: 0;
-          transform: translateY(12px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .hero-animate {
-        opacity: 0;
-        animation: fade-up 0.65s var(--ease-out-expo) forwards;
-      }
-
-      .hero-delay-1 { animation-delay: 0.05s; }
-      .hero-delay-2 { animation-delay: 0.14s; }
-      .hero-delay-3 { animation-delay: 0.22s; }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(14px);
-        transition:
-          opacity 0.6s var(--ease-out-expo),
-          transform 0.6s var(--ease-out-expo);
-      }
-
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* Hero Section (Debloated & Minimal) */
-      .hero {
-        padding: 4.75rem 0 3.25rem;
-        border-bottom: 1px solid var(--color-rule);
-        position: relative;
-      }
-
-      .hero h1 {
-        font-family: var(--font-serif);
-        font-size: clamp(2.8rem, 5.5vw + 1rem, 4.4rem);
-        font-weight: 400;
-        letter-spacing: -0.02em;
-        line-height: 1.05;
-        margin-bottom: 1.15rem;
-        color: var(--color-ink);
-      }
-
-      .hero-statement {
-        font-size: 1.14rem;
-        color: var(--color-muted);
-        line-height: 1.72;
-        max-width: 62ch;
-        margin-bottom: 2rem;
-      }
-
-      .hero-statement strong {
-        color: var(--color-ink);
-        font-weight: 500;
-      }
-
-      .hero-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.85rem;
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-      }
-
-      .hero-links a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        color: var(--color-ink);
-        background: var(--color-surface);
-        border: 1px solid var(--color-rule-solid);
-        padding: 0.4rem 0.85rem;
-        border-radius: 4px;
-        box-shadow: 0 1px 2px rgba(80, 65, 45, 0.04);
-        transition:
-          border-color 0.2s ease,
-          background-color 0.2s ease,
-          color 0.2s ease,
-          transform 0.15s ease;
-      }
-
-      .hero-links a:hover {
-        color: var(--color-accent);
-        border-color: var(--color-accent);
-        background: var(--color-accent-wash);
-        transform: translateY(-1px);
-      }
-
-      .ext-arrow {
-        display: inline-block;
-        transition: transform 0.2s var(--ease-out-expo);
-      }
-
-      a:hover .ext-arrow {
-        transform: translate(2px, -2px);
-      }
-
-      /* Sections */
-      section {
-        padding: 3.75rem 0;
-        border-bottom: 1px solid var(--color-rule);
-      }
-
-      section:last-of-type {
-        border-bottom: none;
-      }
-
-      .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1rem;
-        margin-bottom: 2rem;
-        padding-bottom: 0.65rem;
-        border-bottom: 1px solid var(--color-rule);
-      }
-
-      h2 {
-        font-family: var(--font-serif);
-        font-size: 2.1rem;
-        font-weight: 400;
-        letter-spacing: -0.015em;
-        color: var(--color-ink);
-        line-height: 1.1;
-      }
-
-      /* Filter Bar */
-      .filter-bar {
-        display: flex;
-        gap: 0.3rem;
-        background: var(--color-paper-warm);
-        border: 1px solid var(--color-rule-solid);
-        border-radius: 5px;
-        padding: 0.2rem;
-      }
-
-      .filter-btn {
-        background: transparent;
-        border: none;
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--color-muted);
-        padding: 0.28rem 0.7rem;
-        border-radius: 3px;
-        cursor: pointer;
-        transition:
-          color 0.18s ease,
-          background-color 0.18s ease;
-      }
-
-      .filter-btn:hover {
-        color: var(--color-ink);
-      }
-
-      .filter-btn.active {
-        color: var(--color-ink);
-        background: var(--color-surface);
-        box-shadow: 0 1px 2px rgba(80, 65, 45, 0.08);
-        border: 1px solid var(--color-rule);
-        font-weight: 500;
-      }
-
-      /* Project Cards (Debloated & Clean) */
-      .projects-wrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 2.25rem;
-      }
-
-      .project-block {
-        display: flex;
-        flex-direction: column;
-        gap: 1.35rem;
-        background: var(--color-surface);
-        border: 1px solid var(--color-rule-solid);
-        border-radius: 6px;
-        padding: 1.85rem;
-        position: relative;
-        box-shadow: 0 2px 6px rgba(90, 75, 55, 0.03);
-        transition:
-          border-color 0.25s var(--ease-out-expo),
-          box-shadow 0.25s var(--ease-out-expo);
-      }
-
-      .project-block:hover {
-        border-color: var(--color-rule-strong);
-        box-shadow: 0 5px 16px rgba(80, 65, 45, 0.06);
-      }
-
-      .project-title-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        flex-wrap: wrap;
-        gap: 0.85rem;
-      }
-
-      .project-title-group {
-        display: flex;
-        align-items: baseline;
-        gap: 0.85rem;
-        flex-wrap: wrap;
-      }
-
-      .project-title-row h3 {
-        font-family: var(--font-serif);
-        font-size: 1.95rem;
-        font-weight: 400;
-        letter-spacing: -0.01em;
-        color: var(--color-ink);
-      }
-
-      .project-title-row h3 a {
-        transition: color 0.2s ease;
-      }
-
-      .project-title-row h3 a:hover {
-        color: var(--color-accent);
-      }
-
-
-      .project-meta-links {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-      }
-
-      .doc-link {
-        color: var(--color-accent);
-        border-bottom: 1px dashed var(--color-accent-border);
-        padding-bottom: 1px;
-        transition: border-color 0.2s ease, color 0.2s ease;
-      }
-
-      .doc-link:hover {
-        border-bottom-style: solid;
-        border-color: var(--color-accent);
-      }
-
-      .source-link {
-        color: var(--color-muted);
-        transition: color 0.2s ease;
-      }
-
-      .source-link:hover {
-        color: var(--color-ink);
-      }
-
-      .project-lead {
-        font-size: 0.98rem;
-        color: var(--color-ink-light);
-        line-height: 1.72;
-      }
-
-      .project-lead code {
-        font-family: var(--font-mono);
-        font-size: 0.86em;
-        color: var(--color-accent);
-        background: var(--color-paper-warm);
-        border: 1px solid var(--color-rule);
-        padding: 0.1rem 0.35rem;
-        border-radius: 3px;
-      }
-
-      /* Specifications Table */
-      .specs-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.82rem;
-        margin: 0.15rem 0;
-        border: 1px solid var(--color-rule);
-        background: var(--color-surface);
-      }
-
-      .specs-table tr {
-        border-bottom: 1px solid var(--color-rule);
-        transition: background-color 0.18s ease;
-      }
-
-      .specs-table tr:last-child {
-        border-bottom: none;
-      }
-
-      .specs-table tr:hover {
-        background-color: rgba(241, 235, 217, 0.4);
-      }
-
-      .specs-table td {
-        padding: 0.65rem 0.85rem;
-        vertical-align: top;
-      }
-
-      .specs-table td:first-child {
-        font-family: var(--font-mono);
-        color: var(--color-muted);
-        background: rgba(241, 235, 217, 0.3);
-        width: 28%;
-        font-size: 0.72rem;
-        letter-spacing: 0.04em;
-        border-right: 1px solid var(--color-rule);
-      }
-
-      .specs-table td:last-child {
-        color: var(--color-ink);
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-      }
-
-      /* Architecture Schematic Box */
-      .diagram-box {
-        background: #fbf9f4;
-        border: 1px solid var(--color-rule-solid);
-        border-radius: 5px;
-        padding: 1.15rem;
-        overflow-x: auto;
-        position: relative;
-        transition: border-color 0.25s ease;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .diagram-box:hover {
-        border-color: var(--color-rule-strong);
-      }
-
-      .diagram-caption {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--color-muted);
-        letter-spacing: 0.05em;
-        margin-bottom: 0.85rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid var(--color-rule);
-        padding-bottom: 0.4rem;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-      }
-
-      .scroll-hint {
-        display: none;
-      }
-
-      .diagram-caption a {
-        color: var(--color-accent);
-        letter-spacing: 0;
-      }
-
-      .diagram-box svg {
-        display: block;
-        width: 100%;
-        min-width: 680px;
-        height: auto;
-      }
-
-      @media (min-width: 1200px) {
-        .diagram-box svg {
-          min-width: unset;
-        }
-      }
-
-      @keyframes flow-dash {
-        to {
-          stroke-dashoffset: -16;
-        }
-      }
-
-      .flow-line {
-        stroke-dasharray: 5 3;
-        animation: flow-dash 1.3s linear infinite;
-      }
-
-      /* Collapsible Drawer */
-      .output-panel {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .out-toggle {
-        align-self: flex-start;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        background: var(--color-paper-warm);
-        border: 1px solid var(--color-rule-solid);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--color-ink-light);
-        padding: 0.35rem 0.75rem;
-        border-radius: 4px;
-        cursor: pointer;
-        transition:
-          color 0.2s ease,
-          border-color 0.2s ease,
-          background-color 0.2s ease;
-      }
-
-      .out-toggle:hover {
-        color: var(--color-ink);
-        border-color: var(--color-accent);
-        background: var(--color-accent-wash);
-      }
-
-      .out-chevron {
-        display: inline-block;
-        font-size: 0.68rem;
-        transition: transform 0.25s var(--ease-out-expo);
-      }
-
-      .out-toggle[aria-expanded="true"] .out-chevron {
-        transform: rotate(90deg);
-        color: var(--color-accent);
-      }
-
-      .pcard-output {
-        display: grid;
-        grid-template-rows: 0fr;
-        opacity: 0;
-        transition:
-          grid-template-rows 0.35s var(--ease-out-expo),
-          opacity 0.25s ease,
-          margin-top 0.25s var(--ease-out-expo);
-        margin-top: 0;
-      }
-
-      .pcard-output.open {
-        grid-template-rows: 1fr;
-        opacity: 1;
-        margin-top: 0.85rem;
-      }
-
-      .pcard-output-inner {
-        overflow: hidden;
-      }
-
-      pre.console {
-        background: #f1ebd9;
-        border: 1px solid var(--color-rule-solid);
-        border-radius: 4px;
-        padding: 1.1rem;
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        line-height: 1.68;
-        color: #2e353f;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .plot-image-wrapper {
-        border: 1px solid var(--color-rule-solid);
-        border-radius: 5px;
-        overflow: hidden;
-        background: #ffffff;
-      }
-
-      .plot-image-wrapper img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      .plot-legend {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        color: var(--color-muted);
-        text-align: center;
-        padding: 0.6rem 0.85rem;
-        background: var(--color-paper-warm);
-        border-top: 1px solid var(--color-rule);
-      }
-
-      /* About Section */
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      @media (min-width: 1440px) {
-        .about-grid {
-          grid-template-columns: 1.15fr 1fr;
-          gap: 2.75rem;
-          align-items: start;
-        }
-        .pillars-row {
-          grid-template-columns: 1fr !important;
-          gap: 1rem !important;
-          margin-top: 0 !important;
-        }
-      }
-
-      .about-prose {
-        display: flex;
-        flex-direction: column;
-        gap: 1.15rem;
-        font-size: 1.02rem;
-        line-height: 1.76;
-        color: var(--color-ink-light);
-      }
-
-      .about-prose p strong {
-        color: var(--color-ink);
-        font-weight: 500;
-      }
-
-      .pillars-row {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 1.15rem;
-        margin-top: 0.5rem;
-      }
-
-      /* Debloated Pillar Cards */
-      .pillar-card {
-        background: var(--color-surface);
-        border: 1px solid var(--color-rule-solid);
-        border-left: 3px solid var(--color-accent);
-        border-radius: 4px;
-        padding: 1.15rem 1.25rem;
-        transition:
-          border-color 0.25s ease,
-          transform 0.2s var(--ease-out-expo),
-          box-shadow 0.2s ease;
-      }
-
-      .pillar-card.pillar-slate {
-        border-left-color: var(--color-slate);
-      }
-
-      .pillar-card.pillar-sage {
-        border-left-color: var(--color-sage);
-      }
-
-      .pillar-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(80, 65, 45, 0.06);
-      }
-
-      .pillar-title {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: var(--color-ink);
-        margin-bottom: 0.35rem;
-      }
-
-      .pillar-desc {
-        font-size: 0.86rem;
-        color: var(--color-muted);
-        line-height: 1.58;
-      }
-
-      /* Contact Section */
-      .contact-strip {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-        background: var(--color-surface);
-        border: 1px solid var(--color-rule-solid);
-        border-radius: 6px;
-        padding: 1.65rem 1.85rem;
-      }
-
-      .contact-strip a.email {
-        font-family: var(--font-mono);
-        font-size: 1.02rem;
-        color: var(--color-ink);
-        border-bottom: 1px dashed var(--color-rule-strong);
-        padding-bottom: 2px;
-        transition: color 0.2s ease, border-color 0.2s ease;
-      }
-
-      .contact-strip a.email:hover {
-        color: var(--color-accent);
-        border-color: var(--color-accent);
-        border-bottom-style: solid;
-      }
-
-      .social-row {
-        display: flex;
-        gap: 1.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.82rem;
-        color: var(--color-muted);
-      }
-
-      .social-row a {
-        transition: color 0.2s ease;
-      }
-
-      .social-row a:hover {
-        color: var(--color-ink);
-      }
-
-      /* Colophon Footer */
-      footer {
-        padding-top: 3.5rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1rem;
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--color-soft);
-        border-top: 1px solid var(--color-rule);
-        margin-top: 2rem;
-      }
-
-      .footer-hint {
-        cursor: pointer;
-        padding: 0.25rem 0.55rem;
-        border-radius: 3px;
-        background: var(--color-paper-warm);
-        border: 1px solid var(--color-rule);
-        transition: color 0.2s ease, border-color 0.2s ease;
-      }
-
-      .footer-hint:hover {
-        color: var(--color-ink);
-        border-color: var(--color-accent);
-      }
-
-      /* Terminal Overlay */
-      #terminal-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        background: rgba(38, 34, 29, 0.55);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 1rem;
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition:
-          opacity 0.22s var(--ease-out-expo),
-          visibility 0.22s var(--ease-out-expo);
-      }
-
-      #terminal-overlay.active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-      }
-
-      .terminal-window {
-        background: #f7f3e8;
-        border: 1.5px solid var(--color-rule-strong);
-        border-radius: 6px;
-        width: 100%;
-        max-width: 660px;
-        overflow: hidden;
-        box-shadow: 0 16px 45px rgba(50, 42, 32, 0.22);
-        transform: scale(0.97) translateY(6px);
-        transition: transform 0.25s var(--ease-out-expo);
-      }
-
-      #terminal-overlay.active .terminal-window {
-        transform: scale(1) translateY(0);
-      }
-
-      .terminal-header {
-        background: #eae2ce;
-        padding: 0.65rem 1rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid var(--color-rule-solid);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--color-ink-light);
-        font-weight: 500;
-      }
-
-      .terminal-close {
-        background: none;
-        border: none;
-        font-family: var(--font-mono);
-        color: var(--color-muted);
-        cursor: pointer;
-        padding: 0.2rem 0.5rem;
-        border-radius: 3px;
-        transition: color 0.15s ease, background 0.15s ease;
-      }
-
-      .terminal-close:hover {
-        color: var(--color-accent);
-        background: rgba(178, 93, 59, 0.08);
-      }
-
-      .terminal-body {
-        padding: 1.25rem;
-        font-family: var(--font-mono);
-        font-size: 0.82rem;
-        min-height: 260px;
-        max-height: 380px;
-        overflow-y: auto;
-        color: var(--color-ink);
-        line-height: 1.62;
-        background: #fbf9f2;
-      }
-
-      .terminal-line {
-        margin-bottom: 0.35rem;
-      }
-
-      .terminal-prompt {
-        color: var(--color-accent);
-        font-weight: 600;
-      }
-
-      .terminal-cursor {
-        display: inline-block;
-        width: 7px;
-        height: 13px;
-        background: var(--color-accent);
-        vertical-align: text-bottom;
-        margin-left: 2px;
-        animation: blink 1s step-start infinite;
-      }
-
-      @keyframes blink {
-        50% {
-          opacity: 0;
-        }
-      }
-
-      .info {
-        color: var(--color-slate);
-      }
-      .err {
-        color: #b84a44;
-      }
-      .succ {
-        color: var(--color-sage);
-      }
-
-      #term-mobile-input {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      /* Mobile Responsive (< 640px and < 480px) */
-      @media (max-width: 640px) {
-        .container {
-          padding: 0 1rem 4rem;
-        }
-
-        .folio-inner {
-          padding: 0.3rem 1rem;
-          font-size: 0.64rem;
-        }
-
-        .folio-desc {
-          display: none;
-        }
-
-        .nav-inner {
-          padding: 0.75rem 1rem;
-        }
-
-        .nav-links {
-          gap: 0.85rem;
-          font-size: 0.74rem;
-        }
-
-        .term-trigger {
-          padding: 0.22rem 0.45rem;
-          font-size: 0.7rem;
-        }
-
-        .hero {
-          padding: 2.75rem 0 2.25rem;
-        }
-
-        .hero h1 {
-          font-size: clamp(2.3rem, 8.5vw, 3.2rem);
-          margin-bottom: 0.85rem;
-        }
-
-        .hero-statement {
-          font-size: 1.02rem;
-          line-height: 1.62;
-          margin-bottom: 1.5rem;
-        }
-
-        .hero-links {
-          gap: 0.6rem;
-        }
-
-        .hero-links a {
-          width: 100%;
-          justify-content: space-between;
-          padding: 0.48rem 0.75rem;
-        }
-
-        section {
-          padding: 2.75rem 0;
-        }
-
-        .section-header {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 0.85rem;
-          margin-bottom: 1.5rem;
-        }
-
-        .filter-bar {
-          width: 100%;
-        }
-
-        .filter-btn {
-          flex: 1;
-          text-align: center;
-          padding: 0.38rem 0.45rem;
-        }
-
-        .project-block {
-          padding: 1.25rem 1rem;
-          gap: 1.15rem;
-        }
-
-        .project-title-row {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 0.5rem;
-        }
-
-        .project-title-row h3 {
-          font-size: 1.75rem;
-        }
-
-        .project-meta-links {
-          width: 100%;
-          justify-content: space-between;
-          padding-top: 0.45rem;
-          border-top: 1px dashed var(--color-rule);
-        }
-
-        .diagram-box {
-          padding: 0.85rem;
-        }
-
-        .scroll-hint {
-          display: inline-block !important;
-          font-size: 0.62rem;
-          color: var(--color-accent);
-          background: var(--color-accent-wash);
-          border: 1px solid var(--color-accent-border);
-          padding: 0.1rem 0.35rem;
-          border-radius: 3px;
-        }
-
-        pre.console {
-          font-size: 0.72rem;
-          padding: 0.85rem;
-        }
-
-        .contact-strip {
-          padding: 1.35rem 1.15rem;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 1.25rem;
-        }
-
-        .contact-strip a.email {
-          width: 100%;
-          font-size: 0.95rem;
-          word-break: break-all;
-        }
-
-        .social-row {
-          width: 100%;
-          justify-content: flex-start;
-          gap: 1.75rem;
-        }
-
-        footer {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 0.85rem;
-          padding-top: 2.5rem;
-        }
-
-        #terminal-overlay {
-          padding: 0.5rem;
-          align-items: flex-end;
-        }
-
-        .terminal-window {
-          max-height: 85dvh;
-          border-radius: 8px 8px 0 0;
-        }
-
-        .terminal-body {
-          min-height: 220px;
-          max-height: 55dvh;
-          font-size: 0.78rem;
-          padding: 0.85rem;
-        }
-      }
-
-      /* Stacked Specifications Table on Narrow Mobile (< 540px) */
-      @media (max-width: 540px) {
-        .specs-table,
-        .specs-table tbody,
-        .specs-table tr,
-        .specs-table td {
-          display: block;
-          width: 100% !important;
-        }
-
-        .specs-table tr {
-          padding: 0.65rem 0.75rem;
-          border-bottom: 1px solid var(--color-rule);
-        }
-
-        .specs-table td {
-          padding: 0;
-          border: none !important;
-          background: transparent !important;
-        }
-
-        .specs-table td:first-child {
-          font-size: 0.66rem;
-          color: var(--color-muted);
-          letter-spacing: 0.06em;
-          margin-bottom: 0.25rem;
-          font-weight: 600;
-        }
-
-        .specs-table td:last-child {
-          font-size: 0.8rem;
-          color: var(--color-ink);
-          line-height: 1.5;
-        }
-      }
-
-      @media (max-width: 440px) {
-        .logo-name-full {
-          display: none;
-        }
-        .logo-name-short {
-          display: inline;
-        }
-        .nav-links {
-          gap: 0.65rem;
-          font-size: 0.72rem;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-        .hero-animate,
-        .reveal {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
+    <script src="theme.js"></script>
   </head>
 
   <body>
-    <!-- Folio Banner -->
-    <aside class="manual-folio-bar" aria-label="Document Metadata">
-      <div class="folio-inner">
-        <span>Guillermo Corpas</span>
-        <span class="folio-desc">Low-Level Systems &amp; Computational Physics</span>
-        <span class="folio-status"><span class="status-pip"></span> Portfolio</span>
-      </div>
-    </aside>
+    <main class="rfc" id="top">
+      <header class="rfc-meta" aria-label="Document metadata">
+        <span>gcpino.github.io</span>
+        <span class="right">G. Corpas<button type="button" id="theme-toggle" class="theme-btn">[dark]</button></span>
+        <span>Category: Systems &amp; Physics</span>
+        <span class="right">December 2026</span>
+      </header>
 
-    <!-- Navigation -->
-    <nav>
-      <div class="nav-inner">
-        <a href="#hero" class="logo">
-          <span class="logo-mark" aria-hidden="true">&sect;</span>
-          <span class="logo-name-full">Guillermo Corpas</span>
-          <span class="logo-name-short">Guillermo</span>
-        </a>
-        <ul class="nav-links">
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li>
-            <button
-              type="button"
-              class="term-trigger"
-              onclick="openTerminal()"
-              title="Interactive Terminal (~)"
-            >
-              <span>~ term</span>
-            </button>
-          </li>
-        </ul>
-      </div>
-    </nav>
-
-    <main class="container">
-      <!-- Hero (Clean & Minimal) -->
-      <section class="hero" id="hero">
-        <h1 class="hero-animate hero-delay-1">Guillermo Corpas</h1>
-        <p class="hero-statement hero-animate hero-delay-2">
-          <strong>Physicist and software engineer</strong> building deterministic low-level systems,
-          mathematical models, and machine learning runtimes from first principles.
+      <div class="rfc-title">
+        <h1>Guillermo Corpas — Selected Work &amp; Technical Notes</h1>
+        <div class="rfc-abstract-label">Abstract</div>
+        <p>
+          Physicist and software engineer working across systems programming,
+          scientific computing, and machine learning.
         </p>
-
-        <div class="hero-links hero-animate hero-delay-3">
-          <a href="https://github.com/gcpino" target="_blank" rel="noopener">
-            <span>github.com/gcpino</span>
-            <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-          </a>
-          <a href="https://linkedin.com/in/gcorpas" target="_blank" rel="noopener">
-            <span>linkedin.com/in/gcorpas</span>
-            <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-          </a>
-          <a href="mailto:guicorpasp@gmail.com">
-            <span>guicorpasp@gmail.com</span>
-          </a>
+        <div class="rfc-links">
+          <a href="https://github.com/gcpino" target="_blank" rel="noopener">github.com/gcpino</a>
+          <a href="https://linkedin.com/in/gcorpas" target="_blank" rel="noopener">linkedin.com/in/gcorpas</a>
+          <a href="mailto:guicorpasp@gmail.com">guicorpasp@gmail.com</a>
         </div>
-      </section>
+      </div>
 
-      <!-- Projects Section -->
-      <section id="projects" class="reveal">
-        <div class="section-header">
-          <h2>Projects</h2>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects">
-            <button type="button" class="filter-btn active" data-filter="all">all</button>
-            <button type="button" class="filter-btn" data-filter="c11">c11</button>
-            <button type="button" class="filter-btn" data-filter="rust">rust</button>
-            <button type="button" class="filter-btn" data-filter="ml">physics &amp; ml</button>
+      <nav class="rfc-toc" aria-label="Table of contents">
+        <ul class="rfc-toc-list">
+          <li><a href="#projects">1. Projects</a></li>
+          <li><a href="#about">2. About</a></li>
+          <li><a href="#contact">3. Contact</a></li>
+        </ul>
+      </nav>
+
+      <section id="projects">
+        <div class="sec-head">
+          <h2>1. Projects<a class="pilcrow" href="#projects" aria-label="Link to section 1">&para;</a></h2>
+          <div class="filters" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all" aria-selected="true">[all]</button>
+            <button type="button" class="filter-btn" data-filter="c11" aria-selected="false">[c11]</button>
+            <button type="button" class="filter-btn" data-filter="rust" aria-selected="false">[rust]</button>
+            <button type="button" class="filter-btn" data-filter="ml" aria-selected="false">[physics &amp; ml]</button>
           </div>
         </div>
 
-        <div class="projects-wrapper">
-          <!-- 0. c-esp -->
-          <article class="project-block" id="proj-cesp" data-category="c11">
-            <div class="project-title-row">
-              <h3>
-                <a href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">
-                  c-esp
-                </a>
-              </h3>
-              <div class="project-meta-links">
-                <a href="docs/cesp-architecture.html" class="doc-link" target="_blank">
-                  Spec <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-                <a href="https://github.com/gcpino/c-esp" class="source-link" target="_blank" rel="noopener">
-                  Source <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
+        <!-- 1.1 c-esp -->
+        <article class="project" id="proj-cesp" data-category="c11">
+          <div class="project-head">
+            <h3>
+              1.1. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 1.1">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="docs/cesp-architecture.html">[notes]</a>
+              <a href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">[code]</a>
             </div>
+          </div>
+          <p class="project-desc">
+            Freestanding, zero-allocation IPsec ESP data-plane engine. Handles in-place packet
+            encryption, 5-tuple policy matching, 1024-bit anti-replay with 64-bit sequence numbers,
+            and make-before-break key rollover without any OS or heap dependencies.
+          </p>
+          <dl class="facts">
+            <dt>Crypto</dt>
+            <dd>Constant-time ChaCha20-Poly1305 (6.81 cpb) and table-free AES-256-GCM</dd>
+            <dt>Footprint</dt>
+            <dd>1,944 B context + 516 B policy table, zero malloc/free</dd>
+            <dt>Verified</dt>
+            <dd>RFC 8439/7634/NIST vectors, dudect (|t| &le; 1.95), ctgrind, libFuzzer</dd>
+          </dl>
+          <details>
+            <summary>+ benchmark &amp; verification output</summary>
+            <pre>$ make all test symbol-check ct-check benchmark
+[PASS] test_rfc_vectors: RFC 8439, RFC 7634 App A, NIST AES-256-GCM
+[PASS] test_replay_esn:  RFC 6479 1024-bit window &amp; 64-bit ESN wrap
+[PASS] test_rekey_fsm:   SA lifetimes, rollover, and key wipe
+[PASS] test_spd:         RFC 4301 5-tuple selector engine
+[PASS] Zero heap/OS symbols in build/libcesp.a
+[DUDECT] |t| &lt;= 1.95 (threshold &lt;= 4.5)  |  [CTGRIND] 0 secret branches
+[BENCH]  1400 B MTU: 6.81 cpb (ChaCha20-Poly1305)
 
-            <p class="project-lead">
-              A standalone, zero-allocation, Sans-IO IPsec Encapsulating Security Payload (ESP)
-              data-plane, Security Association (SA) lifecycle, and RFC 4301 Security Policy Database
-              (SPD) engine implemented in freestanding C11. Encapsulates and authenticates packets in
-              place using RFC 4303 framing, dual constant-time AEAD backends (RFC 7634
-              ChaCha20-Poly1305 at 6.81 cpb and table-free RFC 4106 AES-256-GCM), 64-bit Extended
-              Sequence Numbers, and a two-phase RFC 6479 1024-bit anti-replay bitmap with
-              make-before-break SA rollover.
-            </p>
+Reorder Jitter | 64-bit Win | 256-bit Win | c-esp 1024-bit
+---------------+------------+-------------+---------------
+sigma =   0.0  |    0.00%   |    0.00%    |     0.00%
+sigma =  32.0  |   13.64%   |    0.00%    |     0.00%
+sigma = 128.0  |   68.52%   |   14.80%    |     0.04%
+sigma = 384.0  |   88.64%   |   58.94%    |     6.45%</pre>
+          </details>
+        </article>
 
-            <table class="specs-table">
-              <tr>
-                <td>CORE CONSTRAINTS</td>
-                <td>Pure C11 (freestanding) &middot; Sans-IO &middot; 1,944 B context + 516 B SPD &middot; Zero malloc/free</td>
-              </tr>
-              <tr>
-                <td>PROTOCOL &amp; CRYPTO</td>
-                <td>RFC 4303 ESP &middot; RFC 7634 ChaCha20-Poly1305 (6.81 cpb) + RFC 4106 AES-256-GCM &middot; RFC 4301 5-tuple SPD &middot; RFC 3948 UDP-ESP</td>
-              </tr>
-              <tr>
-                <td>VERIFICATION GATE</td>
-                <td>Two-phase RFC 6479 1024-bit anti-replay &middot; dudect (|t| &le; 1.95) + Valgrind ctgrind taint &middot; Clang libFuzzer + Gilbert-Elliott sim</td>
-              </tr>
-            </table>
-
-            <div class="diagram-box">
-              <div class="diagram-caption">
-                <span>In-Place ESP Framing &amp; Anti-Replay Pipeline <span class="scroll-hint" aria-hidden="true">swipe &rarr;</span></span>
-                <a href="docs/cesp-architecture.html" target="_blank">
-                  Expand <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-              <svg viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="c-esp Architecture flow">
-                <defs>
-                  <marker id="arr-cesp" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#8a7e6b" />
-                  </marker>
-                  <marker id="arr-acc-cesp" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#b25d3b" />
-                  </marker>
-                </defs>
-
-                <!-- Zone 1 -->
-                <rect x="10" y="15" width="180" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="100" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">IN-PLACE WIRE FRAME</text>
-                <rect x="25" y="45" width="150" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.2" font-weight="600" text-anchor="middle">RFC 4303 + 7634</text>
-                <text x="100" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.3" text-anchor="middle">16B Hdr + Payload + 16B ICV</text>
-                <rect x="30" y="98" width="140" height="36" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="114" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="7.6" font-weight="600" text-anchor="middle">ChaCha20 / AES-GCM</text>
-                <text x="100" y="126" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="6.8" text-anchor="middle">RFC 7634 &amp; RFC 4106</text>
-                <line x1="100" y1="87" x2="100" y2="98" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-cesp)" />
-
-                <!-- Connector 1->2 -->
-                <line class="flow-line" x1="190" y1="116" x2="230" y2="116" stroke="#b25d3b" stroke-width="1.3" marker-end="url(#arr-acc-cesp)" />
-
-                <!-- Zone 2 -->
-                <rect x="235" y="15" width="315" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="392" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">SANS-IO ESP + SPD ENGINE</text>
-
-                <rect class="svg-node svg-node-accent" x="250" y="45" width="135" height="92" rx="3" fill="#fbf0e8" stroke="#b25d3b" stroke-width="1.2" />
-                <text x="317" y="66" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.2" font-weight="600" text-anchor="middle">SA &amp; SPD Engine</text>
-                <text x="317" y="82" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="7.8" font-weight="600" text-anchor="middle">rx_sa_ring[4] + SPD</text>
-                <text x="317" y="100" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.2" text-anchor="middle">Make-before-break</text>
-                <text x="317" y="114" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.2" text-anchor="middle">RFC 4301 5-tuple rules</text>
-
-                <line x1="385" y1="91" x2="405" y2="91" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-cesp)" />
-
-                <rect x="410" y="45" width="125" height="92" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="472" y="66" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.2" font-weight="600" text-anchor="middle">2-Phase Replay</text>
-                <text x="472" y="82" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">RFC 6479 1024-Bit</text>
-                <text x="472" y="100" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">64-bit ESN wrap</text>
-                <text x="472" y="114" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">Post-AEAD commit</text>
-
-                <!-- Connector 2->3 -->
-                <line class="flow-line" x1="550" y1="91" x2="585" y2="91" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr-cesp)" />
-
-                <!-- Zone 3 -->
-                <rect x="590" y="15" width="160" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="670" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">VERIFICATION</text>
-                <rect x="605" y="45" width="130" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="670" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">dudect &amp; ctgrind</text>
-                <text x="670" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.3" text-anchor="middle">6.81 cpb &middot; 0.04% drop</text>
-                <rect class="svg-node svg-node-accent" x="605" y="98" width="130" height="36" rx="3" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.1" />
-                <text x="670" y="116" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">&check; All 6 Gates Pass</text>
-                <line x1="670" y1="87" x2="670" y2="98" stroke="#4f785e" stroke-width="1" marker-end="url(#arr-acc-cesp)" />
-              </svg>
+        <!-- 1.2 spsc -->
+        <article class="project" id="proj-spsc" data-category="rust">
+          <div class="project-head">
+            <h3>
+              1.2. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 1.2">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">[code]</a>
             </div>
-
-            <div class="output-panel">
-              <button type="button" class="out-toggle" aria-expanded="false">
-                <span class="out-chevron" aria-hidden="true">&#9656;</span>
-                <span class="out-label">View verification &amp; channel benchmark</span>
-              </button>
-              <div class="pcard-output">
-                <div class="pcard-output-inner">
-                  <pre class="console"><span class="dim">$ make all test symbol-check ct-check benchmark</span>
-<span class="pass">[PASS]</span> test_rfc_vectors: RFC 8439 &sect;2.8.2, RFC 7634 App A, NIST AES-256-GCM (RFC 4106) &amp; framing verified.
-<span class="pass">[PASS]</span> test_replay_esn: RFC 6479 1024-bit window, 64-bit ESN wrap, and binary trace verified.
-<span class="pass">[PASS]</span> test_rekey_fsm: SA lifetimes, colliding SPI fallback, rollover, and key wipe verified.
-<span class="pass">[PASS]</span> test_spd: RFC 4301 &sect;4.4.1 Security Policy Database 5-tuple selector engine verified.
-<span class="pass">[PASS]</span> Zero heap/OS symbols in build/libcesp.a
-<span class="info">[DUDECT]</span> Poly1305 / Pad / AES-GCM : |t| &lt;= 1.95 (threshold &lt;= 4.5) &middot; <span class="pass">[CTGRIND]</span> 0 secret branches
-<span class="info">[BENCH]</span>  1400 B MTU Throughput   : <span class="pass">6.81 cpb</span> (RFC 7634 ChaCha20-Poly1305)
-<span class="dim">------------------------------------------------------------------------------------</span>
-<span class="dim"> Reorder Jitter | Legacy 64-Bit Win | Legacy 256-Bit Win | c-esp RFC 6479 (1024-Bit)</span>
-<span class="dim">----------------+-------------------+--------------------+--------------------------</span>
- sigma =   0.0  |   0.00% (   0)    |   0.00% (   0)     |   <span class="pass">0.00% (   0)</span>
- sigma =  32.0  |  13.64% ( 680)    |   0.00% (   0)     |   <span class="pass">0.00% (   0)</span>
- sigma = 128.0  |  68.52% (3422)    |  14.80% ( 739)     |   <span class="pass">0.04% (   2)</span>
- sigma = 384.0  |  88.64% (4426)    |  58.94% (2943)     |   <span class="pass">6.45% ( 322)</span></pre>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 1. spsc -->
-          <article class="project-block" id="proj-spsc" data-category="rust">
-            <div class="project-title-row">
-              <h3>
-                <a href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">
-                  spsc
-                </a>
-              </h3>
-              <div class="project-meta-links">
-                <a href="https://github.com/gcpino/spsc" class="source-link" target="_blank" rel="noopener">
-                  Source <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-            </div>
-
-            <p class="project-lead">
-              A dependency-free, lock-free Single-Producer Single-Consumer (SPSC) ring buffer
-              implemented in Rust with zero dynamic allocation in the hot path. Uses monotonic
-              head and tail counters aligned to separate 64-byte cache lines, Acquire/Release atomic
-              ordering, power-of-two bitmask indexing, and cached peer indices to minimize atomic
-              loads across threads.
-            </p>
-
-            <table class="specs-table">
-              <tr>
-                <td>CORE CONSTRAINTS</td>
-                <td>Rust (zero dependencies) &middot; Zero allocation after creation &middot; 64-byte cache-line aligned &middot; Power-of-two bitmask</td>
-              </tr>
-              <tr>
-                <td>CONCURRENCY MODEL</td>
-                <td>Lock-free SPSC (one writer per index) &middot; Acquire/Release ordering &middot; Cached peer head/tail indices</td>
-              </tr>
-              <tr>
-                <td>VERIFICATION &amp; BENCH</td>
-                <td>2M-item two-thread stress test &middot; 498.1 Mops/s (2.01 ns/op) &middot; 8.8x vs std::sync::mpsc::sync_channel (5M ops)</td>
-              </tr>
-            </table>
-
-            <div class="diagram-box">
-              <div class="diagram-caption">
-                <span>Cache-Line-Aligned Lock-Free SPSC Dataflow <span class="scroll-hint" aria-hidden="true">swipe &rarr;</span></span>
-              </div>
-              <svg viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="spsc Architecture flow">
-                <defs>
-                  <marker id="arr-spsc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#8a7e6b" />
-                  </marker>
-                  <marker id="arr-acc-spsc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#b25d3b" />
-                  </marker>
-                </defs>
-
-                <!-- Zone 1 -->
-                <rect x="10" y="15" width="180" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="100" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">PRODUCER THREAD</text>
-                <rect x="25" y="45" width="150" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">try_push(val)</text>
-                <text x="100" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">cached_tail check</text>
-                <rect x="35" y="98" width="130" height="36" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="117" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">Release store(head)</text>
-                <line x1="100" y1="87" x2="100" y2="98" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-spsc)" />
-
-                <!-- Connector 1->2 -->
-                <line class="flow-line" x1="190" y1="116" x2="230" y2="116" stroke="#b25d3b" stroke-width="1.3" marker-end="url(#arr-acc-spsc)" />
-
-                <!-- Zone 2 -->
-                <rect x="235" y="15" width="315" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="392" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">LOCK-FREE RING BUFFER</text>
-
-                <rect class="svg-node svg-node-accent" x="250" y="45" width="135" height="92" rx="3" fill="#fbf0e8" stroke="#b25d3b" stroke-width="1.2" />
-                <text x="317" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">64B Aligned</text>
-                <text x="317" y="84" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8" font-weight="600" text-anchor="middle">head | pad | tail</text>
-                <text x="317" y="104" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">No false sharing</text>
-                <text x="317" y="118" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Zero locks / heap</text>
-
-                <line x1="385" y1="91" x2="405" y2="91" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-spsc)" />
-
-                <rect x="410" y="45" width="125" height="92" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="472" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Slot Array</text>
-                <text x="472" y="84" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">index &amp; mask</text>
-                <text x="472" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">2^N capacity</text>
-                <text x="472" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">Bounded O(1) ops</text>
-
-                <!-- Connector 2->3 -->
-                <line class="flow-line" x1="550" y1="91" x2="585" y2="91" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr-spsc)" />
-
-                <!-- Zone 3 -->
-                <rect x="590" y="15" width="160" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="670" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">CONSUMER &amp; BENCH</text>
-                <rect x="605" y="45" width="130" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="670" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">try_pop()</text>
-                <text x="670" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Acquire load(head)</text>
-                <rect class="svg-node svg-node-accent" x="605" y="98" width="130" height="36" rx="3" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.1" />
-                <text x="670" y="116" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">&check; 498.1 Mops/s</text>
-                <line x1="670" y1="87" x2="670" y2="98" stroke="#4f785e" stroke-width="1" marker-end="url(#arr-acc-spsc)" />
-              </svg>
-            </div>
-
-            <div class="output-panel">
-              <button type="button" class="out-toggle" aria-expanded="false">
-                <span class="out-chevron" aria-hidden="true">&#9656;</span>
-                <span class="out-label">View benchmark &amp; stress test</span>
-              </button>
-              <div class="pcard-output">
-                <div class="pcard-output-inner">
-                  <pre class="console">$ cargo run --release --example bench
-spsc benchmark (lower is better)
-5000000 items, capacity 1024, one producer, one consumer:
-spsc (try_push/try_pop)           2.01 ns/op    498.1 Mops/s
-mpsc::sync_channel (send/recv)    17.75 ns/op    56.3 Mops/s
-mpsc costs 8.8x what spsc does on this workload
+          </div>
+          <p class="project-desc">
+            Dependency-free, lock-free single-producer single-consumer ring buffer with zero
+            hot-path allocation. Separates head and tail onto distinct 64-byte cache lines and
+            caches peer indices to avoid unnecessary atomic loads.
+          </p>
+          <dl class="facts">
+            <dt>Throughput</dt>
+            <dd>498.1 Mops/s (2.01 ns/op), 8.8x vs std::sync::mpsc::sync_channel</dd>
+            <dt>Design</dt>
+            <dd>Acquire/Release atomics, power-of-two bitmask, 2M-item stress test</dd>
+          </dl>
+          <details>
+            <summary>+ benchmark output</summary>
+            <pre>$ cargo run --release --example bench
+5,000,000 items, capacity 1024, 1 producer, 1 consumer:
+  spsc (try_push/try_pop)          2.01 ns/op   498.1 Mops/s
+  mpsc::sync_channel (send/recv)  17.75 ns/op    56.3 Mops/s
 
 $ cargo test --release
-running stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
-                </div>
-              </div>
+stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
+          </details>
+        </article>
+
+        <!-- 1.3 c-infer -->
+        <article class="project" id="proj-cinfer" data-category="c11">
+          <div class="project-head">
+            <h3>
+              1.3. <a class="proj-name" href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">c-infer</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cinfer" aria-label="Link to section 1.3">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="docs/cinfer-architecture.html">[notes]</a>
+              <a href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">[code]</a>
             </div>
-          </article>
-
-          <!-- 2. c-infer -->
-          <article class="project-block" id="proj-cinfer" data-category="c11">
-            <div class="project-title-row">
-              <h3>
-                <a href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">
-                  c-infer
-                </a>
-              </h3>
-              <div class="project-meta-links">
-                <a href="docs/cinfer-architecture.html" class="doc-link" target="_blank">
-                  Spec <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-                <a href="https://github.com/gcpino/c-infer" class="source-link" target="_blank" rel="noopener">
-                  Source <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-            </div>
-
-            <p class="project-lead">
-              A standalone neural network inference runtime implemented in pure C11 without BLAS,
-              external matrix libraries, or dynamic memory in the forward pass. Trained weights are
-              serialized from PyTorch into a custom binary format (<code>.cinf</code>) and dispatched
-              across a preallocated linear arena.
-            </p>
-
-            <table class="specs-table">
-              <tr>
-                <td>CORE CONSTRAINTS</td>
-                <td>Zero malloc/free during forward pass &middot; Static memory arena initialization</td>
-              </tr>
-              <tr>
-                <td>SUPPORTED LAYERS</td>
-                <td>Linear, Conv2D, MaxPool2D, Flatten, ReLU, Sigmoid, numerically stable Softmax</td>
-              </tr>
-              <tr>
-                <td>VERIFICATION GATE</td>
-                <td>Parity testing against PyTorch: &lt; 1e-5 absolute tolerance on floating-point ops; bit-exact on pooling and flatten</td>
-              </tr>
-            </table>
-
-            <div class="diagram-box">
-              <div class="diagram-caption">
-                <span>Dataflow &amp; Memory Layout <span class="scroll-hint" aria-hidden="true">swipe &rarr;</span></span>
-                <a href="docs/cinfer-architecture.html" target="_blank">
-                  Expand <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-              <svg viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="c-infer Architecture flow">
-                <defs>
-                  <marker id="arr" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#8a7e6b" />
-                  </marker>
-                  <marker id="arr-acc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#b25d3b" />
-                  </marker>
-                </defs>
-
-                <!-- Zone 1 -->
-                <rect x="10" y="15" width="180" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="100" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">OFFLINE PYTHON</text>
-                <rect x="25" y="45" width="150" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">PyTorch Model</text>
-                <text x="100" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">export.py serialization</text>
-                <rect x="35" y="98" width="130" height="36" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="117" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">model.cinf (binary)</text>
-                <line x1="100" y1="87" x2="100" y2="98" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr)" />
-
-                <!-- Connector 1->2 -->
-                <line class="flow-line" x1="190" y1="116" x2="230" y2="116" stroke="#b25d3b" stroke-width="1.3" marker-end="url(#arr-acc)" />
-
-                <!-- Zone 2 -->
-                <rect x="235" y="15" width="315" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="392" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">C11 RUNTIME CORE</text>
-
-                <rect class="svg-node svg-node-accent" x="250" y="45" width="135" height="92" rx="3" fill="#fbf0e8" stroke="#b25d3b" stroke-width="1.2" />
-                <text x="317" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Static Arena</text>
-                <text x="317" y="84" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8" font-weight="600" text-anchor="middle">cinf_arena_t</text>
-                <text x="317" y="104" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Zero heap during fwd</text>
-                <text x="317" y="118" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Fixed buffer footprint</text>
-
-                <!-- Connector into engine -->
-                <line x1="385" y1="91" x2="405" y2="91" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr)" />
-
-                <rect x="410" y="45" width="125" height="92" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="472" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Dispatch Loop</text>
-                <text x="472" y="84" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">cinf_forward()</text>
-                <text x="472" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">Conv2D &middot; Linear</text>
-                <text x="472" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">MaxPool &middot; Softmax</text>
-
-                <!-- Connector 2->3 -->
-                <line class="flow-line" x1="550" y1="91" x2="585" y2="91" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr)" />
-
-                <!-- Zone 3 -->
-                <rect x="590" y="15" width="160" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="670" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">VERIFICATION</text>
-                <rect x="605" y="45" width="130" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="670" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">PyTorch Parity</text>
-                <text x="670" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Delta &lt; 1e-5 abs</text>
-                <rect class="svg-node svg-node-accent" x="605" y="98" width="130" height="36" rx="3" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.1" />
-                <text x="670" y="116" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" text-anchor="middle">&check; All Tests Pass</text>
-                <line x1="670" y1="87" x2="670" y2="98" stroke="#4f785e" stroke-width="1" marker-end="url(#arr-acc)" />
-              </svg>
-            </div>
-
-            <div class="output-panel">
-              <button type="button" class="out-toggle" aria-expanded="false">
-                <span class="out-chevron" aria-hidden="true">&#9656;</span>
-                <span class="out-label">View test suite verification</span>
-              </button>
-              <div class="pcard-output">
-                <div class="pcard-output-inner">
-                  <pre class="console">$ make test
-==> test_linear       fully connected forward pass        [tol 1e-5]: OK
-==> test_conv2d       2D convolution forward pass         [tol 1e-5]: OK
-==> test_maxpool2d    2D spatial max pooling              [bit-exact]: OK
-==> test_flatten      tensor reshape                      [bit-exact]: OK
-==> test_relu         rectified linear activation         [tol 1e-6]: OK
-==> test_softmax      numerically stabilized probabilities[tol 1e-6]: OK
-==> test_end_to_end   full MLP classification pipeline    [tol 1e-5]: OK
-==> test_no_alloc_forward: verified 0 bytes heap allocated during inference
+          </div>
+          <p class="project-desc">
+            Minimal neural-network inference runtime in pure C11 with no BLAS or external libraries.
+            Exports trained PyTorch models into a compact binary format (<code>.cinf</code>) and
+            runs forward passes inside a single pre-allocated arena.
+          </p>
+          <dl class="facts">
+            <dt>Layers</dt>
+            <dd>Linear, Conv2D, MaxPool2D, Flatten, ReLU, Sigmoid, stable Softmax</dd>
+            <dt>Parity</dt>
+            <dd>&lt; 1e-5 abs vs PyTorch (bit-exact pooling/flatten), 0 forward allocs</dd>
+          </dl>
+          <details>
+            <summary>+ test suite output</summary>
+            <pre>$ make test
+test_linear           [tol 1e-5]: OK
+test_conv2d           [tol 1e-5]: OK
+test_maxpool2d        [bit-exact]: OK
+test_flatten          [bit-exact]: OK
+test_relu             [tol 1e-6]: OK
+test_softmax          [tol 1e-6]: OK
+test_end_to_end       [tol 1e-5]: OK
+test_no_alloc_forward [0 bytes]: OK
 ALL TESTS PASSED (8/8)</pre>
-                </div>
-              </div>
+          </details>
+        </article>
+
+        <!-- 1.4 balloc -->
+        <article class="project" id="proj-balloc" data-category="c11">
+          <div class="project-head">
+            <h3>
+              1.4. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 1.4">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="docs/balloc-architecture.html">[notes]</a>
+              <a href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">[code]</a>
             </div>
-          </article>
-
-          <!-- 3. balloc -->
-          <article class="project-block" id="proj-balloc" data-category="c11">
-            <div class="project-title-row">
-              <h3>
-                <a href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">
-                  balloc
-                </a>
-              </h3>
-              <div class="project-meta-links">
-                <a href="docs/balloc-architecture.html" class="doc-link" target="_blank">
-                  Spec <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-                <a href="https://github.com/gcpino/balloc" class="source-link" target="_blank" rel="noopener">
-                  Source <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-            </div>
-
-            <p class="project-lead">
-              A single-header C library providing three pre-allocated memory allocation strategies
-              with zero external dependencies: a bump arena (<code>ba_arena</code>), an O(1)
-              intrusive fixed-size object pool (<code>ba_pool</code>), and a bounded first-fit heap
-              with block splitting and immediate forward coalescing (<code>ba_heap</code>).
-            </p>
-
-            <table class="specs-table">
-              <tr>
-                <td>CORE CONSTRAINTS</td>
-                <td>C (325 LOC) &middot; Single header &middot; 64B aligned backing slab &middot; Zero runtime syscalls</td>
-              </tr>
-              <tr>
-                <td>STRATEGIES</td>
-                <td>ba_arena (bump + reset) &middot; ba_pool (O(1) LIFO intrusive list) &middot; ba_heap (first-fit + split + coalesce)</td>
-              </tr>
-              <tr>
-                <td>VERIFICATION &amp; BENCH</td>
-                <td>38/38 unit tests pass &middot; Pool 3.46 ns/op vs 9.86 ns/op glibc &middot; 16B heap 7.22 ns/op vs 12.43 ns/op</td>
-              </tr>
-            </table>
-
-            <div class="diagram-box">
-              <div class="diagram-caption">
-                <span>Pre-Allocated Strategies &amp; Memory Layout <span class="scroll-hint" aria-hidden="true">swipe &rarr;</span></span>
-                <a href="docs/balloc-architecture.html" target="_blank">
-                  Expand <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-              <svg viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="balloc Architecture flow">
-                <defs>
-                  <marker id="arr-balloc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#8a7e6b" />
-                  </marker>
-                  <marker id="arr-acc-balloc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#b25d3b" />
-                  </marker>
-                </defs>
-
-                <!-- Zone 1 -->
-                <rect x="10" y="15" width="180" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="100" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">BACKING SLAB</text>
-                <rect x="25" y="45" width="150" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">_create(cap)</text>
-                <text x="100" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">posix_memalign 64B</text>
-                <rect x="35" y="98" width="130" height="36" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="117" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">0 runtime malloc()</text>
-                <line x1="100" y1="87" x2="100" y2="98" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-balloc)" />
-
-                <!-- Connector 1->2 -->
-                <line class="flow-line" x1="190" y1="91" x2="230" y2="91" stroke="#b25d3b" stroke-width="1.3" marker-end="url(#arr-acc-balloc)" />
-
-                <!-- Zone 2 -->
-                <rect x="235" y="15" width="315" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="392" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">THREE ALLOCATOR STRATEGIES</text>
-
-                <rect class="svg-node svg-node-accent" x="248" y="45" width="90" height="92" rx="3" fill="#fbf0e8" stroke="#b25d3b" stroke-width="1.1" />
-                <text x="293" y="66" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">ba_arena</text>
-                <text x="293" y="83" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">O(1) bump</text>
-                <text x="293" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">pow2 align</text>
-                <text x="293" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">bulk reset</text>
-
-                <rect x="348" y="45" width="90" height="92" rx="3" fill="#e7eff3" stroke="#48697a" stroke-width="1.1" />
-                <text x="393" y="66" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">ba_pool</text>
-                <text x="393" y="83" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">O(1) LIFO</text>
-                <text x="393" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">fixed slots</text>
-                <text x="393" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">intrusive ptr</text>
-
-                <rect x="448" y="45" width="90" height="92" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="1" />
-                <text x="493" y="66" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">ba_heap</text>
-                <text x="493" y="83" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">first-fit</text>
-                <text x="493" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">split/coalesce</text>
-                <text x="493" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">peak tracking</text>
-
-                <!-- Connector 2->3 -->
-                <line class="flow-line" x1="550" y1="91" x2="585" y2="91" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr-balloc)" />
-
-                <!-- Zone 3 -->
-                <rect x="590" y="15" width="160" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="670" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">BENCH &amp; TESTS</text>
-                <rect x="605" y="45" width="130" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="670" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">Pool: 3.46 ns/op</text>
-                <text x="670" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">2.8x vs glibc malloc</text>
-                <rect class="svg-node svg-node-accent" x="605" y="98" width="130" height="36" rx="3" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.1" />
-                <text x="670" y="116" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">&check; 38 / 38 TESTS OK</text>
-                <line x1="670" y1="87" x2="670" y2="98" stroke="#4f785e" stroke-width="1" marker-end="url(#arr-balloc)" />
-              </svg>
-            </div>
-
-            <div class="output-panel">
-              <button type="button" class="out-toggle" aria-expanded="false">
-                <span class="out-chevron" aria-hidden="true">&#9656;</span>
-                <span class="out-label">View benchmark vs glibc &amp; test suite</span>
-              </button>
-              <div class="pcard-output">
-                <div class="pcard-output-inner">
-                  <pre class="console">$ make bench
-small alloc/free (16 B, 200000 iters):
-  balloc heap                        7.22 ns/op
-  glibc malloc                      12.43 ns/op
-
-mixed sizes (8-256 B), random free order:
-  balloc heap                       34.09 ns/op
-  glibc malloc                      55.94 ns/op
-
-fixed-size object pool (64 B x 1024):
-  balloc pool                        3.46 ns/op
-  glibc malloc                       9.86 ns/op
+          </div>
+          <p class="project-desc">
+            Single-header C library (325 LOC) implementing three pre-allocated memory strategies
+            over a 64-byte aligned slab: a bump arena, an O(1) fixed-size pool, and a first-fit
+            coalescing heap.
+          </p>
+          <dl class="facts">
+            <dt>Benchmark</dt>
+            <dd>Pool 3.46 ns/op vs 9.86 ns/op glibc; 16 B heap 7.22 ns/op vs 12.43 ns/op</dd>
+            <dt>Tests</dt>
+            <dd>38/38 passing (alignment, exhaustion, coalescing, double-free, NULL)</dd>
+          </dl>
+          <details>
+            <summary>+ benchmark &amp; test output</summary>
+            <pre>$ make bench
+small alloc/free (16 B, 200k iters):   balloc 7.22 ns/op   | glibc 12.43 ns/op
+mixed sizes (8-256 B, random free):    balloc 34.09 ns/op  | glibc 55.94 ns/op
+fixed-size pool (64 B x 1024):         balloc 3.46 ns/op   | glibc  9.86 ns/op
 
 $ make test
-=== balloc test suite ===
-[arena] 11/11 passed (alignment, exhaustion, calloc, reset, null-safety)
-[pool]  10/10 passed (LIFO reuse, rounding, slot ptr, drain/refill)
-[heap]  17/17 passed (first-fit, split, coalescing, realloc, peak, double-free)
-All tests PASSED</pre>
-                </div>
-              </div>
+[arena] 11/11  |  [pool] 10/10  |  [heap] 17/17  ->  All tests PASSED</pre>
+          </details>
+        </article>
+
+        <!-- 1.5 vault -->
+        <article class="project" id="proj-vault" data-category="c11">
+          <div class="project-head">
+            <h3>
+              1.5. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 1.5">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="docs/vault-architecture.html">[notes]</a>
+              <a href="https://github.com/gcpino/vault" target="_blank" rel="noopener">[code]</a>
             </div>
-          </article>
-
-          <!-- 4. vault -->
-          <article class="project-block" id="proj-vault" data-category="c11">
-            <div class="project-title-row">
-              <h3>
-                <a href="https://github.com/gcpino/vault" target="_blank" rel="noopener">
-                  vault
-                </a>
-              </h3>
-              <div class="project-meta-links">
-                <a href="docs/vault-architecture.html" class="doc-link" target="_blank">
-                  Spec <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-                <a href="https://github.com/gcpino/vault" class="source-link" target="_blank" rel="noopener">
-                  Source <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-            </div>
-
-            <p class="project-lead">
-              A persistent key-value store written in C11 featuring an FNV-1a chained hash table,
-              append-only Write-Ahead Log (WAL) crash recovery, point-in-time snapshots, POSIX
-              read-write locks for concurrent access, and an edge-triggered Linux
-              <code>epoll</code> TCP server with a built-in CLI client.
-            </p>
-
-            <table class="specs-table">
-              <tr>
-                <td>STORAGE ENGINE</td>
-                <td>C11 (~605 LOC) &middot; 1024-bucket FNV-1a hash table &middot; pthread_rwlock_t concurrency</td>
-              </tr>
-              <tr>
-                <td>DURABILITY</td>
-                <td>Append-only WAL (O_APPEND) with startup replay &middot; Point-in-time snapshot dump &amp; load</td>
-              </tr>
-              <tr>
-                <td>NETWORKING</td>
-                <td>Linux epoll (EPOLLIN | EPOLLET) non-blocking TCP server &middot; SET / GET / DEL / EXISTS / KEYS</td>
-              </tr>
-            </table>
-
-            <div class="diagram-box">
-              <div class="diagram-caption">
-                <span>epoll TCP Server &amp; WAL Storage Pipeline <span class="scroll-hint" aria-hidden="true">swipe &rarr;</span></span>
-                <a href="docs/vault-architecture.html" target="_blank">
-                  Expand <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-              <svg viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="vault Architecture flow">
-                <defs>
-                  <marker id="arr-vault" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#8a7e6b" />
-                  </marker>
-                  <marker id="arr-acc-vault" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#48697a" />
-                  </marker>
-                </defs>
-
-                <!-- Zone 1 -->
-                <rect x="10" y="15" width="180" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="100" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">TCP &amp; PROTOCOL</text>
-                <rect x="25" y="45" width="150" height="42" rx="3" fill="#e7eff3" stroke="#48697a" stroke-width="1" />
-                <text x="100" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">epoll Event Loop</text>
-                <text x="100" y="78" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">EPOLLET &middot; O_NONBLOCK</text>
-                <rect x="35" y="98" width="130" height="36" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="117" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">cmd_parse() TCP</text>
-                <line x1="100" y1="87" x2="100" y2="98" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-vault)" />
-
-                <!-- Connector 1->2 -->
-                <line class="flow-line" x1="190" y1="116" x2="230" y2="116" stroke="#48697a" stroke-width="1.3" marker-end="url(#arr-acc-vault)" />
-
-                <!-- Zone 2 -->
-                <rect x="235" y="15" width="315" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="392" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">IN-MEMORY KV ENGINE</text>
-
-                <rect class="svg-node svg-node-accent" x="250" y="45" width="135" height="92" rx="3" fill="#fbf0e8" stroke="#b25d3b" stroke-width="1.2" />
-                <text x="317" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">FNV-1a Table</text>
-                <text x="317" y="84" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8" font-weight="600" text-anchor="middle">1024 buckets</text>
-                <text x="317" y="104" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Chained entry_t</text>
-                <text x="317" y="118" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Key 256B / Val 64K</text>
-
-                <line x1="385" y1="91" x2="405" y2="91" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-vault)" />
-
-                <rect x="410" y="45" width="125" height="92" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="472" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Concurrency</text>
-                <text x="472" y="84" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">pthread_rwlock</text>
-                <text x="472" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">Parallel readers</text>
-                <text x="472" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">Exclusive writers</text>
-
-                <!-- Connector 2->3 -->
-                <line class="flow-line" x1="550" y1="91" x2="585" y2="91" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr-vault)" />
-
-                <!-- Zone 3 -->
-                <rect x="590" y="15" width="160" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="670" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">PERSISTENCE</text>
-                <rect x="605" y="45" width="130" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="670" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">WAL + Snapshots</text>
-                <text x="670" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Append &amp; Replay</text>
-                <rect class="svg-node svg-node-accent" x="605" y="98" width="130" height="36" rx="3" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.1" />
-                <text x="670" y="116" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">&check; TCP E2E PASS</text>
-                <line x1="670" y1="87" x2="670" y2="98" stroke="#4f785e" stroke-width="1" marker-end="url(#arr-vault)" />
-              </svg>
-            </div>
-
-            <div class="output-panel">
-              <button type="button" class="out-toggle" aria-expanded="false">
-                <span class="out-chevron" aria-hidden="true">&#9656;</span>
-                <span class="out-label">View TCP server integration test</span>
-              </button>
-              <div class="pcard-output">
-                <div class="pcard-output-inner">
-                  <pre class="console">$ make test
---- server test ---
+          </div>
+          <p class="project-desc">
+            Persistent key-value store (~605 LOC) with an FNV-1a hash table, POSIX read-write locks,
+            append-only write-ahead log for crash recovery, snapshots, and a non-blocking Linux
+            <code>epoll</code> TCP server.
+          </p>
+          <dl class="facts">
+            <dt>Storage</dt>
+            <dd>1024-bucket chained hash table, WAL startup replay, snapshots</dd>
+            <dt>Protocol</dt>
+            <dd>Edge-triggered epoll TCP server + CLI (SET, GET, DEL, EXISTS, KEYS)</dd>
+          </dl>
+          <details>
+            <summary>+ integration test output</summary>
+            <pre>$ make test
 [vault] listening on port 9999
 PASS: SET
 PASS: GET
 PASS: EXISTS
 PASS: DEL</pre>
-                </div>
-              </div>
+          </details>
+        </article>
+
+        <!-- 1.6 PINN -->
+        <article class="project" id="proj-pinn" data-category="ml">
+          <div class="project-head">
+            <h3>
+              1.6. <a class="proj-name" href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">PINN</a><span class="lang">[Python]</span><a class="pilcrow" href="#proj-pinn" aria-label="Link to section 1.6">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="docs/pinn-architecture.html">[notes]</a>
+              <a href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">[code]</a>
             </div>
-          </article>
+          </div>
+          <p class="project-desc">
+            Physics-informed neural network solving the 1D heat equation
+            (<code>du/dt = alpha * d2u/dx2</code>) without training data, by minimizing the PDE
+            residual directly through PyTorch autograd.
+          </p>
+          <dl class="facts">
+            <dt>Model</dt>
+            <dd>3x32 Tanh MLP on (x, t) in [0, 1]^2, IC sin(pi*x), BC u = 0</dd>
+            <dt>Accuracy</dt>
+            <dd>1.6e-3 relative L2 error vs exact Fourier solution (80x80 grid)</dd>
+          </dl>
+          <details>
+            <summary>+ comparison plot vs analytical solution</summary>
+            <figure class="figure">
+              <img
+                src="assets/pinn-comparison.png"
+                alt="PINN solution of the 1D heat equation compared with the analytical solution"
+                width="2520"
+                height="720"
+                loading="lazy"
+              />
+              <figcaption>
+                Fig 1. Predicted field (left), exact Fourier solution (center), pointwise error (right).
+              </figcaption>
+            </figure>
+          </details>
+        </article>
+      </section>
 
-          <!-- 5. PINN -->
-          <article class="project-block" id="proj-pinn" data-category="ml">
-            <div class="project-title-row">
-              <h3>
-                <a href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">
-                  PINN
-                </a>
-              </h3>
-              <div class="project-meta-links">
-                <a href="docs/pinn-architecture.html" class="doc-link" target="_blank">
-                  Spec <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-                <a href="https://github.com/gcpino/PINN" class="source-link" target="_blank" rel="noopener">
-                  Source <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-            </div>
-
-            <p class="project-lead">
-              A Physics-Informed Neural Network solving the one-dimensional non-linear heat diffusion
-              equation (<code>&part;u/&part;t = &alpha; &part;&sup2;u/&part;x&sup2;</code>). Trained
-              completely unsupervised without simulation ground truth by optimizing the partial
-              differential equation residual directly through PyTorch automatic differentiation.
-            </p>
-
-            <table class="specs-table">
-              <tr>
-                <td>DOMAIN &amp; CONDITIONS</td>
-                <td>Domain: (x, t) &in; [0, 1]&sup2; &middot; IC: u(x, 0) = sin(&pi;x) &middot; BC: u(0, t) = u(1, t) = 0</td>
-              </tr>
-              <tr>
-                <td>NETWORK ARCHITECTURE</td>
-                <td>Multi-Layer Perceptron (3 hidden layers &times; 32 units, Tanh activation)</td>
-              </tr>
-              <tr>
-                <td>ACCURACY BENCHMARK</td>
-                <td>Relative L2 error: 1.6e-3 against exact Fourier analytical solution on an 80&times;80 grid</td>
-              </tr>
-            </table>
-
-            <div class="diagram-box">
-              <div class="diagram-caption">
-                <span>Architecture &amp; Residual Loss <span class="scroll-hint" aria-hidden="true">swipe &rarr;</span></span>
-                <a href="docs/pinn-architecture.html" target="_blank">
-                  Expand <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-                </a>
-              </div>
-              <svg viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PINN Architecture flow">
-                <defs>
-                  <marker id="arr2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#8a7e6b" />
-                  </marker>
-                  <marker id="arr-acc2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-                    <polygon points="0 0, 7 2.5, 0 5" fill="#48697a" />
-                  </marker>
-                </defs>
-
-                <!-- Zone 1 -->
-                <rect x="10" y="15" width="180" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="100" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">SAMPLING DOMAIN</text>
-                <rect x="25" y="45" width="150" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Interior Grid (x, t)</text>
-                <text x="100" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Random Collocation</text>
-                <rect x="25" y="98" width="150" height="36" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="100" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">IC: sin(&pi;x) &middot; BC: u=0</text>
-
-                <!-- Connector 1->2 -->
-                <line class="flow-line" x1="190" y1="88" x2="230" y2="88" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr2)" />
-
-                <!-- Zone 2 -->
-                <rect x="235" y="15" width="315" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="392" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">SURROGATE &amp; AUTODIFF</text>
-
-                <rect x="250" y="45" width="125" height="92" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="312" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">Surrogate MLP</text>
-                <text x="312" y="84" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">3 layers &times; 32 units</text>
-                <text x="312" y="104" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Output field</text>
-                <text x="312" y="118" fill="#48697a" font-family="'Geist Mono', monospace" font-size="8" font-weight="600" text-anchor="middle">u_pred(x, t)</text>
-
-                <!-- Connector into autodiff -->
-                <line class="flow-line" x1="375" y1="91" x2="395" y2="91" stroke="#48697a" stroke-width="1.3" marker-end="url(#arr-acc2)" />
-
-                <rect class="svg-node svg-node-accent" x="400" y="45" width="135" height="92" rx="3" fill="#e7eff3" stroke="#48697a" stroke-width="1.2" />
-                <text x="467" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">PyTorch Autodiff</text>
-                <text x="467" y="84" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">torch.autograd.grad()</text>
-                <text x="467" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">&part;u/&part;t (1st order)</text>
-                <text x="467" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">&part;&sup2;u/&part;x&sup2; (2nd order)</text>
-
-                <!-- Connector 2->3 -->
-                <line class="flow-line" x1="550" y1="91" x2="585" y2="91" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr2)" />
-
-                <!-- Zone 3 -->
-                <rect x="590" y="15" width="160" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
-                <text x="670" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">RESIDUAL LOSS</text>
-                <rect x="605" y="45" width="130" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
-                <text x="670" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">PDE Residual Loss</text>
-                <text x="670" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">mean( (u_t - &alpha;u_xx)&sup2; )</text>
-                <rect class="svg-node svg-node-accent" x="605" y="98" width="130" height="36" rx="3" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.1" />
-                <text x="670" y="114" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="8" font-weight="600" text-anchor="middle">Rel L2: 1.6e-3</text>
-                <text x="670" y="126" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="6.5" text-anchor="middle">Exact Mode Decay</text>
-                <line x1="670" y1="87" x2="670" y2="98" stroke="#4f785e" stroke-width="1" marker-end="url(#arr2)" />
-              </svg>
-            </div>
-
-            <div class="output-panel">
-              <button type="button" class="out-toggle" aria-expanded="false">
-                <span class="out-chevron" aria-hidden="true">&#9656;</span>
-                <span class="out-label">View simulation vs analytical plot</span>
-              </button>
-              <div class="pcard-output">
-                <div class="pcard-output-inner">
-                  <div class="plot-image-wrapper">
-                    <img
-                      src="assets/pinn-comparison.png"
-                      alt="PINN solution of the 1D heat equation compared with the analytical solution"
-                      width="2520"
-                      height="720"
-                      loading="lazy"
-                    />
-                    <div class="plot-legend">
-                      Figure: Neural network predicted field (left) vs analytical Fourier solution (center) and pointwise residual error (right).
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+      <section id="about">
+        <div class="sec-head">
+          <h2>2. About<a class="pilcrow" href="#about" aria-label="Link to section 2">&para;</a></h2>
+        </div>
+        <div class="prose">
+          <p>
+            I studied Physics and work as a software engineer focused on low-level systems,
+            numerical modeling, and scientific machine learning.
+          </p>
+          <p>
+            I prefer small, self-contained tools built from first principles: predictable memory
+            layouts, zero unnecessary dependencies, and verification against analytical solutions
+            or standard test vectors.
+          </p>
         </div>
       </section>
 
-      <!-- About Section -->
-      <section id="about" class="reveal">
-        <div class="section-header">
-          <h2>About</h2>
+      <section id="contact">
+        <div class="sec-head">
+          <h2>3. Contact<a class="pilcrow" href="#contact" aria-label="Link to section 3">&para;</a></h2>
         </div>
-        <div class="about-grid">
-          <div class="about-prose">
-            <p>
-              I hold a degree in <strong>Physics</strong> and work as a software engineer across
-              low-level systems, mathematical modeling, and machine learning. My approach combines
-              analytical rigor with clean, reliable software engineering.
-            </p>
-            <p>
-              I enjoy building systems from first principles, prioritizing predictable execution,
-              deterministic memory layouts, and thorough numerical verification across diverse
-              problem domains.
-            </p>
-          </div>
-          <div class="pillars-row">
-            <div class="pillar-card">
-              <div class="pillar-title">Systems C / C11</div>
-              <div class="pillar-desc">
-                Zero-allocation hot paths, static memory arenas, and dependency-free runtimes.
-              </div>
-            </div>
-            <div class="pillar-card pillar-slate">
-              <div class="pillar-title">Computational Physics</div>
-              <div class="pillar-desc">
-                Differential equations, numerical stability, and analytical benchmark validation.
-              </div>
-            </div>
-            <div class="pillar-card pillar-sage">
-              <div class="pillar-title">Scientific ML</div>
-              <div class="pillar-desc">
-                Physics-informed neural networks, custom binary weight serialization, and parity testing.
-              </div>
-            </div>
-          </div>
-        </div>
+        <dl class="facts">
+          <dt>Email</dt>
+          <dd><a href="mailto:guicorpasp@gmail.com">guicorpasp@gmail.com</a></dd>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/gcpino" target="_blank" rel="noopener">https://github.com/gcpino</a></dd>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://linkedin.com/in/gcorpas" target="_blank" rel="noopener">https://linkedin.com/in/gcorpas</a></dd>
+        </dl>
       </section>
 
-      <!-- Contact Section -->
-      <section id="contact" class="reveal">
-        <div class="section-header">
-          <h2>Contact</h2>
-        </div>
-        <div class="contact-strip">
-          <a href="mailto:guicorpasp@gmail.com" class="email">guicorpasp@gmail.com</a>
-          <div class="social-row">
-            <a href="https://github.com/gcpino" target="_blank" rel="noopener">
-              GitHub <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-            <a href="https://linkedin.com/in/gcorpas" target="_blank" rel="noopener">
-              LinkedIn <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Colophon Footer -->
-      <footer>
-        <span>Guillermo Corpas &copy; 2026</span>
-        <span class="footer-hint" id="terminal-hint" role="button" tabindex="0">press ~ for terminal</span>
+      <footer class="rfc-footer">
+        <span>G. Corpas</span>
+        <span>gcpino.github.io</span>
       </footer>
     </main>
 
-    <!-- Terminal Overlay (Easter Egg) -->
-    <div id="terminal-overlay" aria-hidden="true">
-      <div class="terminal-window" role="dialog" aria-label="Interactive Systems Terminal">
-        <div class="terminal-header">
-          <span>guillermo@terminal: bash</span>
-          <button type="button" class="terminal-close" onclick="closeTerminal()" aria-label="Close terminal">[esc]</button>
-        </div>
-        <div class="terminal-body" id="terminal-body">
-          <div class="terminal-line">
-            Guillermo Systems Terminal. Type <span class="info">help</span> for commands
-          </div>
-          <div class="terminal-line"></div>
-        </div>
-        <input
-          id="term-mobile-input"
-          type="text"
-          tabindex="-1"
-          autocomplete="off"
-          autocapitalize="none"
-          autocorrect="off"
-          spellcheck="false"
-          enterkeyhint="go"
-          aria-label="Terminal input"
-        />
-      </div>
-    </div>
-
     <script>
-      /* Filter buttons, smooth collapsible toggles & scroll reveal */
-      (function () {
-        const filterBtns = document.querySelectorAll(".filter-btn");
-        const cards = document.querySelectorAll(".project-block");
+      const buttons = document.querySelectorAll(".filter-btn");
+      const projects = document.querySelectorAll(".project");
 
-        filterBtns.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const f = btn.dataset.filter;
-            filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
-            cards.forEach((card) => {
-              const match = f === "all" || card.dataset.category === f;
-              card.style.display = match ? "flex" : "none";
-            });
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          projects.forEach((p) => {
+            p.hidden = filter !== "all" && p.dataset.category !== filter;
           });
         });
-
-        document.querySelectorAll(".out-toggle").forEach((btn) => {
-          const labelEl = btn.querySelector(".out-label");
-          const baseLabel = labelEl.textContent.replace(/^(Hide|View)\s*/i, "");
-          btn.addEventListener("click", () => {
-            const out = btn.closest(".project-block").querySelector(".pcard-output");
-            const isOpen = out.classList.toggle("open");
-            btn.setAttribute("aria-expanded", String(isOpen));
-            labelEl.textContent = (isOpen ? "Hide " : "View ") + baseLabel;
-          });
-        });
-
-        const hint = document.getElementById("terminal-hint");
-        hint.addEventListener("click", openTerminal);
-        hint.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openTerminal();
-          }
-        });
-
-        /* Scroll-triggered section reveal */
-        const reveals = document.querySelectorAll(".reveal");
-        if ("IntersectionObserver" in window) {
-          const io = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add("visible");
-                  io.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
-          );
-          reveals.forEach((el) => io.observe(el));
-        } else {
-          reveals.forEach((el) => el.classList.add("visible"));
-        }
-      })();
-
-      /* Terminal Easter Egg */
-      const terminalOverlay = document.getElementById("terminal-overlay");
-      const terminalBody = document.getElementById("terminal-body");
-      let terminalOpen = false;
-      let commandHistory = [];
-      let historyIndex = -1;
-      let currentInput = "";
-      const termInput = document.getElementById("term-mobile-input");
-      const isTouchDevice =
-        "ontouchstart" in window || navigator.maxTouchPoints > 0;
-
-      const projectData = {
-        "c-esp": {
-          desc: "pure C11 zero-alloc Sans-IO IPsec ESP data-plane engine",
-          body: "Implements RFC 4303 ESP framing, RFC 7634 ChaCha20-Poly1305 AEAD, 64-bit ESN, and a two-phase RFC 6479 1024-bit anti-replay bitmap with O(1) make-before-break SA rollover.",
-          stats: "C11 · Zero-alloc Sans-IO · RFC 4303 / 7634 / 6479",
-          url: "https://github.com/gcpino/c-esp",
-        },
-        spsc: {
-          desc: "cache-line-aligned lock-free SPSC ring buffer in Rust",
-          body: "Dependency-free SPSC channel with zero allocation in the hot path, 64-byte cache-line alignment, Acquire/Release atomic ordering, and cached peer indices. Stress-tested with 2M items across 2 threads.",
-          stats: "Rust · Lock-free SPSC · 498.1 Mops/s (2.01 ns/op, 8.8x vs mpsc)",
-          url: "https://github.com/gcpino/spsc",
-        },
-        "c-infer": {
-          desc: "pure C11 zero-alloc neural network inference engine",
-          body: "Executes pre-trained models with a strict pre-allocated memory footprint and layer-by-layer parity checks against PyTorch (Linear, Conv2D, MaxPool, Activations).",
-          stats: "C11 · Zero-alloc forward · Layer parity < 1e-5",
-          url: "https://github.com/gcpino/c-infer",
-        },
-        balloc: {
-          desc: "single-header C arena, O(1) pool, and bounded heap allocators",
-          body: "Pre-allocated 64-byte aligned memory strategies (ba_arena, ba_pool, ba_heap) with zero runtime system calls, intrusive free lists, forward coalescing, and 38 passing unit tests.",
-          stats: "C · Pool 3.46 ns/op (2.8x vs glibc) · 16B heap 7.22 ns/op",
-          url: "https://github.com/gcpino/balloc",
-        },
-        vault: {
-          desc: "persistent C11 key-value store with WAL, snapshots, and epoll TCP server",
-          body: "FNV-1a chained hash table guarded by pthread_rwlock_t, append-only Write-Ahead Log crash recovery, point-in-time snapshots, and edge-triggered Linux epoll networking.",
-          stats: "C11 · epoll (EPOLLET) · FNV-1a · WAL + Snapshots",
-          url: "https://github.com/gcpino/vault",
-        },
-        pinn: {
-          desc: "physics-informed neural network solving 1D heat equation (PDE)",
-          body: "Trained on the PDE residual plus boundary/initial conditions using autodiff without ground truth. Relative L2 error 1.6e-3 against Fourier analytical solution.",
-          stats: "Python · PyTorch · rel. L2 1.6e-3",
-          url: "https://github.com/gcpino/PINN",
-        },
-      };
-
-      function openTerminal() {
-        terminalOverlay.classList.add("active");
-        terminalOverlay.setAttribute("aria-hidden", "false");
-        terminalOpen = true;
-        renderPrompt();
-        scrollTerminal();
-        if (isTouchDevice) {
-          termInput.value = currentInput;
-          termInput.focus({ preventScroll: true });
-        }
-      }
-
-      function closeTerminal() {
-        terminalOverlay.classList.remove("active");
-        terminalOverlay.setAttribute("aria-hidden", "true");
-        terminalOpen = false;
-        termInput.blur();
-      }
-
-      function scrollTerminal() {
-        terminalBody.scrollTop = terminalBody.scrollHeight;
-      }
-
-      function printLine(text, cls) {
-        const div = document.createElement("div");
-        div.className = "terminal-line terminal-output";
-        if (cls) div.innerHTML = `<span class="${cls}">${escapeHtml(text)}</span>`;
-        else div.innerHTML = text;
-        terminalBody.appendChild(div);
-      }
-
-      function escapeHtml(str) {
-        return str.replace(
-          /[&<>"]/g,
-          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]
-        );
-      }
-
-      function renderPrompt() {
-        const existing = terminalBody.querySelector(".terminal-input-line");
-        if (existing) existing.remove();
-
-        const line = document.createElement("div");
-        line.className = "terminal-line terminal-input-line";
-        line.innerHTML = `<span class="terminal-prompt">$</span> <span id="term-input">${escapeHtml(currentInput)}</span><span class="terminal-cursor"></span>`;
-        terminalBody.appendChild(line);
-        scrollTerminal();
-      }
-
-      function executeCommand(cmd) {
-        const input = cmd.trim().toLowerCase();
-        if (!input) return;
-
-        commandHistory.push(cmd);
-        historyIndex = commandHistory.length;
-        printLine("$ " + cmd);
-
-        const args = input.split(/\s+/);
-        const main = args[0];
-
-        switch (main) {
-          case "help":
-          case "?":
-            printLine("available commands:", "info");
-            printLine("  ls           list projects");
-            printLine("  cat <name>   show project details");
-            printLine("  whoami       about me");
-            printLine("  skills       list technical competencies");
-            printLine("  contact      contact info");
-            printLine("  clear        clear terminal");
-            printLine("  exit         close terminal");
-            break;
-          case "ls":
-            printLine("c-esp/         pure C11 zero-alloc Sans-IO IPsec ESP engine", "succ");
-            printLine("spsc/          lock-free cache-line-aligned Rust SPSC ring buffer", "succ");
-            printLine("c-infer/       pure C11 zero-alloc neural inference engine", "succ");
-            printLine("balloc/        single-header C arena, O(1) pool & bounded heap", "succ");
-            printLine("vault/         persistent C11 KV store (WAL, snapshots, epoll)", "succ");
-            printLine("pinn/          physics-informed neural network (1D heat PDE)", "succ");
-            break;
-          case "cat": {
-            const name = (args[1] || "").replace(/\/$/, "");
-            if (!name) {
-              printLine("usage: cat <project_name>");
-            } else if (projectData[name]) {
-              const p = projectData[name];
-              printLine(p.desc, "succ");
-              printLine("");
-              printLine(p.body);
-              printLine("");
-              printLine("stats: " + p.stats, "info");
-              printLine("src:   " + p.url, "info");
-            } else {
-              printLine(`cat: ${name}: No such file or directory`, "err");
-            }
-            break;
-          }
-          case "whoami":
-            printLine("Guillermo: Software Engineer & Physicist");
-            printLine("Focus: Systems C & Applied Machine Learning");
-            printLine("Practice: Bounded execution, deterministic, zero-alloc");
-            break;
-          case "skills":
-            printLine("C / C11       Bare-metal, Memory Arenas, Deterministic Execution", "info");
-            printLine("Rust          Lock-free SPSC, Acquire/Release Atomics, Cache Alignment", "info");
-            printLine("IPsec / Crypto RFC 4303 ESP, RFC 7634 ChaCha20-Poly1305, RFC 6479", "info");
-            printLine("ML / PINNs    PyTorch, PDE Autodiff, Scientific Computing", "info");
-            printLine("Physics       Differential Equations, Mathematical Modeling", "info");
-            printLine("Verification  DO-178C Traceability, dudect CT, PyTorch Parity", "info");
-            break;
-          case "contact":
-            printLine("email:    guicorpasp@gmail.com");
-            printLine("github:   github.com/gcpino");
-            printLine("linkedin: linkedin.com/in/gcorpas");
-            break;
-          case "clear":
-            terminalBody.innerHTML = "";
-            break;
-          case "exit":
-          case "quit":
-            closeTerminal();
-            return;
-          default:
-            printLine(
-              main + ": command not found. Type help for available commands.",
-              "err"
-            );
-        }
-        currentInput = "";
-        termInput.value = "";
-        renderPrompt();
-      }
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "~" || e.key === "`") {
-          e.preventDefault();
-          if (terminalOpen) closeTerminal();
-          else openTerminal();
-          return;
-        }
-        if (!terminalOpen) return;
-        if (e.key === "Escape") {
-          closeTerminal();
-          return;
-        }
-        if (e.key === "Enter") {
-          executeCommand(currentInput);
-          return;
-        }
-        if (e.key === "Backspace") {
-          currentInput = currentInput.slice(0, -1);
-          renderPrompt();
-          return;
-        }
-        if (e.key === "ArrowUp") {
-          e.preventDefault();
-          if (historyIndex > 0) {
-            historyIndex--;
-            currentInput = commandHistory[historyIndex] || "";
-            renderPrompt();
-          }
-          return;
-        }
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          if (historyIndex < commandHistory.length - 1) {
-            historyIndex++;
-            currentInput = commandHistory[historyIndex] || "";
-            renderPrompt();
-          } else {
-            historyIndex = commandHistory.length;
-            currentInput = "";
-            renderPrompt();
-          }
-          return;
-        }
-        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-          currentInput += e.key;
-          renderPrompt();
-        }
       });
-
-      termInput.addEventListener("input", (e) => {
-        currentInput = e.target.value;
-        renderPrompt();
-      });
-
-      termInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          executeCommand(currentInput);
-        }
-      });
-
-      terminalOverlay.addEventListener("click", (e) => {
-        if (e.target === terminalOverlay) closeTerminal();
-      });
-
-      const termWindow = document.querySelector(".terminal-window");
-      if (termWindow) {
-        termWindow.addEventListener("click", () => {
-          if (isTouchDevice && terminalOpen) {
-            termInput.focus();
-          }
-        });
-      }
     </script>
   </body>
 </html>
