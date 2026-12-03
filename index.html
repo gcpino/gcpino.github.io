@@ -1769,7 +1769,267 @@ ALL TESTS PASSED (8/8)</pre>
             </div>
           </article>
 
-          <!-- 2. PINN -->
+          <!-- 3. balloc -->
+          <article class="project-block" id="proj-balloc" data-category="c11">
+            <div class="project-title-row">
+              <h3>
+                <a href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">
+                  balloc
+                </a>
+              </h3>
+              <div class="project-meta-links">
+                <a href="docs/balloc-architecture.html" class="doc-link" target="_blank">
+                  Spec <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+                <a href="https://github.com/gcpino/balloc" class="source-link" target="_blank" rel="noopener">
+                  Source <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <p class="project-lead">
+              A single-header C library providing three pre-allocated memory allocation strategies
+              with zero external dependencies: a bump arena (<code>ba_arena</code>), an O(1)
+              intrusive fixed-size object pool (<code>ba_pool</code>), and a bounded first-fit heap
+              with block splitting and immediate forward coalescing (<code>ba_heap</code>).
+            </p>
+
+            <table class="specs-table">
+              <tr>
+                <td>CORE CONSTRAINTS</td>
+                <td>C (325 LOC) &middot; Single header &middot; 64B aligned backing slab &middot; Zero runtime syscalls</td>
+              </tr>
+              <tr>
+                <td>STRATEGIES</td>
+                <td>ba_arena (bump + reset) &middot; ba_pool (O(1) LIFO intrusive list) &middot; ba_heap (first-fit + split + coalesce)</td>
+              </tr>
+              <tr>
+                <td>VERIFICATION &amp; BENCH</td>
+                <td>38/38 unit tests pass &middot; Pool 3.46 ns/op vs 9.86 ns/op glibc &middot; 16B heap 7.22 ns/op vs 12.43 ns/op</td>
+              </tr>
+            </table>
+
+            <div class="diagram-box">
+              <div class="diagram-caption">
+                <span>Pre-Allocated Strategies &amp; Memory Layout <span class="scroll-hint" aria-hidden="true">swipe &rarr;</span></span>
+                <a href="docs/balloc-architecture.html" target="_blank">
+                  Expand <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+              <svg viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="balloc Architecture flow">
+                <defs>
+                  <marker id="arr-balloc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                    <polygon points="0 0, 7 2.5, 0 5" fill="#8a7e6b" />
+                  </marker>
+                  <marker id="arr-acc-balloc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                    <polygon points="0 0, 7 2.5, 0 5" fill="#b25d3b" />
+                  </marker>
+                </defs>
+
+                <!-- Zone 1 -->
+                <rect x="10" y="15" width="180" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
+                <text x="100" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">BACKING SLAB</text>
+                <rect x="25" y="45" width="150" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="100" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">_create(cap)</text>
+                <text x="100" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">posix_memalign 64B</text>
+                <rect x="35" y="98" width="130" height="36" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="100" y="117" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">0 runtime malloc()</text>
+                <line x1="100" y1="87" x2="100" y2="98" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-balloc)" />
+
+                <!-- Connector 1->2 -->
+                <line class="flow-line" x1="190" y1="91" x2="230" y2="91" stroke="#b25d3b" stroke-width="1.3" marker-end="url(#arr-acc-balloc)" />
+
+                <!-- Zone 2 -->
+                <rect x="235" y="15" width="315" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
+                <text x="392" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">THREE ALLOCATOR STRATEGIES</text>
+
+                <rect class="svg-node svg-node-accent" x="248" y="45" width="90" height="92" rx="3" fill="#fbf0e8" stroke="#b25d3b" stroke-width="1.1" />
+                <text x="293" y="66" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">ba_arena</text>
+                <text x="293" y="83" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">O(1) bump</text>
+                <text x="293" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">pow2 align</text>
+                <text x="293" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">bulk reset</text>
+
+                <rect x="348" y="45" width="90" height="92" rx="3" fill="#e7eff3" stroke="#48697a" stroke-width="1.1" />
+                <text x="393" y="66" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">ba_pool</text>
+                <text x="393" y="83" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">O(1) LIFO</text>
+                <text x="393" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">fixed slots</text>
+                <text x="393" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">intrusive ptr</text>
+
+                <rect x="448" y="45" width="90" height="92" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="1" />
+                <text x="493" y="66" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">ba_heap</text>
+                <text x="493" y="83" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">first-fit</text>
+                <text x="493" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">split/coalesce</text>
+                <text x="493" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">peak tracking</text>
+
+                <!-- Connector 2->3 -->
+                <line class="flow-line" x1="550" y1="91" x2="585" y2="91" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr-balloc)" />
+
+                <!-- Zone 3 -->
+                <rect x="590" y="15" width="160" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
+                <text x="670" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">BENCH &amp; TESTS</text>
+                <rect x="605" y="45" width="130" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="670" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">Pool: 3.46 ns/op</text>
+                <text x="670" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">2.8x vs glibc malloc</text>
+                <rect class="svg-node svg-node-accent" x="605" y="98" width="130" height="36" rx="3" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.1" />
+                <text x="670" y="116" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">&check; 38 / 38 TESTS OK</text>
+                <line x1="670" y1="87" x2="670" y2="98" stroke="#4f785e" stroke-width="1" marker-end="url(#arr-balloc)" />
+              </svg>
+            </div>
+
+            <div class="output-panel">
+              <button type="button" class="out-toggle" aria-expanded="false">
+                <span class="out-chevron" aria-hidden="true">&#9656;</span>
+                <span class="out-label">View benchmark vs glibc &amp; test suite</span>
+              </button>
+              <div class="pcard-output">
+                <div class="pcard-output-inner">
+                  <pre class="console">$ make bench
+small alloc/free (16 B, 200000 iters):
+  balloc heap                        7.22 ns/op
+  glibc malloc                      12.43 ns/op
+
+mixed sizes (8-256 B), random free order:
+  balloc heap                       34.09 ns/op
+  glibc malloc                      55.94 ns/op
+
+fixed-size object pool (64 B x 1024):
+  balloc pool                        3.46 ns/op
+  glibc malloc                       9.86 ns/op
+
+$ make test
+=== balloc test suite ===
+[arena] 11/11 passed (alignment, exhaustion, calloc, reset, null-safety)
+[pool]  10/10 passed (LIFO reuse, rounding, slot ptr, drain/refill)
+[heap]  17/17 passed (first-fit, split, coalescing, realloc, peak, double-free)
+All tests PASSED</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. vault -->
+          <article class="project-block" id="proj-vault" data-category="c11">
+            <div class="project-title-row">
+              <h3>
+                <a href="https://github.com/gcpino/vault" target="_blank" rel="noopener">
+                  vault
+                </a>
+              </h3>
+              <div class="project-meta-links">
+                <a href="docs/vault-architecture.html" class="doc-link" target="_blank">
+                  Spec <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+                <a href="https://github.com/gcpino/vault" class="source-link" target="_blank" rel="noopener">
+                  Source <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <p class="project-lead">
+              A persistent key-value store written in C11 featuring an FNV-1a chained hash table,
+              append-only Write-Ahead Log (WAL) crash recovery, point-in-time snapshots, POSIX
+              read-write locks for concurrent access, and an edge-triggered Linux
+              <code>epoll</code> TCP server with a built-in CLI client.
+            </p>
+
+            <table class="specs-table">
+              <tr>
+                <td>STORAGE ENGINE</td>
+                <td>C11 (~605 LOC) &middot; 1024-bucket FNV-1a hash table &middot; pthread_rwlock_t concurrency</td>
+              </tr>
+              <tr>
+                <td>DURABILITY</td>
+                <td>Append-only WAL (O_APPEND) with startup replay &middot; Point-in-time snapshot dump &amp; load</td>
+              </tr>
+              <tr>
+                <td>NETWORKING</td>
+                <td>Linux epoll (EPOLLIN | EPOLLET) non-blocking TCP server &middot; SET / GET / DEL / EXISTS / KEYS</td>
+              </tr>
+            </table>
+
+            <div class="diagram-box">
+              <div class="diagram-caption">
+                <span>epoll TCP Server &amp; WAL Storage Pipeline <span class="scroll-hint" aria-hidden="true">swipe &rarr;</span></span>
+                <a href="docs/vault-architecture.html" target="_blank">
+                  Expand <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+              <svg viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="vault Architecture flow">
+                <defs>
+                  <marker id="arr-vault" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                    <polygon points="0 0, 7 2.5, 0 5" fill="#8a7e6b" />
+                  </marker>
+                  <marker id="arr-acc-vault" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                    <polygon points="0 0, 7 2.5, 0 5" fill="#48697a" />
+                  </marker>
+                </defs>
+
+                <!-- Zone 1 -->
+                <rect x="10" y="15" width="180" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
+                <text x="100" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">TCP &amp; PROTOCOL</text>
+                <rect x="25" y="45" width="150" height="42" rx="3" fill="#e7eff3" stroke="#48697a" stroke-width="1" />
+                <text x="100" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">epoll Event Loop</text>
+                <text x="100" y="78" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">EPOLLET &middot; O_NONBLOCK</text>
+                <rect x="35" y="98" width="130" height="36" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="100" y="117" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">cmd_parse() TCP</text>
+                <line x1="100" y1="87" x2="100" y2="98" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-vault)" />
+
+                <!-- Connector 1->2 -->
+                <line class="flow-line" x1="190" y1="116" x2="230" y2="116" stroke="#48697a" stroke-width="1.3" marker-end="url(#arr-acc-vault)" />
+
+                <!-- Zone 2 -->
+                <rect x="235" y="15" width="315" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
+                <text x="392" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">IN-MEMORY KV ENGINE</text>
+
+                <rect class="svg-node svg-node-accent" x="250" y="45" width="135" height="92" rx="3" fill="#fbf0e8" stroke="#b25d3b" stroke-width="1.2" />
+                <text x="317" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">FNV-1a Table</text>
+                <text x="317" y="84" fill="#b25d3b" font-family="'Geist Mono', monospace" font-size="8" font-weight="600" text-anchor="middle">1024 buckets</text>
+                <text x="317" y="104" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Chained entry_t</text>
+                <text x="317" y="118" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Key 256B / Val 64K</text>
+
+                <line x1="385" y1="91" x2="405" y2="91" stroke="#8a7e6b" stroke-width="1" marker-end="url(#arr-vault)" />
+
+                <rect x="410" y="45" width="125" height="92" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="472" y="68" fill="#26221d" font-family="'Geist', sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Concurrency</text>
+                <text x="472" y="84" fill="#48697a" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle">pthread_rwlock</text>
+                <text x="472" y="102" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">Parallel readers</text>
+                <text x="472" y="116" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7" text-anchor="middle">Exclusive writers</text>
+
+                <!-- Connector 2->3 -->
+                <line class="flow-line" x1="550" y1="91" x2="585" y2="91" stroke="#8a7e6b" stroke-width="1.1" marker-end="url(#arr-vault)" />
+
+                <!-- Zone 3 -->
+                <rect x="590" y="15" width="160" height="140" rx="4" fill="#f4ebd9" stroke="#d5cbba" stroke-width="0.9" />
+                <text x="670" y="32" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.12em">PERSISTENCE</text>
+                <rect x="605" y="45" width="130" height="42" rx="3" fill="#fcfbfa" stroke="#c9bfab" stroke-width="0.9" />
+                <text x="670" y="64" fill="#26221d" font-family="'Geist', sans-serif" font-size="10" font-weight="600" text-anchor="middle">WAL + Snapshots</text>
+                <text x="670" y="78" fill="#6e6557" font-family="'Geist Mono', monospace" font-size="7.5" text-anchor="middle">Append &amp; Replay</text>
+                <rect class="svg-node svg-node-accent" x="605" y="98" width="130" height="36" rx="3" fill="#ebf2ed" stroke="#4f785e" stroke-width="1.1" />
+                <text x="670" y="116" fill="#4f785e" font-family="'Geist Mono', monospace" font-size="8.2" font-weight="600" text-anchor="middle">&check; TCP E2E PASS</text>
+                <line x1="670" y1="87" x2="670" y2="98" stroke="#4f785e" stroke-width="1" marker-end="url(#arr-vault)" />
+              </svg>
+            </div>
+
+            <div class="output-panel">
+              <button type="button" class="out-toggle" aria-expanded="false">
+                <span class="out-chevron" aria-hidden="true">&#9656;</span>
+                <span class="out-label">View TCP server integration test</span>
+              </button>
+              <div class="pcard-output">
+                <div class="pcard-output-inner">
+                  <pre class="console">$ make test
+--- server test ---
+[vault] listening on port 9999
+PASS: SET
+PASS: GET
+PASS: EXISTS
+PASS: DEL</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. PINN -->
           <article class="project-block" id="proj-pinn" data-category="ml">
             <div class="project-title-row">
               <h3>
@@ -2079,6 +2339,18 @@ ALL TESTS PASSED (8/8)</pre>
           stats: "C11 · Zero-alloc forward · Layer parity < 1e-5",
           url: "https://github.com/gcpino/c-infer",
         },
+        balloc: {
+          desc: "single-header C arena, O(1) pool, and bounded heap allocators",
+          body: "Pre-allocated 64-byte aligned memory strategies (ba_arena, ba_pool, ba_heap) with zero runtime system calls, intrusive free lists, forward coalescing, and 38 passing unit tests.",
+          stats: "C · Pool 3.46 ns/op (2.8x vs glibc) · 16B heap 7.22 ns/op",
+          url: "https://github.com/gcpino/balloc",
+        },
+        vault: {
+          desc: "persistent C11 key-value store with WAL, snapshots, and epoll TCP server",
+          body: "FNV-1a chained hash table guarded by pthread_rwlock_t, append-only Write-Ahead Log crash recovery, point-in-time snapshots, and edge-triggered Linux epoll networking.",
+          stats: "C11 · epoll (EPOLLET) · FNV-1a · WAL + Snapshots",
+          url: "https://github.com/gcpino/vault",
+        },
         pinn: {
           desc: "physics-informed neural network solving 1D heat equation (PDE)",
           body: "Trained on the PDE residual plus boundary/initial conditions using autodiff without ground truth. Relative L2 error 1.6e-3 against Fourier analytical solution.",
@@ -2163,6 +2435,8 @@ ALL TESTS PASSED (8/8)</pre>
             printLine("c-esp/         pure C11 zero-alloc Sans-IO IPsec ESP engine", "succ");
             printLine("spsc/          lock-free cache-line-aligned Rust SPSC ring buffer", "succ");
             printLine("c-infer/       pure C11 zero-alloc neural inference engine", "succ");
+            printLine("balloc/        single-header C arena, O(1) pool & bounded heap", "succ");
+            printLine("vault/         persistent C11 KV store (WAL, snapshots, epoll)", "succ");
             printLine("pinn/          physics-informed neural network (1D heat PDE)", "succ");
             break;
           case "cat": {
