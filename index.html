@@ -60,8 +60,43 @@
       </div>
 
       <nav class="rfc-toc" aria-label="Table of contents">
+        <div class="rfc-toc-title">Table of Contents</div>
         <ul class="rfc-toc-list">
-          <li><a href="#projects">1. Projects</a></li>
+          <li>
+            <a href="#projects">1. Projects</a>
+            <ul class="rfc-toc-sub">
+              <li class="toc-row">
+                <a href="#proj-cesp">1.1. c-esp</a>
+                <span class="toc-desc">Zero-alloc IPsec ESP data-plane engine</span>
+                <span class="toc-lang">[C11]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-spsc">1.2. spsc</a>
+                <span class="toc-desc">Lock-free SPSC ring buffer (498 Mops/s)</span>
+                <span class="toc-lang">[Rust]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-cinfer">1.3. c-infer</a>
+                <span class="toc-desc">Dependency-free neural inference engine</span>
+                <span class="toc-lang">[C11]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-balloc">1.4. balloc</a>
+                <span class="toc-desc">Bounded pre-allocated C allocators</span>
+                <span class="toc-lang">[C]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-vault">1.5. vault</a>
+                <span class="toc-desc">Persistent key-value store + epoll server</span>
+                <span class="toc-lang">[C11]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-pinn">1.6. PINN</a>
+                <span class="toc-desc">Unsupervised 1D heat equation PDE solver</span>
+                <span class="toc-lang">[Python]</span>
+              </li>
+            </ul>
+          </li>
           <li><a href="#about">2. About</a></li>
           <li><a href="#contact">3. Contact</a></li>
         </ul>
@@ -89,6 +124,7 @@
               <a href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">[code]</a>
             </div>
           </div>
+          <div class="project-body">
           <p class="project-desc">
             Freestanding, zero-allocation IPsec ESP data-plane engine. Handles in-place packet
             encryption, 5-tuple policy matching, 1024-bit anti-replay with 64-bit sequence numbers,
@@ -120,6 +156,7 @@ sigma =  32.0  |   13.64%   |    0.00%    |     0.00%
 sigma = 128.0  |   68.52%   |   14.80%    |     0.04%
 sigma = 384.0  |   88.64%   |   58.94%    |     6.45%</pre>
           </details>
+          </div>
         </article>
 
         <!-- 1.2 spsc -->
@@ -132,6 +169,7 @@ sigma = 384.0  |   88.64%   |   58.94%    |     6.45%</pre>
               <a href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">[code]</a>
             </div>
           </div>
+          <div class="project-body">
           <p class="project-desc">
             Dependency-free, lock-free single-producer single-consumer ring buffer with zero
             hot-path allocation. Separates head and tail onto distinct 64-byte cache lines and
@@ -153,6 +191,7 @@ sigma = 384.0  |   88.64%   |   58.94%    |     6.45%</pre>
 $ cargo test --release
 stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
           </details>
+          </div>
         </article>
 
         <!-- 1.3 c-infer -->
@@ -166,6 +205,7 @@ stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
               <a href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">[code]</a>
             </div>
           </div>
+          <div class="project-body">
           <p class="project-desc">
             Minimal neural-network inference runtime in pure C11 with no BLAS or external libraries.
             Exports trained PyTorch models into a compact binary format (<code>.cinf</code>) and
@@ -190,6 +230,7 @@ test_end_to_end       [tol 1e-5]: OK
 test_no_alloc_forward [0 bytes]: OK
 ALL TESTS PASSED (8/8)</pre>
           </details>
+          </div>
         </article>
 
         <!-- 1.4 balloc -->
@@ -203,6 +244,7 @@ ALL TESTS PASSED (8/8)</pre>
               <a href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">[code]</a>
             </div>
           </div>
+          <div class="project-body">
           <p class="project-desc">
             Single-header C library (325 LOC) implementing three pre-allocated memory strategies
             over a 64-byte aligned slab: a bump arena, an O(1) fixed-size pool, and a first-fit
@@ -224,6 +266,7 @@ fixed-size pool (64 B x 1024):         balloc 3.46 ns/op   | glibc  9.86 ns/op
 $ make test
 [arena] 11/11  |  [pool] 10/10  |  [heap] 17/17  ->  All tests PASSED</pre>
           </details>
+          </div>
         </article>
 
         <!-- 1.5 vault -->
@@ -237,6 +280,7 @@ $ make test
               <a href="https://github.com/gcpino/vault" target="_blank" rel="noopener">[code]</a>
             </div>
           </div>
+          <div class="project-body">
           <p class="project-desc">
             Persistent key-value store (~605 LOC) with an FNV-1a hash table, POSIX read-write locks,
             append-only write-ahead log for crash recovery, snapshots, and a non-blocking Linux
@@ -257,6 +301,7 @@ PASS: GET
 PASS: EXISTS
 PASS: DEL</pre>
           </details>
+          </div>
         </article>
 
         <!-- 1.6 PINN -->
@@ -270,6 +315,7 @@ PASS: DEL</pre>
               <a href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">[code]</a>
             </div>
           </div>
+          <div class="project-body">
           <p class="project-desc">
             Physics-informed neural network solving the 1D heat equation
             (<code>du/dt = alpha * d2u/dx2</code>) without training data, by minimizing the PDE
@@ -296,6 +342,7 @@ PASS: DEL</pre>
               </figcaption>
             </figure>
           </details>
+          </div>
         </article>
       </section>
 
@@ -303,7 +350,7 @@ PASS: DEL</pre>
         <div class="sec-head">
           <h2>2. About<a class="pilcrow" href="#about" aria-label="Link to section 2">&para;</a></h2>
         </div>
-        <div class="prose">
+        <div class="sec-body prose">
           <p>
             I studied Physics and work as a software engineer focused on low-level systems,
             numerical modeling, and scientific machine learning.
@@ -320,14 +367,16 @@ PASS: DEL</pre>
         <div class="sec-head">
           <h2>3. Contact<a class="pilcrow" href="#contact" aria-label="Link to section 3">&para;</a></h2>
         </div>
-        <dl class="facts">
-          <dt>Email</dt>
-          <dd><a href="mailto:guicorpasp@gmail.com">guicorpasp@gmail.com</a></dd>
-          <dt>GitHub</dt>
-          <dd><a href="https://github.com/gcpino" target="_blank" rel="noopener">https://github.com/gcpino</a></dd>
-          <dt>LinkedIn</dt>
-          <dd><a href="https://linkedin.com/in/gcorpas" target="_blank" rel="noopener">https://linkedin.com/in/gcorpas</a></dd>
-        </dl>
+        <div class="sec-body">
+          <dl class="facts">
+            <dt>Email</dt>
+            <dd><a href="mailto:guicorpasp@gmail.com">guicorpasp@gmail.com</a></dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/gcpino" target="_blank" rel="noopener">https://github.com/gcpino</a></dd>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://linkedin.com/in/gcorpas" target="_blank" rel="noopener">https://linkedin.com/in/gcorpas</a></dd>
+          </dl>
+        </div>
       </section>
 
       <footer class="rfc-footer">
