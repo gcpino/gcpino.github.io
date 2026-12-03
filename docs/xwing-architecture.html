@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>c-xwing — Technical Note</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../theme.js"></script>
+  </head>
+
+  <body>
+    <main class="rfc">
+      <header class="rfc-meta" aria-label="Document metadata">
+        <span>Technical Note: c-xwing</span>
+        <span class="right">G. Corpas<button type="button" id="theme-toggle" class="theme-btn">[dark]</button></span>
+        <span><a href="../index.html#proj-xwing">&lt;- Portfolio</a></span>
+        <span class="right"><a href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">github.com/gcpino/c-xwing</a></span>
+      </header>
+
+      <div class="rfc-title">
+        <h1>c-xwing — Hybrid Post-Quantum KEM (ML-KEM-768 + X25519)</h1>
+        <div class="rfc-abstract-label">Abstract</div>
+        <p>
+          Freestanding, zero-allocation C11 implementation of X-Wing
+          (<code>draft-connolly-cfrg-xwing-kem</code>), NIST FIPS 203 ML-KEM-768, RFC 7748 X25519,
+          and FIPS 202 SHA-3/SHAKE (~930 LOC total).
+        </p>
+      </div>
+
+      <section id="construction">
+        <div class="sec-head">
+          <h2>1. Hybrid Construction<a class="pilcrow" href="#construction" aria-label="Link to section 1">&para;</a></h2>
+        </div>
+        <pre>KeyGen(seed[32]):
+  (d_M, z_M, sk_X) = SHAKE256(seed, 96)
+  (pk_M, sk_M)     = ML-KEM-768.KeyGen_internal(d_M, z_M)
+  pk_X             = X25519(sk_X, 9)
+  pk               = pk_M (1184 B) || pk_X (32 B)      [1216 B]
+
+Encaps(pk, eseed[64]):
+  (ct_M, ss_M)     = ML-KEM-768.Encaps_internal(pk_M, eseed[0..32])
+  ct_X             = X25519(eseed[32..64], 9)
+  ss_X             = X25519(eseed[32..64], pk_X)
+  ss               = SHA3-256(ss_M || ss_X || ct_X || pk_X || "\./" || "/^\")
+  ct               = ct_M (1088 B) || ct_X (32 B)      [1120 B]</pre>
+      </section>
+
+      <section id="design">
+        <div class="sec-head">
+          <h2>2. Design Notes<a class="pilcrow" href="#design" aria-label="Link to section 2">&para;</a></h2>
+        </div>
+        <ul class="rfc-list">
+          <li>
+            <strong>Defense-in-depth &amp; crypto-agility:</strong> combines module-lattice security
+            (ML-KEM-768) with Curve25519 behind a uniform zero-allocation
+            <code>xw_kem_vtable_t</code> interface, allowing protocols to swap KEMs cleanly.
+          </li>
+          <li>
+            <strong>Division-free constant-time math:</strong> reductions mod <code>q = 3329</code>
+            and ciphertext compression (<code>d = 1, 4, 10</code>) use 40-bit Barrett multiplication
+            with compiler optimization barriers—zero hardware <code>div</code> instructions or
+            secret-dependent branches.
+          </li>
+          <li>
+            <strong>5-limb radix-2^51 X25519:</strong> uses 128-bit limb products on 64-bit hosts
+            with an ISO C11 32-bit fallback for Cortex-M4 targets, plus an 11-multiply addition
+            chain for field inversion.
+          </li>
+        </ul>
+      </section>
+
+      <section id="verification">
+        <div class="sec-head">
+          <h2>3. Verification &amp; Benchmarks<a class="pilcrow" href="#verification" aria-label="Link to section 3">&para;</a></h2>
+        </div>
+        <dl class="facts">
+          <dt>Standard KATs</dt>
+          <dd>NIST ACVP FIPS 203 (KeyGen, Encaps, Decaps, Implicit-Reject, KeyCheck), RFC 7748, IETF X-Wing (3/3)</dd>
+          <dt>Timing</dt>
+          <dd>dudect |t| = 0.25 (Decaps valid vs reject) and |t| = 0.95 (X25519), N = 40,000</dd>
+          <dt>Performance</dt>
+          <dd>ML-KEM Encaps 55 us (133k cyc); X-Wing Encaps 126 us (305k cyc), Decaps 109 us (258k cyc)</dd>
+          <dt>Footprint</dt>
+          <dd>~930 LOC C11, 0 heap/OS symbols, compiles freestanding on x86_64 and ARM Cortex-M4</dd>
+        </dl>
+      </section>
+
+      <footer class="rfc-footer">
+        <span><a href="../index.html#proj-xwing">&lt;- Back to Portfolio</a></span>
+        <span>gcpino.github.io</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -66,32 +66,37 @@
             <a href="#projects">1. Projects</a>
             <ul class="rfc-toc-sub">
               <li class="toc-row">
-                <a href="#proj-cesp">1.1. c-esp</a>
+                <a href="#proj-xwing">1.1. c-xwing</a>
+                <span class="toc-desc">Hybrid post-quantum KEM (ML-KEM-768 + X25519)</span>
+                <span class="toc-lang">[C11]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-cesp">1.2. c-esp</a>
                 <span class="toc-desc">Zero-alloc IPsec ESP data-plane engine</span>
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-spsc">1.2. spsc</a>
+                <a href="#proj-spsc">1.3. spsc</a>
                 <span class="toc-desc">Lock-free SPSC ring buffer (498 Mops/s)</span>
                 <span class="toc-lang">[Rust]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-cinfer">1.3. c-infer</a>
+                <a href="#proj-cinfer">1.4. c-infer</a>
                 <span class="toc-desc">Dependency-free neural inference engine</span>
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-balloc">1.4. balloc</a>
+                <a href="#proj-balloc">1.5. balloc</a>
                 <span class="toc-desc">Bounded pre-allocated C allocators</span>
                 <span class="toc-lang">[C]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-vault">1.5. vault</a>
+                <a href="#proj-vault">1.6. vault</a>
                 <span class="toc-desc">Persistent key-value store + epoll server</span>
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-pinn">1.6. PINN</a>
+                <a href="#proj-pinn">1.7. PINN</a>
                 <span class="toc-desc">Unsupervised 1D heat equation PDE solver</span>
                 <span class="toc-lang">[Python]</span>
               </li>
@@ -113,11 +118,59 @@
           </div>
         </div>
 
-        <!-- 1.1 c-esp -->
+        <!-- 1.1 c-xwing -->
+        <article class="project" id="proj-xwing" data-category="c11">
+          <div class="project-head">
+            <h3>
+              1.1. <a class="proj-name" href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">c-xwing</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-xwing" aria-label="Link to section 1.1">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="docs/xwing-architecture.html">[notes]</a>
+              <a href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">[code]</a>
+            </div>
+          </div>
+          <div class="project-body">
+          <p class="project-desc">
+            Freestanding, zero-allocation implementation of the X-Wing hybrid post-quantum KEM
+            (<code>ML-KEM-768 + X25519</code>), standalone NIST FIPS 203 ML-KEM-768, RFC 7748
+            X25519, and FIPS 202 SHA-3/SHAKE behind a crypto-agile vtable (~930 LOC).
+          </p>
+          <dl class="facts">
+            <dt>Arithmetic</dt>
+            <dd>Division-free 40-bit Barrett mod 3329 + 5-limb radix-2^51 Curve25519, zero malloc/free</dd>
+            <dt>Benchmark</dt>
+            <dd>ML-KEM Encaps 55.1 us (133k cyc); X-Wing Encaps 126.0 us, Decaps 109.4 us (x86_64 -O3)</dd>
+            <dt>Verified</dt>
+            <dd>NIST ACVP FIPS 203, RFC 7748, IETF X-Wing KATs, dudect (|t| = 0.25), Cortex-M4 build</dd>
+          </dl>
+          <details>
+            <summary>+ benchmark &amp; verification output</summary>
+            <pre>$ make all test ct-check bench
+[PASS] test_fips202: NIST SHA3-256, SHAKE256, and streaming XOF verified
+[PASS] test_x25519:  RFC 7748 Sec 5.2 &amp; 1,000-iter Monte Carlo verified
+[PASS] test_mlkem:   NIST ACVP FIPS 203 KeyGen, Encaps, Decaps, Implicit-Reject &amp; KeyCheck
+[PASS] test_xwing:   IETF CFRG X-Wing (3/3 KATs) + hybrid tamper independence
+[PASS] test_vtable:  Crypto-agile dispatch verified across X-Wing, ML-KEM-768, X25519
+[DUDECT] X-Wing Decaps (valid vs reject) : |t| = 0.25 (threshold &lt;= 4.5, N = 40000)
+[DUDECT] X25519 Montgomery ladder        : |t| = 0.95 (threshold &lt;= 4.5, N = 40000)
+
+Scheme / Operation          |  pk (B) |  ct (B) |  sk (B) |  Cycles  |  us/op
+----------------------------+---------+---------+---------+----------+------
+X25519         KeyGen       |      32 |      32 |      32 |    84628 |  34.9
+ML-KEM-768     KeyGen       |    1184 |    1088 |    2400 |   114977 |  47.9
+ML-KEM-768     Encaps       |    1184 |    1088 |    2400 |   132866 |  55.1
+ML-KEM-768     Decaps       |    1184 |    1088 |    2400 |   171625 |  73.3
+X-Wing         Encaps       |    1216 |    1120 |      32 |   305008 | 126.0
+X-Wing (esk)   Decaps       |    1216 |    1120 |    2464 |   258186 | 109.4</pre>
+          </details>
+          </div>
+        </article>
+
+        <!-- 1.2 c-esp -->
         <article class="project" id="proj-cesp" data-category="c11">
           <div class="project-head">
             <h3>
-              1.1. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 1.1">&para;</a>
+              1.2. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 1.2">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/cesp-architecture.html">[notes]</a>
@@ -159,11 +212,11 @@ sigma = 384.0  |   88.64%   |   58.94%    |     6.45%</pre>
           </div>
         </article>
 
-        <!-- 1.2 spsc -->
+        <!-- 1.3 spsc -->
         <article class="project" id="proj-spsc" data-category="rust">
           <div class="project-head">
             <h3>
-              1.2. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 1.2">&para;</a>
+              1.3. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 1.3">&para;</a>
             </h3>
             <div class="project-links">
               <a href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">[code]</a>
@@ -194,11 +247,11 @@ stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
           </div>
         </article>
 
-        <!-- 1.3 c-infer -->
+        <!-- 1.4 c-infer -->
         <article class="project" id="proj-cinfer" data-category="c11">
           <div class="project-head">
             <h3>
-              1.3. <a class="proj-name" href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">c-infer</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cinfer" aria-label="Link to section 1.3">&para;</a>
+              1.4. <a class="proj-name" href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">c-infer</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cinfer" aria-label="Link to section 1.4">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/cinfer-architecture.html">[notes]</a>
@@ -233,11 +286,11 @@ ALL TESTS PASSED (8/8)</pre>
           </div>
         </article>
 
-        <!-- 1.4 balloc -->
+        <!-- 1.5 balloc -->
         <article class="project" id="proj-balloc" data-category="c11">
           <div class="project-head">
             <h3>
-              1.4. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 1.4">&para;</a>
+              1.5. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 1.5">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/balloc-architecture.html">[notes]</a>
@@ -269,11 +322,11 @@ $ make test
           </div>
         </article>
 
-        <!-- 1.5 vault -->
+        <!-- 1.6 vault -->
         <article class="project" id="proj-vault" data-category="c11">
           <div class="project-head">
             <h3>
-              1.5. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 1.5">&para;</a>
+              1.6. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 1.6">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/vault-architecture.html">[notes]</a>
@@ -304,11 +357,11 @@ PASS: DEL</pre>
           </div>
         </article>
 
-        <!-- 1.6 PINN -->
+        <!-- 1.7 PINN -->
         <article class="project" id="proj-pinn" data-category="ml">
           <div class="project-head">
             <h3>
-              1.6. <a class="proj-name" href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">PINN</a><span class="lang">[Python]</span><a class="pilcrow" href="#proj-pinn" aria-label="Link to section 1.6">&para;</a>
+              1.7. <a class="proj-name" href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">PINN</a><span class="lang">[Python]</span><a class="pilcrow" href="#proj-pinn" aria-label="Link to section 1.7">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/pinn-architecture.html">[notes]</a>
