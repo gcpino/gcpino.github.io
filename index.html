@@ -179,17 +179,19 @@ X-Wing (esk)   Decaps       |    1216 |    1120 |    2464 |   258186 | 109.4</pr
           </div>
           <div class="project-body">
           <p class="project-desc">
-            Freestanding, zero-allocation IPsec ESP data-plane engine. Handles in-place packet
-            encryption, 5-tuple policy matching, 1024-bit anti-replay with 64-bit sequence numbers,
-            and make-before-break key rollover without any OS or heap dependencies.
+            Freestanding, zero-allocation IPsec ESP data-plane and optional RFC 7296 IKEv2 control
+            plane (<code>libcesp_ike.a</code>) integrating <code>c-xwing</code> hybrid post-quantum
+            key exchange. Handles in-place encryption, 5-tuple SPD policy matching &amp; TS
+            narrowing, 1024-bit anti-replay with 64-bit ESN, DPD, and make-before-break key
+            rollover with zero OS or heap dependencies.
           </p>
           <dl class="facts">
             <dt>Crypto</dt>
-            <dd>Constant-time ChaCha20-Poly1305 (6.81 cpb) and table-free AES-256-GCM</dd>
+            <dd>Constant-time ChaCha20-Poly1305 (6.81 cpb), table-free AES-256-GCM, X-Wing / ML-KEM-768 / X25519 IKEv2</dd>
             <dt>Footprint</dt>
-            <dd>1,944 B context + 516 B policy table, zero malloc/free</dd>
+            <dd>1,944 B ESP + 516 B SPD (libcesp.a); separate zero-alloc IKEv2 control plane (libcesp_ike.a)</dd>
             <dt>Verified</dt>
-            <dd>RFC 8439/7634/NIST vectors, dudect (|t| &le; 1.95), ctgrind, libFuzzer</dd>
+            <dd>Live strongSwan 5.9.13 interop (IKE + DPD + CREATE_CHILD_SA), TShark SK/ESP decrypt, dudect, ctgrind, libFuzzer</dd>
           </dl>
           <details>
             <summary>+ benchmark &amp; verification output</summary>
@@ -198,7 +200,9 @@ X-Wing (esk)   Decaps       |    1216 |    1120 |    2464 |   258186 | 109.4</pr
 [PASS] test_replay_esn:  RFC 6479 1024-bit window &amp; 64-bit ESN wrap
 [PASS] test_rekey_fsm:   SA lifetimes, rollover, and key wipe
 [PASS] test_spd:         RFC 4301 5-tuple selector engine
-[PASS] Zero heap/OS symbols in build/libcesp.a
+[PASS] test_ikev2:       X-Wing/ML-KEM-768/X25519 IKEv2, DPD, N(REKEY_SA), TS narrowing + SPD
+[PASS] Zero heap/OS symbols in build/libcesp.a and build/libcesp_ike.a
+[PASS] strongSwan 5.9.13 live interop: IKE_SA_INIT/AUTH, DPD, CREATE_CHILD_SA + N(REKEY_SA)
 [DUDECT] |t| &lt;= 1.95 (threshold &lt;= 4.5)  |  [CTGRIND] 0 secret branches
 [BENCH]  1400 B MTU: 6.81 cpb (ChaCha20-Poly1305)
 

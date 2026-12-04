@@ -25,27 +25,38 @@
       </header>
 
       <div class="rfc-title">
-        <h1>c-esp — Zero-Allocation IPsec ESP Data-Plane Engine</h1>
+        <h1>c-esp — Zero-Allocation IPsec ESP &amp; Post-Quantum IKEv2 Engine</h1>
         <div class="rfc-abstract-label">Abstract</div>
         <p>
-          Freestanding C11 IPsec ESP data-plane engine. Encrypts and authenticates packets in place
-          with no OS, socket, or heap dependencies.
+          Freestanding C11 IPsec ESP data-plane (<code>libcesp.a</code>) paired with a separate
+          zero-allocation RFC 7296 IKEv2 control plane (<code>libcesp_ike.a</code>) integrating
+          <code>c-xwing</code> hybrid post-quantum key exchange, DPD, retransmission timers, and
+          automatic SPD Traffic Selector narrowing.
         </p>
       </div>
 
       <section id="flow">
         <div class="sec-head">
-          <h2>1. Packet Flow<a class="pilcrow" href="#flow" aria-label="Link to section 1">&para;</a></h2>
+          <h2>1. Control &amp; Data Plane Flow<a class="pilcrow" href="#flow" aria-label="Link to section 1">&para;</a></h2>
         </div>
-        <pre>TX:  [16B headroom | Payload | 34B tail]
-       -> 5-tuple SPD policy lookup (RFC 4301)
-       -> In-place AEAD (ChaCha20-Poly1305 or AES-256-GCM)
-       -> Wire: SPI(4) | Seq(4) | IV(8) | Ciphertext | Pad | ICV(16)
+        <pre>IKEv2 (libcesp_ike.a):
+  IKE_SA_INIT     : SA(ENCR/PRF-SHA256/KE) | KE(X-Wing/ML-KEM-768/X25519) | Nonce
+  IKE_AUTH (SK)   : IDi/IDr | AUTH(PSK) | SA(ESP SPI) | TSi | TSr
+                    -> narrows TS -> binds esp_spd_t -> esp_sa_install()
+  CREATE_CHILD_SA : N(REKEY_SA) | SA | Nonce | KE(PFS) | TSi | TSr
+                    -> esp_sa_rekey() + in-place SPD SPI rotation
+  INFORMATIONAL   : DPD liveness probes (esp_ike_poll) &amp; authenticated DELETE
 
-RX:  Wire frame
-       -> SA lookup in rx_sa_ring[4] (make-before-break rollover)
-       -> Phase 1: read-only 1024-bit anti-replay precheck
-       -> Phase 2: constant-time ICV verify &amp; decrypt -> commit bitmap</pre>
+ESP (libcesp.a):
+  TX: [16B headroom | Payload | 34B tail]
+        -> 5-tuple SPD policy lookup (RFC 4301)
+        -> In-place AEAD (ChaCha20-Poly1305 or AES-256-GCM)
+        -> Wire: SPI(4) | Seq(4) | IV(8) | Ciphertext | Pad | ICV(16)
+
+  RX: Wire frame
+        -> SA lookup in rx_sa_ring[4] (make-before-break rollover)
+        -> Phase 1: read-only 1024-bit anti-replay precheck
+        -> Phase 2: constant-time ICV verify &amp; decrypt -> commit bitmap</pre>
       </section>
 
       <section id="design">
@@ -54,9 +65,17 @@ RX:  Wire frame
         </div>
         <ul class="rfc-list">
           <li>
-            <strong>Caller-owned memory:</strong> all state lives in a 1,944 B
-            <code>esp_context_t</code> and a 516 B <code>esp_spd_t</code>. Zero calls to
-            <code>malloc</code> or <code>free</code>.
+            <strong>Caller-owned memory:</strong> ESP state lives in a 1,944 B
+            <code>esp_context_t</code> and 516 B <code>esp_spd_t</code>; the optional IKEv2 control
+            plane builds as a separate <code>libcesp_ike.a</code> with zero calls to
+            <code>malloc</code>, <code>free</code>, or OS APIs.
+          </li>
+          <li>
+            <strong>RFC 7296 + Post-Quantum IKEv2:</strong> implements standard §3.3 SA
+            Proposal/Transform negotiation, freestanding <code>PRF_HMAC_SHA2_256</code>, §2.5
+            critical-bit enforcement and error <code>NOTIFY</code> replies, §2.9 Traffic Selector
+            narrowing with automatic SPD rule binding, and <code>esp_ike_poll()</code>
+            retransmission backoff + DPD liveness.
           </li>
           <li>
             <strong>Two-phase anti-replay:</strong> sequence numbers are checked against a
@@ -76,6 +95,10 @@ RX:  Wire frame
           <h2>3. Verification<a class="pilcrow" href="#verification" aria-label="Link to section 3">&para;</a></h2>
         </div>
         <dl class="facts">
+          <dt>strongSwan</dt>
+          <dd>Live 5.9.13 interop (AES-256-GCM &amp; ChaCha20-Poly1305): IKE_SA_INIT/AUTH, DPD, CREATE_CHILD_SA + N(REKEY_SA), DELETE</dd>
+          <dt>TShark</dt>
+          <dd>4.2.2 live decryption of both IKE_AUTH SK payloads and bidirectional ESP frames (0 malformed)</dd>
           <dt>Throughput</dt>
           <dd>6.81 cycles/byte at 1400 B MTU (ChaCha20-Poly1305)</dd>
           <dt>Vectors</dt>
