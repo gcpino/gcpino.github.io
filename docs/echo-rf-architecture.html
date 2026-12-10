@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>echo-rf — Technical Note</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../theme.js"></script>
+  </head>
+
+  <body>
+    <main class="rfc">
+      <header class="rfc-meta" aria-label="Document metadata">
+        <span>Technical Note: echo-rf</span>
+        <span class="right">G. Corpas<button type="button" id="theme-toggle" class="theme-btn">[dark]</button></span>
+        <span><a href="../index.html#proj-echorf">&lt;- Portfolio</a></span>
+        <span class="right"><a href="https://github.com/gcpino/echo-rf" target="_blank" rel="noopener">github.com/gcpino/echo-rf</a></span>
+      </header>
+
+      <div class="rfc-title">
+        <h1>echo-rf — C++20 Ray-Tracing RF &amp; Radar Simulator</h1>
+        <div class="rfc-abstract-label">Abstract</div>
+        <p>
+          Dependency-free C++20 electromagnetic ray-tracing and radar signal simulator
+          (<code>libecho_rf.a</code>) built on a 32-byte cache-aligned 8-bin SAH BVH. Supports
+          coherent multi-bounce RF physics (complex TE/TM Fresnel, Bragg/SPM rough-surface
+          backscatter, Friis, bistatic Doppler), 77 GHz FMCW Range-Doppler with 2D CA-CFAR and
+          Micro-Doppler STFT, Polarimetric Pauli RGB SAR, 2D/3D Time-Domain Backprojection, and
+          native Wavefront <code>.obj</code> mesh scanning.
+        </p>
+        <div class="rfc-links">
+          <a href="echo-rf-viewer.html">[interactive 3d sar viewer]</a>
+          <a href="https://github.com/gcpino/echo-rf/blob/main/docs/THEORY.pdf" target="_blank" rel="noopener">[theory pdf]</a>
+          <a href="https://github.com/gcpino/echo-rf/blob/main/docs/ARCHITECTURE.pdf" target="_blank" rel="noopener">[architecture pdf]</a>
+        </div>
+      </div>
+
+      <section id="pipeline">
+        <div class="sec-head">
+          <h2>1. Pipeline Architecture<a class="pilcrow" href="#pipeline" aria-label="Link to section 1">&para;</a></h2>
+        </div>
+        <pre>3D Scene (Procedural Primitives + Native Wavefront .obj Loader)
+  -&gt; 32-byte Cache-Aligned Flat 8-Bin SAH BVH (2 nodes / 64 B cache line)
+  -&gt; Coherent RF Physics (TE/TM Fresnel, Bragg/SPM, NEE Shadows, Bistatic Doppler)
+       |--&gt; FMCW I/Q (double-precision phase) -&gt; 2D Hann FFT -&gt; 2D CA-CFAR &amp; STFT
+       |--&gt; 2D / Polarimetric SAR (TDBP + OpenMP) -&gt; Inferno &amp; Pauli RGB .ppm
+       +--&gt; 3D Planar Aperture SAR -&gt; Volumetric Voxels -&gt; .ply Point Cloud + MIPs</pre>
+      </section>
+
+      <section id="results">
+        <div class="sec-head">
+          <h2>2. Simulated Radar Outputs<a class="pilcrow" href="#results" aria-label="Link to section 2">&para;</a></h2>
+        </div>
+        <figure class="figure">
+          <img
+            src="../assets/echo-rf-airfield.png"
+            alt="Airborne UWB Stripmap SAR reconstruction vs geometric ground truth"
+            loading="lazy"
+          />
+          <figcaption>
+            Fig 1. 2.0 GHz UWB airborne stripmap SAR over a 7,236-triangle airfield (360 pulses,
+            24,000 fixed phase-center scatterers + BVH shadows, 641 ms).
+          </figcaption>
+        </figure>
+        <figure class="figure">
+          <img
+            src="../assets/echo-rf-polsar.png"
+            alt="Polarimetric Pauli RGB SAR decomposition and 24 GHz UAV rotor Micro-Doppler STFT"
+            loading="lazy"
+          />
+          <figcaption>
+            Fig 2. Shared-peak Polarimetric Pauli RGB SAR (Bragg/SPM terrain in Blue, vertical
+            dihedrals in Red) and 24 GHz hovering 2-blade UAV rotor Micro-Doppler STFT.
+          </figcaption>
+        </figure>
+        <figure class="figure">
+          <img
+            src="../assets/echo-rf-obj-gallery.png"
+            alt="Wavefront .obj mesh SAR scans of Utah Teapot, Cow, and Stanford Bunny"
+            loading="lazy"
+          />
+          <figcaption>
+            Fig 3. Coherent UWB SAR scans of external Wavefront <code>.obj</code> meshes (Utah
+            Teapot, Cow, and 69,451-triangle Stanford Bunny).
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="verification">
+        <div class="sec-head">
+          <h2>3. Benchmarks &amp; Verification<a class="pilcrow" href="#verification" aria-label="Link to section 3">&para;</a></h2>
+        </div>
+        <dl class="facts">
+          <dt>BVH Throughput</dt>
+          <dd>42.26 MRays/s (10T, 4,589.5x vs brute-force) on 19,200 triangles; 14.73 ms SAH build</dd>
+          <dt>Analytical Gates</dt>
+          <dd>9/9 physics suites: Two-Ray PEC (3.02e-7 rel err), Brewster null, Bragg invariance, FMCW, CA-CFAR, STFT, 2D/3D SAR</dd>
+          <dt>Sanitizers</dt>
+          <dd>Zero warnings (-Wall -Wextra -Werror -Wpedantic -Wshadow), 0 ASan/UBSan findings</dd>
+        </dl>
+      </section>
+
+      <footer class="rfc-footer">
+        <span><a href="../index.html#proj-echorf">&lt;- Back to Portfolio</a></span>
+        <span>gcpino.github.io</span>
+      </footer>
+    </main>
+  </body>
+</html>

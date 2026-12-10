@@ -66,37 +66,42 @@
             <a href="#projects">1. Projects</a>
             <ul class="rfc-toc-sub">
               <li class="toc-row">
-                <a href="#proj-xwing">1.1. c-xwing</a>
+                <a href="#proj-echorf">1.1. echo-rf</a>
+                <span class="toc-desc">Ray-tracing RF &amp; 2D/3D SAR radar simulator</span>
+                <span class="toc-lang">[C++20]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-xwing">1.2. c-xwing</a>
                 <span class="toc-desc">Hybrid post-quantum KEM (ML-KEM-768 + X25519)</span>
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-cesp">1.2. c-esp</a>
+                <a href="#proj-cesp">1.3. c-esp</a>
                 <span class="toc-desc">Zero-alloc IPsec ESP data-plane engine</span>
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-spsc">1.3. spsc</a>
+                <a href="#proj-spsc">1.4. spsc</a>
                 <span class="toc-desc">Lock-free SPSC ring buffer (498 Mops/s)</span>
                 <span class="toc-lang">[Rust]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-cinfer">1.4. c-infer</a>
+                <a href="#proj-cinfer">1.5. c-infer</a>
                 <span class="toc-desc">Dependency-free neural inference engine</span>
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-balloc">1.5. balloc</a>
+                <a href="#proj-balloc">1.6. balloc</a>
                 <span class="toc-desc">Bounded pre-allocated C allocators</span>
                 <span class="toc-lang">[C]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-vault">1.6. vault</a>
+                <a href="#proj-vault">1.7. vault</a>
                 <span class="toc-desc">Persistent key-value store + epoll server</span>
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-pinn">1.7. PINN</a>
+                <a href="#proj-pinn">1.8. PINN</a>
                 <span class="toc-desc">Unsupervised 1D heat equation PDE solver</span>
                 <span class="toc-lang">[Python]</span>
               </li>
@@ -118,11 +123,60 @@
           </div>
         </div>
 
-        <!-- 1.1 c-xwing -->
+        <!-- 1.1 echo-rf -->
+        <article class="project" id="proj-echorf" data-category="ml">
+          <div class="project-head">
+            <h3>
+              1.1. <a class="proj-name" href="https://github.com/gcpino/echo-rf" target="_blank" rel="noopener">echo-rf</a><span class="lang">[C++20]</span><a class="pilcrow" href="#proj-echorf" aria-label="Link to section 1.1">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="docs/echo-rf-architecture.html">[notes]</a>
+              <a href="docs/echo-rf-viewer.html">[3d viewer]</a>
+              <a href="https://github.com/gcpino/echo-rf" target="_blank" rel="noopener">[code]</a>
+            </div>
+          </div>
+          <div class="project-body">
+          <p class="project-desc">
+            Dependency-free C++20 electromagnetic ray-tracing and radar simulator built on a
+            32-byte cache-aligned 8-bin SAH BVH. Implements coherent multi-bounce RF physics
+            (TE/TM Fresnel, Bragg/SPM, bistatic Doppler), 77 GHz FMCW Range-Doppler with 2D CA-CFAR
+            and Micro-Doppler STFT, Polarimetric Pauli RGB SAR, 2D/3D volumetric backprojection,
+            and native Wavefront <code>.obj</code> mesh scanning.
+          </p>
+          <dl class="facts">
+            <dt>BVH</dt>
+            <dd>42.26 MRays/s (10T, 4,589.5x vs brute-force) on 19,200 triangles; 14.73 ms SAH build</dd>
+            <dt>SAR</dt>
+            <dd>7,236-tri airfield (360 pulses) in 641 ms; 69,451-tri Stanford Bunny in 598 ms</dd>
+            <dt>Verified</dt>
+            <dd>9/9 physics suites (Two-Ray PEC 3.02e-7 rel err, Brewster null, Bragg, CA-CFAR, STFT, ASan/UBSan)</dd>
+          </dl>
+          <details>
+            <summary>+ airborne SAR comparison &amp; benchmark output</summary>
+            <figure class="figure">
+              <img
+                src="assets/echo-rf-airfield.png"
+                alt="Airborne UWB Stripmap SAR reconstruction vs geometric ground truth"
+                loading="lazy"
+              />
+              <figcaption>
+                Fig 1. 2.0 GHz UWB stripmap SAR reconstruction vs geometric ground truth (40 m x 40 m swath).
+              </figcaption>
+            </figure>
+            <pre>$ ./build/bench_echo_rf &amp;&amp; ctest --test-dir build
+Brute-Force (1T) :  0.009 MRays/s
+SAH BVH     (1T) : 11.513 MRays/s (1250.4x speedup)
+SAH BVH    (10T) : 42.259 MRays/s (4589.5x speedup)
+ALL ECHO-RF ANALYTICAL &amp; PHYSICS GATES PASSED (9/9)</pre>
+          </details>
+          </div>
+        </article>
+
+        <!-- 1.2 c-xwing -->
         <article class="project" id="proj-xwing" data-category="c11">
           <div class="project-head">
             <h3>
-              1.1. <a class="proj-name" href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">c-xwing</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-xwing" aria-label="Link to section 1.1">&para;</a>
+              1.2. <a class="proj-name" href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">c-xwing</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-xwing" aria-label="Link to section 1.2">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/xwing-architecture.html">[notes]</a>
@@ -166,11 +220,11 @@ X-Wing (esk)   Decaps       |    1216 |    1120 |    2464 |   258186 | 109.4</pr
           </div>
         </article>
 
-        <!-- 1.2 c-esp -->
+        <!-- 1.3 c-esp -->
         <article class="project" id="proj-cesp" data-category="c11">
           <div class="project-head">
             <h3>
-              1.2. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 1.2">&para;</a>
+              1.3. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 1.3">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/cesp-architecture.html">[notes]</a>
@@ -216,11 +270,11 @@ sigma = 384.0  |   88.64%   |   58.94%    |     6.45%</pre>
           </div>
         </article>
 
-        <!-- 1.3 spsc -->
+        <!-- 1.4 spsc -->
         <article class="project" id="proj-spsc" data-category="rust">
           <div class="project-head">
             <h3>
-              1.3. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 1.3">&para;</a>
+              1.4. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 1.4">&para;</a>
             </h3>
             <div class="project-links">
               <a href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">[code]</a>
@@ -251,11 +305,11 @@ stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
           </div>
         </article>
 
-        <!-- 1.4 c-infer -->
+        <!-- 1.5 c-infer -->
         <article class="project" id="proj-cinfer" data-category="c11">
           <div class="project-head">
             <h3>
-              1.4. <a class="proj-name" href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">c-infer</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cinfer" aria-label="Link to section 1.4">&para;</a>
+              1.5. <a class="proj-name" href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">c-infer</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cinfer" aria-label="Link to section 1.5">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/cinfer-architecture.html">[notes]</a>
@@ -290,11 +344,11 @@ ALL TESTS PASSED (8/8)</pre>
           </div>
         </article>
 
-        <!-- 1.5 balloc -->
+        <!-- 1.6 balloc -->
         <article class="project" id="proj-balloc" data-category="c11">
           <div class="project-head">
             <h3>
-              1.5. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 1.5">&para;</a>
+              1.6. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 1.6">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/balloc-architecture.html">[notes]</a>
@@ -326,11 +380,11 @@ $ make test
           </div>
         </article>
 
-        <!-- 1.6 vault -->
+        <!-- 1.7 vault -->
         <article class="project" id="proj-vault" data-category="c11">
           <div class="project-head">
             <h3>
-              1.6. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 1.6">&para;</a>
+              1.7. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 1.7">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/vault-architecture.html">[notes]</a>
@@ -361,11 +415,11 @@ PASS: DEL</pre>
           </div>
         </article>
 
-        <!-- 1.7 PINN -->
+        <!-- 1.8 PINN -->
         <article class="project" id="proj-pinn" data-category="ml">
           <div class="project-head">
             <h3>
-              1.7. <a class="proj-name" href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">PINN</a><span class="lang">[Python]</span><a class="pilcrow" href="#proj-pinn" aria-label="Link to section 1.7">&para;</a>
+              1.8. <a class="proj-name" href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">PINN</a><span class="lang">[Python]</span><a class="pilcrow" href="#proj-pinn" aria-label="Link to section 1.8">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/pinn-architecture.html">[notes]</a>
