@@ -60,10 +60,18 @@
       </div>
 
       <nav class="rfc-toc" aria-label="Table of contents">
-        <div class="rfc-toc-title">Table of Contents</div>
+        <div class="rfc-toc-head">
+          <div class="rfc-toc-title">Table of Contents</div>
+          <div class="filters" role="tablist" aria-label="Filter categories">
+            <button type="button" class="filter-btn active" data-filter="all" aria-selected="true">[all]</button>
+            <button type="button" class="filter-btn" data-filter="physics-ml" aria-selected="false">[physics &amp; ml]</button>
+            <button type="button" class="filter-btn" data-filter="crypto-net" aria-selected="false">[crypto &amp; net]</button>
+            <button type="button" class="filter-btn" data-filter="systems" aria-selected="false">[systems]</button>
+          </div>
+        </div>
         <ul class="rfc-toc-list">
           <li>
-            <a href="#projects">1. Projects</a>
+            <a class="toc-section" href="#physics-ml">1. Computational Physics &amp; ML</a>
             <ul class="rfc-toc-sub">
               <li class="toc-row">
                 <a href="#proj-echorf">1.1. echo-rf</a>
@@ -71,60 +79,66 @@
                 <span class="toc-lang">[C++20]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-xwing">1.2. c-xwing</a>
-                <span class="toc-desc">Hybrid post-quantum KEM (ML-KEM-768 + X25519)</span>
-                <span class="toc-lang">[C11]</span>
-              </li>
-              <li class="toc-row">
-                <a href="#proj-cesp">1.3. c-esp</a>
-                <span class="toc-desc">Zero-alloc IPsec ESP data-plane engine</span>
-                <span class="toc-lang">[C11]</span>
-              </li>
-              <li class="toc-row">
-                <a href="#proj-spsc">1.4. spsc</a>
-                <span class="toc-desc">Lock-free SPSC ring buffer (498 Mops/s)</span>
-                <span class="toc-lang">[Rust]</span>
-              </li>
-              <li class="toc-row">
-                <a href="#proj-cinfer">1.5. c-infer</a>
+                <a href="#proj-cinfer">1.2. c-infer</a>
                 <span class="toc-desc">Dependency-free neural inference engine</span>
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-balloc">1.6. balloc</a>
-                <span class="toc-desc">Bounded pre-allocated C allocators</span>
-                <span class="toc-lang">[C]</span>
-              </li>
-              <li class="toc-row">
-                <a href="#proj-vault">1.7. vault</a>
-                <span class="toc-desc">Persistent key-value store + epoll server</span>
-                <span class="toc-lang">[C11]</span>
-              </li>
-              <li class="toc-row">
-                <a href="#proj-pinn">1.8. PINN</a>
+                <a href="#proj-pinn">1.3. PINN</a>
                 <span class="toc-desc">Unsupervised 1D heat equation PDE solver</span>
                 <span class="toc-lang">[Python]</span>
               </li>
             </ul>
           </li>
-          <li><a href="#about">2. About</a></li>
-          <li><a href="#contact">3. Contact</a></li>
+          <li>
+            <a class="toc-section" href="#crypto-net">2. Cryptography &amp; Networking</a>
+            <ul class="rfc-toc-sub">
+              <li class="toc-row">
+                <a href="#proj-xwing">2.1. c-xwing</a>
+                <span class="toc-desc">Hybrid post-quantum KEM (ML-KEM-768 + X25519)</span>
+                <span class="toc-lang">[C11]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-cesp">2.2. c-esp</a>
+                <span class="toc-desc">Zero-alloc IPsec ESP data-plane &amp; IKEv2 engine</span>
+                <span class="toc-lang">[C11]</span>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a class="toc-section" href="#systems">3. Systems &amp; Storage</a>
+            <ul class="rfc-toc-sub">
+              <li class="toc-row">
+                <a href="#proj-spsc">3.1. spsc</a>
+                <span class="toc-desc">Lock-free SPSC ring buffer (498 Mops/s)</span>
+                <span class="toc-lang">[Rust]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-balloc">3.2. balloc</a>
+                <span class="toc-desc">Bounded pre-allocated C allocators</span>
+                <span class="toc-lang">[C]</span>
+              </li>
+              <li class="toc-row">
+                <a href="#proj-vault">3.3. vault</a>
+                <span class="toc-desc">Persistent key-value store + epoll server</span>
+                <span class="toc-lang">[C11]</span>
+              </li>
+            </ul>
+          </li>
+          <li class="toc-meta-start"><a class="toc-section" href="#about">4. About</a></li>
+          <li><a class="toc-section" href="#contact">5. Contact</a></li>
         </ul>
       </nav>
 
-      <section id="projects">
+      <!-- 1. Computational Physics & ML -->
+      <section class="category-section" id="physics-ml" data-category="physics-ml">
         <div class="sec-head">
-          <h2>1. Projects<a class="pilcrow" href="#projects" aria-label="Link to section 1">&para;</a></h2>
-          <div class="filters" role="tablist" aria-label="Filter projects">
-            <button type="button" class="filter-btn active" data-filter="all" aria-selected="true">[all]</button>
-            <button type="button" class="filter-btn" data-filter="c11" aria-selected="false">[c11]</button>
-            <button type="button" class="filter-btn" data-filter="rust" aria-selected="false">[rust]</button>
-            <button type="button" class="filter-btn" data-filter="ml" aria-selected="false">[physics &amp; ml]</button>
-          </div>
+          <h2>1. Computational Physics &amp; ML<a class="pilcrow" href="#physics-ml" aria-label="Link to section 1">&para;</a></h2>
+          <span class="sec-count">3 projects</span>
         </div>
 
         <!-- 1.1 echo-rf -->
-        <article class="project" id="proj-echorf" data-category="ml">
+        <article class="project" id="proj-echorf">
           <div class="project-head">
             <h3>
               1.1. <a class="proj-name" href="https://github.com/gcpino/echo-rf" target="_blank" rel="noopener">echo-rf</a><span class="lang">[C++20]</span><a class="pilcrow" href="#proj-echorf" aria-label="Link to section 1.1">&para;</a>
@@ -172,11 +186,99 @@ ALL ECHO-RF ANALYTICAL &amp; PHYSICS GATES PASSED (9/9)</pre>
           </div>
         </article>
 
-        <!-- 1.2 c-xwing -->
-        <article class="project" id="proj-xwing" data-category="c11">
+        <!-- 1.2 c-infer -->
+        <article class="project" id="proj-cinfer">
           <div class="project-head">
             <h3>
-              1.2. <a class="proj-name" href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">c-xwing</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-xwing" aria-label="Link to section 1.2">&para;</a>
+              1.2. <a class="proj-name" href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">c-infer</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cinfer" aria-label="Link to section 1.2">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="docs/cinfer-architecture.html">[notes]</a>
+              <a href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">[code]</a>
+            </div>
+          </div>
+          <div class="project-body">
+          <p class="project-desc">
+            Minimal neural-network inference runtime in pure C11 with no BLAS or external libraries.
+            Exports trained PyTorch models into a compact binary format (<code>.cinf</code>) and
+            runs forward passes inside a single pre-allocated arena.
+          </p>
+          <dl class="facts">
+            <dt>Layers</dt>
+            <dd>Linear, Conv2D, MaxPool2D, Flatten, ReLU, Sigmoid, stable Softmax</dd>
+            <dt>Parity</dt>
+            <dd>&lt; 1e-5 abs vs PyTorch (bit-exact pooling/flatten), 0 forward allocs</dd>
+          </dl>
+          <details>
+            <summary>+ test suite output</summary>
+            <pre>$ make test
+test_linear           [tol 1e-5]: OK
+test_conv2d           [tol 1e-5]: OK
+test_maxpool2d        [bit-exact]: OK
+test_flatten          [bit-exact]: OK
+test_relu             [tol 1e-6]: OK
+test_softmax          [tol 1e-6]: OK
+test_end_to_end       [tol 1e-5]: OK
+test_no_alloc_forward [0 bytes]: OK
+ALL TESTS PASSED (8/8)</pre>
+          </details>
+          </div>
+        </article>
+
+        <!-- 1.3 PINN -->
+        <article class="project" id="proj-pinn">
+          <div class="project-head">
+            <h3>
+              1.3. <a class="proj-name" href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">PINN</a><span class="lang">[Python]</span><a class="pilcrow" href="#proj-pinn" aria-label="Link to section 1.3">&para;</a>
+            </h3>
+            <div class="project-links">
+              <a href="docs/pinn-architecture.html">[notes]</a>
+              <a href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">[code]</a>
+            </div>
+          </div>
+          <div class="project-body">
+          <p class="project-desc">
+            Physics-informed neural network solving the 1D heat equation
+            (<code>du/dt = alpha * d2u/dx2</code>) without training data, by minimizing the PDE
+            residual directly through PyTorch autograd.
+          </p>
+          <dl class="facts">
+            <dt>Model</dt>
+            <dd>3x32 Tanh MLP on (x, t) in [0, 1]^2, IC sin(pi*x), BC u = 0</dd>
+            <dt>Accuracy</dt>
+            <dd>1.6e-3 relative L2 error vs exact Fourier solution (80x80 grid)</dd>
+          </dl>
+          <details>
+            <summary>+ comparison plot vs analytical solution</summary>
+            <figure class="figure">
+              <img
+                src="assets/pinn-comparison.png"
+                alt="PINN solution of the 1D heat equation compared with the analytical solution"
+                width="2520"
+                height="720"
+                loading="lazy"
+              />
+              <figcaption>
+                Fig 1. Predicted field (left), exact Fourier solution (center), pointwise error (right).
+              </figcaption>
+            </figure>
+          </details>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. Cryptography & Networking -->
+      <section class="category-section" id="crypto-net" data-category="crypto-net">
+        <div class="sec-head">
+          <h2>2. Cryptography &amp; Networking<a class="pilcrow" href="#crypto-net" aria-label="Link to section 2">&para;</a></h2>
+          <span class="sec-count">2 projects</span>
+        </div>
+
+        <!-- 2.1 c-xwing -->
+        <article class="project" id="proj-xwing">
+          <div class="project-head">
+            <h3>
+              2.1. <a class="proj-name" href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">c-xwing</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-xwing" aria-label="Link to section 2.1">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/xwing-architecture.html">[notes]</a>
@@ -220,11 +322,11 @@ X-Wing (esk)   Decaps       |    1216 |    1120 |    2464 |   258186 | 109.4</pr
           </div>
         </article>
 
-        <!-- 1.3 c-esp -->
-        <article class="project" id="proj-cesp" data-category="c11">
+        <!-- 2.2 c-esp -->
+        <article class="project" id="proj-cesp">
           <div class="project-head">
             <h3>
-              1.3. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 1.3">&para;</a>
+              2.2. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 2.2">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/cesp-architecture.html">[notes]</a>
@@ -269,12 +371,20 @@ sigma = 384.0  |   88.64%   |   58.94%    |     6.45%</pre>
           </details>
           </div>
         </article>
+      </section>
 
-        <!-- 1.4 spsc -->
-        <article class="project" id="proj-spsc" data-category="rust">
+      <!-- 3. Systems & Storage -->
+      <section class="category-section" id="systems" data-category="systems">
+        <div class="sec-head">
+          <h2>3. Systems &amp; Storage<a class="pilcrow" href="#systems" aria-label="Link to section 3">&para;</a></h2>
+          <span class="sec-count">3 projects</span>
+        </div>
+
+        <!-- 3.1 spsc -->
+        <article class="project" id="proj-spsc">
           <div class="project-head">
             <h3>
-              1.4. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 1.4">&para;</a>
+              3.1. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 3.1">&para;</a>
             </h3>
             <div class="project-links">
               <a href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">[code]</a>
@@ -305,50 +415,11 @@ stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
           </div>
         </article>
 
-        <!-- 1.5 c-infer -->
-        <article class="project" id="proj-cinfer" data-category="c11">
+        <!-- 3.2 balloc -->
+        <article class="project" id="proj-balloc">
           <div class="project-head">
             <h3>
-              1.5. <a class="proj-name" href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">c-infer</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cinfer" aria-label="Link to section 1.5">&para;</a>
-            </h3>
-            <div class="project-links">
-              <a href="docs/cinfer-architecture.html">[notes]</a>
-              <a href="https://github.com/gcpino/c-infer" target="_blank" rel="noopener">[code]</a>
-            </div>
-          </div>
-          <div class="project-body">
-          <p class="project-desc">
-            Minimal neural-network inference runtime in pure C11 with no BLAS or external libraries.
-            Exports trained PyTorch models into a compact binary format (<code>.cinf</code>) and
-            runs forward passes inside a single pre-allocated arena.
-          </p>
-          <dl class="facts">
-            <dt>Layers</dt>
-            <dd>Linear, Conv2D, MaxPool2D, Flatten, ReLU, Sigmoid, stable Softmax</dd>
-            <dt>Parity</dt>
-            <dd>&lt; 1e-5 abs vs PyTorch (bit-exact pooling/flatten), 0 forward allocs</dd>
-          </dl>
-          <details>
-            <summary>+ test suite output</summary>
-            <pre>$ make test
-test_linear           [tol 1e-5]: OK
-test_conv2d           [tol 1e-5]: OK
-test_maxpool2d        [bit-exact]: OK
-test_flatten          [bit-exact]: OK
-test_relu             [tol 1e-6]: OK
-test_softmax          [tol 1e-6]: OK
-test_end_to_end       [tol 1e-5]: OK
-test_no_alloc_forward [0 bytes]: OK
-ALL TESTS PASSED (8/8)</pre>
-          </details>
-          </div>
-        </article>
-
-        <!-- 1.6 balloc -->
-        <article class="project" id="proj-balloc" data-category="c11">
-          <div class="project-head">
-            <h3>
-              1.6. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 1.6">&para;</a>
+              3.2. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 3.2">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/balloc-architecture.html">[notes]</a>
@@ -380,11 +451,11 @@ $ make test
           </div>
         </article>
 
-        <!-- 1.7 vault -->
-        <article class="project" id="proj-vault" data-category="c11">
+        <!-- 3.3 vault -->
+        <article class="project" id="proj-vault">
           <div class="project-head">
             <h3>
-              1.7. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 1.7">&para;</a>
+              3.3. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 3.3">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/vault-architecture.html">[notes]</a>
@@ -414,52 +485,11 @@ PASS: DEL</pre>
           </details>
           </div>
         </article>
-
-        <!-- 1.8 PINN -->
-        <article class="project" id="proj-pinn" data-category="ml">
-          <div class="project-head">
-            <h3>
-              1.8. <a class="proj-name" href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">PINN</a><span class="lang">[Python]</span><a class="pilcrow" href="#proj-pinn" aria-label="Link to section 1.8">&para;</a>
-            </h3>
-            <div class="project-links">
-              <a href="docs/pinn-architecture.html">[notes]</a>
-              <a href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">[code]</a>
-            </div>
-          </div>
-          <div class="project-body">
-          <p class="project-desc">
-            Physics-informed neural network solving the 1D heat equation
-            (<code>du/dt = alpha * d2u/dx2</code>) without training data, by minimizing the PDE
-            residual directly through PyTorch autograd.
-          </p>
-          <dl class="facts">
-            <dt>Model</dt>
-            <dd>3x32 Tanh MLP on (x, t) in [0, 1]^2, IC sin(pi*x), BC u = 0</dd>
-            <dt>Accuracy</dt>
-            <dd>1.6e-3 relative L2 error vs exact Fourier solution (80x80 grid)</dd>
-          </dl>
-          <details>
-            <summary>+ comparison plot vs analytical solution</summary>
-            <figure class="figure">
-              <img
-                src="assets/pinn-comparison.png"
-                alt="PINN solution of the 1D heat equation compared with the analytical solution"
-                width="2520"
-                height="720"
-                loading="lazy"
-              />
-              <figcaption>
-                Fig 1. Predicted field (left), exact Fourier solution (center), pointwise error (right).
-              </figcaption>
-            </figure>
-          </details>
-          </div>
-        </article>
       </section>
 
       <section id="about">
         <div class="sec-head">
-          <h2>2. About<a class="pilcrow" href="#about" aria-label="Link to section 2">&para;</a></h2>
+          <h2>4. About<a class="pilcrow" href="#about" aria-label="Link to section 4">&para;</a></h2>
         </div>
         <div class="sec-body prose">
           <p>
@@ -476,7 +506,7 @@ PASS: DEL</pre>
 
       <section id="contact">
         <div class="sec-head">
-          <h2>3. Contact<a class="pilcrow" href="#contact" aria-label="Link to section 3">&para;</a></h2>
+          <h2>5. Contact<a class="pilcrow" href="#contact" aria-label="Link to section 5">&para;</a></h2>
         </div>
         <div class="sec-body">
           <dl class="facts">
@@ -498,19 +528,33 @@ PASS: DEL</pre>
 
     <script>
       const buttons = document.querySelectorAll(".filter-btn");
-      const projects = document.querySelectorAll(".project");
+      const sections = document.querySelectorAll(".category-section");
+      const tocLinks = document.querySelectorAll(".rfc-toc a");
+
+      function applyFilter(filter) {
+        buttons.forEach((b) => {
+          const active = b.dataset.filter === filter;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        sections.forEach((sec) => {
+          sec.hidden = filter !== "all" && sec.dataset.category !== filter;
+        });
+      }
 
       buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const filter = btn.dataset.filter;
-          buttons.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", String(active));
-          });
-          projects.forEach((p) => {
-            p.hidden = filter !== "all" && p.dataset.category !== filter;
-          });
+        btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+      });
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          const targetId = link.getAttribute("href");
+          if (!targetId || !targetId.startsWith("#")) return;
+          const target = document.querySelector(targetId);
+          const parentSec = target && target.closest(".category-section");
+          if (parentSec && parentSec.hidden) {
+            applyFilter("all");
+          }
         });
       });
     </script>
