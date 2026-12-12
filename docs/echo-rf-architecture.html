@@ -37,6 +37,7 @@
         </p>
         <div class="rfc-links">
           <a href="echo-rf-viewer.html">[interactive 3d sar viewer]</a>
+          <a href="echo-rf-tracking.html">[kalman tracking demo]</a>
           <a href="https://github.com/gcpino/echo-rf/blob/main/docs/THEORY.pdf" target="_blank" rel="noopener">[theory pdf]</a>
           <a href="https://github.com/gcpino/echo-rf/blob/main/docs/ARCHITECTURE.pdf" target="_blank" rel="noopener">[architecture pdf]</a>
         </div>
@@ -49,7 +50,7 @@
         <pre>3D Scene (Procedural Primitives + Native Wavefront .obj Loader)
   -&gt; 32-byte Cache-Aligned Flat 8-Bin SAH BVH (2 nodes / 64 B cache line)
   -&gt; Coherent RF Physics (TE/TM Fresnel, Bragg/SPM, NEE Shadows, Bistatic Doppler)
-       |--&gt; FMCW I/Q (double-precision phase) -&gt; 2D Hann FFT -&gt; 2D CA-CFAR &amp; STFT
+       |--&gt; FMCW I/Q (double-precision phase) -&gt; 2D Hann FFT -&gt; 2D CA-CFAR -&gt; Kalman Tracker &amp; STFT
        |--&gt; 2D / Polarimetric SAR (TDBP + OpenMP) -&gt; Inferno &amp; Pauli RGB .ppm
        +--&gt; 3D Planar Aperture SAR -&gt; Volumetric Voxels -&gt; .ply Point Cloud + MIPs</pre>
       </section>
@@ -107,7 +108,7 @@
           <dt>BVH Throughput</dt>
           <dd>42.26 MRays/s (10T, 4,589.5x vs brute-force) on 19,200 triangles; 14.73 ms SAH build</dd>
           <dt>Analytical Gates</dt>
-          <dd>9/9 physics suites: Two-Ray PEC (3.02e-7 rel err), Brewster null, Bragg invariance, FMCW, CA-CFAR, STFT, 2D/3D SAR</dd>
+          <dd>10/10 physics suites: Two-Ray PEC (3.02e-7 rel err), Brewster null, Bragg invariance, FMCW, CA-CFAR, Kalman tracking, STFT, 2D/3D SAR</dd>
           <dt>Sanitizers</dt>
           <dd>Zero warnings (-Wall -Wextra -Werror -Wpedantic -Wshadow), 0 ASan/UBSan findings</dd>
         </dl>

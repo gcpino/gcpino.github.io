@@ -148,6 +148,7 @@
             <div class="project-links">
               <a href="docs/echo-rf-architecture.html">[notes]</a>
               <a href="docs/echo-rf-viewer.html">[3d viewer]</a>
+              <a href="docs/echo-rf-tracking.html">[tracking]</a>
               <a href="https://github.com/gcpino/echo-rf" target="_blank" rel="noopener">[code]</a>
             </div>
           </div>
@@ -155,9 +156,10 @@
           <p class="project-desc">
             Dependency-free C++20 electromagnetic ray-tracing and radar simulator built on a
             32-byte cache-aligned 8-bin SAH BVH. Implements coherent multi-bounce RF physics
-            (TE/TM Fresnel, Bragg/SPM, bistatic Doppler), 77 GHz FMCW Range-Doppler with 2D CA-CFAR
-            and Micro-Doppler STFT, Polarimetric Pauli RGB SAR, 2D/3D volumetric backprojection,
-            and native Wavefront <code>.obj</code> mesh scanning.
+            (TE/TM Fresnel, Bragg/SPM, bistatic Doppler), 77 GHz FMCW Range-Doppler with 2D CA-CFAR,
+            Micro-Doppler STFT, and multi-target Kalman tracking (GNN + BVH occlusion coasting),
+            Polarimetric Pauli RGB SAR, 2D/3D volumetric backprojection, and native Wavefront
+            <code>.obj</code> mesh scanning.
           </p>
           <dl class="facts">
             <dt>BVH</dt>
@@ -165,7 +167,7 @@
             <dt>SAR</dt>
             <dd>7,236-tri airfield (360 pulses) in 641 ms; 69,451-tri Stanford Bunny in 598 ms</dd>
             <dt>Verified</dt>
-            <dd>9/9 physics suites (Two-Ray PEC 3.02e-7 rel err, Brewster null, Bragg, CA-CFAR, STFT, ASan/UBSan)</dd>
+            <dd>10/10 physics suites (Two-Ray PEC 3.02e-7 rel err, Brewster null, Bragg, CA-CFAR, Kalman tracking, STFT, ASan/UBSan)</dd>
           </dl>
           <details>
             <summary>+ airborne SAR comparison &amp; benchmark output</summary>
@@ -185,7 +187,7 @@
 Brute-Force (1T) :  0.009 MRays/s
 SAH BVH     (1T) : 11.513 MRays/s (1250.4x speedup)
 SAH BVH    (10T) : 42.259 MRays/s (4589.5x speedup)
-ALL ECHO-RF ANALYTICAL &amp; PHYSICS GATES PASSED (9/9)</pre>
+ALL ECHO-RF ANALYTICAL &amp; PHYSICS GATES PASSED (10/10)</pre>
           </details>
           </div>
         </article>
