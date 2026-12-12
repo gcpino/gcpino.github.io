@@ -353,7 +353,7 @@ X-Wing (esk)   Decaps       |    1216 |    1120 |    2464 |   258186 | 109.4</pr
             <dt>Footprint</dt>
             <dd>1,944 B ESP + 516 B SPD (libcesp.a); separate zero-alloc IKEv2 control plane (libcesp_ike.a)</dd>
             <dt>Verified</dt>
-            <dd>Live strongSwan 5.9.13 interop (IKE + DPD + CREATE_CHILD_SA), TShark SK/ESP decrypt, dudect, ctgrind, libFuzzer</dd>
+            <dd>Live Linux TUN/netns tunnel (587 Mbps iperf3, 298 live X-Wing rekeys, 0% loss), strongSwan 6.0.4 interop, TShark decrypt, dudect, ctgrind, libFuzzer</dd>
           </dl>
           <details>
             <summary>+ benchmark &amp; verification output</summary>
@@ -364,7 +364,8 @@ X-Wing (esk)   Decaps       |    1216 |    1120 |    2464 |   258186 | 109.4</pr
 [PASS] test_spd:         RFC 4301 5-tuple selector engine
 [PASS] test_ikev2:       X-Wing/ML-KEM-768/X25519 IKEv2, DPD, N(REKEY_SA), TS narrowing + SPD
 [PASS] Zero heap/OS symbols in build/libcesp.a and build/libcesp_ike.a
-[PASS] strongSwan 5.9.13 live interop: IKE_SA_INIT/AUTH, DPD, CREATE_CHILD_SA + N(REKEY_SA)
+[PASS] strongSwan 6.0.4 live interop: IKE_SA_INIT/AUTH, DPD, CREATE_CHILD_SA + N(REKEY_SA)
+[PASS] Linux TUN + ip netns: 587 Mbits/sec iperf3 (210 MB / 3s), 298 live X-Wing PFS rekeys, 0.115 ms RTT
 [DUDECT] |t| &lt;= 1.95 (threshold &lt;= 4.5)  |  [CTGRIND] 0 secret branches
 [BENCH]  1400 B MTU: 6.81 cpb (ChaCha20-Poly1305)
 
