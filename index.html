@@ -9,7 +9,7 @@
       content="Physicist and software engineer working across systems programming, scientific computing, and machine learning."
     />
     <meta name="author" content="Guillermo Corpas" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f4f4f2" />
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
@@ -20,11 +20,11 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gcpino.github.io" />
-    <meta property="og:image" content="https://gcpino.github.io/og.png?v=2" />
+    <meta property="og:image" content="https://gcpino.github.io/og.png?v=3" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://gcpino.github.io/og.png?v=2" />
+    <meta name="twitter:image" content="https://gcpino.github.io/og.png?v=3" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,7 +75,7 @@
             <a class="toc-section" href="#physics-ml">1. Computational Physics &amp; ML</a>
             <ul class="rfc-toc-sub">
               <li class="toc-row">
-                <a href="#proj-echorf">1.1. echo-rf</a>
+                <a href="#proj-echorf">1.1. echo-rf <span class="toc-star" title="Flagship project">*</span></a>
                 <span class="toc-desc">Ray-tracing RF &amp; 2D/3D SAR radar simulator</span>
                 <span class="toc-lang">[C++20]</span>
               </li>
@@ -95,12 +95,12 @@
             <a class="toc-section" href="#crypto-net">2. Cryptography &amp; Networking</a>
             <ul class="rfc-toc-sub">
               <li class="toc-row">
-                <a href="#proj-xwing">2.1. c-xwing</a>
+                <a href="#proj-xwing">2.1. c-xwing <span class="toc-star" title="Flagship project">*</span></a>
                 <span class="toc-desc">Hybrid post-quantum KEM (ML-KEM-768 + X25519)</span>
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-cesp">2.2. c-esp</a>
+                <a href="#proj-cesp">2.2. c-esp <span class="toc-star" title="Flagship project">*</span></a>
                 <span class="toc-desc">Zero-alloc IPsec ESP data-plane &amp; IKEv2 engine</span>
                 <span class="toc-lang">[C11]</span>
               </li>
@@ -129,6 +129,7 @@
           <li class="toc-meta-start"><a class="toc-section" href="#about">4. About</a></li>
           <li><a class="toc-section" href="#contact">5. Contact</a></li>
         </ul>
+        <div class="toc-legend">* flagship projects</div>
       </nav>
 
       <!-- 1. Computational Physics & ML -->
@@ -142,7 +143,7 @@
         <article class="project" id="proj-echorf">
           <div class="project-head">
             <h3>
-              1.1. <a class="proj-name" href="https://github.com/gcpino/echo-rf" target="_blank" rel="noopener">echo-rf</a><span class="lang">[C++20]</span><a class="pilcrow" href="#proj-echorf" aria-label="Link to section 1.1">&para;</a>
+              1.1. <a class="proj-name" href="https://github.com/gcpino/echo-rf" target="_blank" rel="noopener">echo-rf</a><span class="lang">[C++20]</span><span class="flagship">[flagship]</span><a class="pilcrow" href="#proj-echorf" aria-label="Link to section 1.1">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/echo-rf-architecture.html">[notes]</a>
@@ -170,8 +171,10 @@
             <summary>+ airborne SAR comparison &amp; benchmark output</summary>
             <figure class="figure">
               <img
-                src="assets/echo-rf-airfield.png"
+                src="assets/echo-rf-airfield.jpg"
                 alt="Airborne UWB Stripmap SAR reconstruction vs geometric ground truth"
+                width="1600"
+                height="863"
                 loading="lazy"
               />
               <figcaption>
@@ -279,7 +282,7 @@ ALL TESTS PASSED (8/8)</pre>
         <article class="project" id="proj-xwing">
           <div class="project-head">
             <h3>
-              2.1. <a class="proj-name" href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">c-xwing</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-xwing" aria-label="Link to section 2.1">&para;</a>
+              2.1. <a class="proj-name" href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">c-xwing</a><span class="lang">[C11]</span><span class="flagship">[flagship]</span><a class="pilcrow" href="#proj-xwing" aria-label="Link to section 2.1">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/xwing-architecture.html">[notes]</a>
@@ -290,7 +293,7 @@ ALL TESTS PASSED (8/8)</pre>
           <p class="project-desc">
             Freestanding, zero-allocation implementation of the X-Wing hybrid post-quantum KEM
             (<code>ML-KEM-768 + X25519</code>), standalone NIST FIPS 203 ML-KEM-768, RFC 7748
-            X25519, and FIPS 202 SHA-3/SHAKE behind a crypto-agile vtable (~930 LOC).
+            X25519, and FIPS 202 SHA-3/SHAKE behind a crypto-agile vtable.
           </p>
           <dl class="facts">
             <dt>Arithmetic</dt>
@@ -327,7 +330,7 @@ X-Wing (esk)   Decaps       |    1216 |    1120 |    2464 |   258186 | 109.4</pr
         <article class="project" id="proj-cesp">
           <div class="project-head">
             <h3>
-              2.2. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 2.2">&para;</a>
+              2.2. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><span class="flagship">[flagship]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 2.2">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/cesp-architecture.html">[notes]</a>
@@ -429,7 +432,7 @@ stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
           </div>
           <div class="project-body">
           <p class="project-desc">
-            Single-header C library (325 LOC) implementing three pre-allocated memory strategies
+            Single-header C library implementing three pre-allocated memory strategies
             over a 64-byte aligned slab: a bump arena, an O(1) fixed-size pool, and a first-fit
             coalescing heap.
           </p>
@@ -465,7 +468,7 @@ $ make test
           </div>
           <div class="project-body">
           <p class="project-desc">
-            Persistent key-value store (~605 LOC) with an FNV-1a hash table, POSIX read-write locks,
+            Persistent key-value store with an FNV-1a hash table, POSIX read-write locks,
             append-only write-ahead log for crash recovery, snapshots, and a non-blocking Linux
             <code>epoll</code> TCP server.
           </p>
@@ -505,7 +508,8 @@ PASS: DEL</pre>
           <p>
             I work with AI coding agents for implementation while owning the system architecture,
             specifications, physical and cryptographic invariants, and verification gates
-            (analytical benchmarks, NIST/RFC test vectors, sanitizers, and live interop).
+            (analytical benchmarks, NIST/RFC test vectors, sanitizers, and live interop) — see
+            <a href="docs/workflow.html">[engineering workflow note]</a>.
           </p>
         </div>
       </section>

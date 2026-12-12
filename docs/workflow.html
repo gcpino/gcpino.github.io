@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engineering Workflow — Spec-First &amp; AI-Assisted Implementation</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../theme.js"></script>
+  </head>
+
+  <body>
+    <main class="rfc">
+      <header class="rfc-meta" aria-label="Document metadata">
+        <span>Technical Note: Workflow</span>
+        <span class="right">G. Corpas<button type="button" id="theme-toggle" class="theme-btn">[dark]</button></span>
+        <span><a href="../index.html#about">&lt;- Portfolio</a></span>
+        <span class="right"><a href="https://github.com/gcpino" target="_blank" rel="noopener">github.com/gcpino</a></span>
+      </header>
+
+      <div class="rfc-title">
+        <h1>Specification-Driven Engineering with AI Coding Agents</h1>
+        <div class="rfc-abstract-label">Abstract</div>
+        <p>
+          How the projects on this site are built: I own the architecture, mathematical and
+          protocol specifications, invariants, and verification gates, while using AI coding
+          agents to accelerate implementation and auditing.
+        </p>
+      </div>
+
+      <section id="loop">
+        <div class="sec-head">
+          <h2>1. Development Loop<a class="pilcrow" href="#loop" aria-label="Link to section 1">&para;</a></h2>
+        </div>
+        <pre>1. Specification   -&gt; Threat model, memory budget, physics/RFC equations, API boundaries
+2. Invariants      -&gt; Zero-alloc, constant-time, alignment, bounds, determinism
+3. Oracles         -&gt; Analytical formulas, NIST/RFC KATs, reference interop, sanitizers
+4. Implementation  -&gt; AI coding agents generate scoped modules against the spec &amp; tests
+5. Audit &amp; Prune   -&gt; Adversarial review (edge cases, overflows, bloat) -&gt; CI gates</pre>
+      </section>
+
+      <section id="oracles">
+        <div class="sec-head">
+          <h2>2. Independent Verification Oracles<a class="pilcrow" href="#oracles" aria-label="Link to section 2">&para;</a></h2>
+        </div>
+        <div class="sec-body prose">
+          <p>
+            AI-assisted code is only as trustworthy as the checks it cannot game. Every project
+            is gated against external or analytical ground truth rather than self-authored
+            happy-path tests:
+          </p>
+          <dl class="facts">
+            <dt>echo-rf</dt>
+            <dd>Exact Two-Ray PEC interference (3.02e-7 rel err), Brewster null, Bragg invariance, BVH vs brute-force parity, ASan/UBSan</dd>
+            <dt>c-xwing</dt>
+            <dd>NIST ACVP FIPS 203, RFC 7748, IETF X-Wing KATs, dudect statistical timing checks (|t| &lt;= 4.5), freestanding Cortex-M4 build</dd>
+            <dt>c-esp</dt>
+            <dd>RFC 8439/7634/6479 vectors, live strongSwan 5.9.13 IKEv2 interop, TShark decrypt, dudect, ctgrind, libFuzzer, zero-symbol checks</dd>
+            <dt>c-infer</dt>
+            <dd>Numerical parity (&lt; 1e-5 abs) against PyTorch forward passes and GNU ld --wrap zero-malloc enforcement</dd>
+            <dt>spsc / balloc</dt>
+            <dd>Multi-threaded 2M-item FIFO + checksum stress tests, alignment/coalescing/overflow gates, strict -Wall -Wextra -Werror builds</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="division">
+        <div class="sec-head">
+          <h2>3. Division of Responsibility<a class="pilcrow" href="#division" aria-label="Link to section 3">&para;</a></h2>
+        </div>
+        <div class="sec-body">
+          <ul class="rfc-list">
+            <li><strong>Engineer (me):</strong> problem framing, data layouts (e.g. 32 B SAH BVH, Sans-IO state machines, arena lifecycles), trade-offs, security boundaries, oracle selection, and final audit.</li>
+            <li><strong>AI agents:</strong> fast drafting of C/C++/Rust/Python modules, test harnesses, edge-case fuzzing/audits, and mechanical refactors bounded by the spec.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="rfc-footer">
+        <span><a href="../index.html#about">&lt;- Back to Portfolio</a></span>
+        <span>gcpino.github.io</span>
+      </footer>
+    </main>
+  </body>
+</html>
