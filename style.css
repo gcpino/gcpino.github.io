@@ -394,6 +394,11 @@ pre {
 .figure {
   border: 1px solid var(--border);
   background: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.figure:last-child {
+  margin-bottom: 0;
 }
 
 .figure img {

@@ -9,3 +9,6 @@ Thumbs.db
 
 # Local Projects
 projects/
+
+# Agent local config
+.agents/
