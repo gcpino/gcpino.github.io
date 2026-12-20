@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guillermo Corpas — Systems &amp; Physics</title>
+    <title>Guillermo Corpas — Deterministic Systems, Numerical Compute &amp; Verification</title>
     <meta
       name="description"
-      content="Physicist and software engineer working across systems programming, scientific computing, and machine learning."
+      content="Physicist and software engineer building deterministic, zero-allocation C/C++ systems, numerical compute engines, and oracle-verified software."
     />
     <meta name="author" content="Guillermo Corpas" />
     <meta name="theme-color" content="#f4f4f2" />
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-    <meta property="og:title" content="Guillermo Corpas — Systems &amp; Physics" />
+    <meta property="og:title" content="Guillermo Corpas — Deterministic Systems, Numerical Compute &amp; Verification" />
     <meta
       property="og:description"
-      content="Physicist and software engineer working across systems programming, scientific computing, and machine learning."
+      content="Physicist and software engineer building deterministic, zero-allocation C/C++ systems, numerical compute engines, and oracle-verified software."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gcpino.github.io" />
@@ -41,7 +41,7 @@
       <header class="rfc-meta" aria-label="Document metadata">
         <span>gcpino.github.io</span>
         <span class="right">G. Corpas<button type="button" id="theme-toggle" class="theme-btn">[dark]</button></span>
-        <span>Category: Systems &amp; Physics</span>
+        <span>Category: Deterministic Systems &amp; Verification</span>
         <span class="right">December 2026</span>
       </header>
 
@@ -49,9 +49,10 @@
         <h1>Guillermo Corpas — Selected Work &amp; Technical Notes</h1>
         <div class="rfc-abstract-label">Abstract</div>
         <p>
-          Physicist and software engineer working across systems programming,
-          scientific computing, and machine learning. Projects here are architected,
-          specified, and verified by me; implemented with AI coding agents.
+          Physicist and software engineer focused on deterministic systems,
+          numerical compute, and verification. Every project below prioritizes
+          explicit memory layouts, zero hot-path allocations, and validation
+          against analytical or independent reference oracles.
         </p>
         <div class="rfc-links">
           <a href="https://github.com/gcpino" target="_blank" rel="noopener">github.com/gcpino</a>
@@ -63,18 +64,13 @@
       <nav class="rfc-toc" aria-label="Table of contents">
         <div class="rfc-toc-head">
           <div class="rfc-toc-title">Table of Contents</div>
-          <div class="filters" role="tablist" aria-label="Filter categories">
-            <button type="button" role="tab" class="filter-btn active" data-filter="all" aria-selected="true">[all]</button>
-            <button type="button" role="tab" class="filter-btn" data-filter="physics-ml" aria-selected="false">[physics &amp; ml]</button>
-            <button type="button" role="tab" class="filter-btn" data-filter="systems" aria-selected="false">[systems]</button>
-          </div>
         </div>
         <ul class="rfc-toc-list">
           <li>
-            <a class="toc-section" href="#physics-ml">1. Computational Physics &amp; ML</a>
+            <a class="toc-section" href="#projects">1. Selected Projects</a>
             <ul class="rfc-toc-sub">
               <li class="toc-row">
-                <a href="#proj-echorf">1.1. echo-rf <span class="toc-star" title="Flagship project">*</span></a>
+                <a href="#proj-echorf">1.1. echo-rf</a>
                 <span class="toc-desc">Ray-tracing RF &amp; 2D/3D SAR radar simulator</span>
                 <span class="toc-lang">[C++20]</span>
               </li>
@@ -84,42 +80,21 @@
                 <span class="toc-lang">[C11]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-pinn">1.3. PINN</a>
-                <span class="toc-desc">Unsupervised 1D heat equation PDE solver</span>
-                <span class="toc-lang">[Python]</span>
-              </li>
-            </ul>
-          </li>
-          <li>
-            <a class="toc-section" href="#systems">2. Systems &amp; Storage</a>
-            <ul class="rfc-toc-sub">
-              <li class="toc-row">
-                <a href="#proj-spsc">2.1. spsc</a>
+                <a href="#proj-spsc">1.3. spsc</a>
                 <span class="toc-desc">Lock-free SPSC ring buffer (498 Mops/s)</span>
                 <span class="toc-lang">[Rust]</span>
               </li>
-              <li class="toc-row">
-                <a href="#proj-balloc">2.2. balloc</a>
-                <span class="toc-desc">Bounded pre-allocated C allocators</span>
-                <span class="toc-lang">[C]</span>
-              </li>
-              <li class="toc-row">
-                <a href="#proj-vault">2.3. vault</a>
-                <span class="toc-desc">Persistent key-value store + epoll server</span>
-                <span class="toc-lang">[C11]</span>
-              </li>
             </ul>
           </li>
-          <li class="toc-meta-start"><a class="toc-section" href="#about">3. About</a></li>
-          <li><a class="toc-section" href="#contact">4. Contact</a></li>
+          <li class="toc-meta-start"><a class="toc-section" href="#about">2. About</a></li>
+          <li><a class="toc-section" href="#contact">3. Contact</a></li>
         </ul>
-        <div class="toc-legend">* flagship projects</div>
       </nav>
 
-      <!-- 1. Computational Physics & ML -->
-      <section class="category-section" id="physics-ml" data-category="physics-ml">
+      <!-- 1. Selected Projects -->
+      <section id="projects">
         <div class="sec-head">
-          <h2>1. Computational Physics &amp; ML<a class="pilcrow" href="#physics-ml" aria-label="Link to section 1">&para;</a></h2>
+          <h2>1. Selected Projects<a class="pilcrow" href="#projects" aria-label="Link to section 1">&para;</a></h2>
           <span class="sec-count">3 projects</span>
         </div>
 
@@ -127,7 +102,7 @@
         <article class="project" id="proj-echorf">
           <div class="project-head">
             <h3>
-              1.1. <a class="proj-name" href="https://github.com/gcpino/echo-rf" target="_blank" rel="noopener">echo-rf</a><span class="lang">[C++20]</span><span class="flagship">[flagship]</span><a class="pilcrow" href="#proj-echorf" aria-label="Link to section 1.1">&para;</a>
+              1.1. <a class="proj-name" href="https://github.com/gcpino/echo-rf" target="_blank" rel="noopener">echo-rf</a><span class="lang">[C++20]</span><a class="pilcrow" href="#proj-echorf" aria-label="Link to section 1.1">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/echo-rf-architecture.html">[notes]</a>
@@ -215,60 +190,11 @@ ALL TESTS PASSED (8/8)</pre>
           </div>
         </article>
 
-        <!-- 1.3 PINN -->
-        <article class="project" id="proj-pinn">
-          <div class="project-head">
-            <h3>
-              1.3. <a class="proj-name" href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">PINN</a><span class="lang">[Python]</span><a class="pilcrow" href="#proj-pinn" aria-label="Link to section 1.3">&para;</a>
-            </h3>
-            <div class="project-links">
-              <a href="docs/pinn-architecture.html">[notes]</a>
-              <a href="https://github.com/gcpino/PINN" target="_blank" rel="noopener">[code]</a>
-            </div>
-          </div>
-          <div class="project-body">
-          <p class="project-desc">
-            Physics-informed neural network solving the 1D heat equation
-            (<code>du/dt = alpha * d2u/dx2</code>) without training data, by minimizing the PDE
-            residual directly through PyTorch autograd.
-          </p>
-          <dl class="facts">
-            <dt>Model</dt>
-            <dd>3x32 Tanh MLP on (x, t) in [0, 1]^2, IC sin(pi*x), BC u = 0</dd>
-            <dt>Accuracy</dt>
-            <dd>1.6e-3 relative L2 error vs exact Fourier solution (80x80 grid)</dd>
-          </dl>
-          <details>
-            <summary>+ comparison plot vs analytical solution</summary>
-            <figure class="figure">
-              <img
-                src="assets/pinn-comparison.png"
-                alt="PINN solution of the 1D heat equation compared with the analytical solution"
-                width="2520"
-                height="720"
-                loading="lazy"
-              />
-              <figcaption>
-                Fig 1. Predicted field (left), exact Fourier solution (center), pointwise error (right).
-              </figcaption>
-            </figure>
-          </details>
-          </div>
-        </article>
-      </section>
-
-      <!-- 2. Systems & Storage -->
-      <section class="category-section" id="systems" data-category="systems">
-        <div class="sec-head">
-          <h2>2. Systems &amp; Storage<a class="pilcrow" href="#systems" aria-label="Link to section 2">&para;</a></h2>
-          <span class="sec-count">3 projects</span>
-        </div>
-
-        <!-- 2.1 spsc -->
+        <!-- 1.3 spsc -->
         <article class="project" id="proj-spsc">
           <div class="project-head">
             <h3>
-              2.1. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 2.1">&para;</a>
+              1.3. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 1.3">&para;</a>
             </h3>
             <div class="project-links">
               <a href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">[code]</a>
@@ -299,81 +225,11 @@ stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
           </div>
         </article>
 
-        <!-- 2.2 balloc -->
-        <article class="project" id="proj-balloc">
-          <div class="project-head">
-            <h3>
-              2.2. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 2.2">&para;</a>
-            </h3>
-            <div class="project-links">
-              <a href="docs/balloc-architecture.html">[notes]</a>
-              <a href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">[code]</a>
-            </div>
-          </div>
-          <div class="project-body">
-          <p class="project-desc">
-            Single-header C library implementing three pre-allocated memory strategies
-            over a 64-byte aligned slab: a bump arena, an O(1) fixed-size pool, and a first-fit
-            coalescing heap.
-          </p>
-          <dl class="facts">
-            <dt>Benchmark</dt>
-            <dd>Pool 3.46 ns/op vs 9.86 ns/op glibc; 16 B heap 7.22 ns/op vs 12.43 ns/op</dd>
-            <dt>Tests</dt>
-            <dd>38/38 passing (alignment, exhaustion, coalescing, double-free, NULL)</dd>
-          </dl>
-          <details>
-            <summary>+ benchmark &amp; test output</summary>
-            <pre>$ make bench
-small alloc/free (16 B, 200k iters):   balloc 7.22 ns/op   | glibc 12.43 ns/op
-mixed sizes (8-256 B, random free):    balloc 34.09 ns/op  | glibc 55.94 ns/op
-fixed-size pool (64 B x 1024):         balloc 3.46 ns/op   | glibc  9.86 ns/op
-
-$ make test
-[arena] 11/11  |  [pool] 10/10  |  [heap] 17/17  ->  All tests PASSED</pre>
-          </details>
-          </div>
-        </article>
-
-        <!-- 2.3 vault -->
-        <article class="project" id="proj-vault">
-          <div class="project-head">
-            <h3>
-              2.3. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 2.3">&para;</a>
-            </h3>
-            <div class="project-links">
-              <a href="docs/vault-architecture.html">[notes]</a>
-              <a href="https://github.com/gcpino/vault" target="_blank" rel="noopener">[code]</a>
-            </div>
-          </div>
-          <div class="project-body">
-          <p class="project-desc">
-            Persistent key-value store with an FNV-1a hash table, POSIX read-write locks,
-            append-only write-ahead log for crash recovery, snapshots, and a non-blocking Linux
-            <code>epoll</code> TCP server.
-          </p>
-          <dl class="facts">
-            <dt>Storage</dt>
-            <dd>1024-bucket chained hash table, WAL startup replay, snapshots</dd>
-            <dt>Protocol</dt>
-            <dd>Edge-triggered epoll TCP server + CLI (SET, GET, DEL, EXISTS, KEYS)</dd>
-          </dl>
-          <details>
-            <summary>+ integration test output</summary>
-            <pre>$ make test
-[vault] listening on port 9999
-PASS: SET
-PASS: GET
-PASS: EXISTS
-PASS: DEL</pre>
-          </details>
-          </div>
-        </article>
       </section>
 
       <section id="about">
         <div class="sec-head">
-          <h2>3. About<a class="pilcrow" href="#about" aria-label="Link to section 3">&para;</a></h2>
+          <h2>2. About<a class="pilcrow" href="#about" aria-label="Link to section 2">&para;</a></h2>
         </div>
         <div class="sec-body prose">
           <p>
@@ -396,7 +252,7 @@ PASS: DEL</pre>
 
       <section id="contact">
         <div class="sec-head">
-          <h2>4. Contact<a class="pilcrow" href="#contact" aria-label="Link to section 4">&para;</a></h2>
+          <h2>3. Contact<a class="pilcrow" href="#contact" aria-label="Link to section 3">&para;</a></h2>
         </div>
         <div class="sec-body">
           <dl class="facts">
@@ -415,38 +271,5 @@ PASS: DEL</pre>
         <span>gcpino.github.io</span>
       </footer>
     </main>
-
-    <script>
-      const buttons = document.querySelectorAll(".filter-btn");
-      const sections = document.querySelectorAll(".category-section");
-      const tocLinks = document.querySelectorAll(".rfc-toc a");
-
-      function applyFilter(filter) {
-        buttons.forEach((b) => {
-          const active = b.dataset.filter === filter;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        sections.forEach((sec) => {
-          sec.hidden = filter !== "all" && sec.dataset.category !== filter;
-        });
-      }
-
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
-      });
-
-      tocLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-          const targetId = link.getAttribute("href");
-          if (!targetId || !targetId.startsWith("#")) return;
-          const target = document.querySelector(targetId);
-          const parentSec = target && target.closest(".category-section");
-          if (parentSec && parentSec.hidden) {
-            applyFilter("all");
-          }
-        });
-      });
-    </script>
   </body>
 </html>

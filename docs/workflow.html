@@ -38,9 +38,9 @@
         <div class="sec-head">
           <h2>1. Development Loop<a class="pilcrow" href="#loop" aria-label="Link to section 1">&para;</a></h2>
         </div>
-        <pre>1. Specification   -&gt; Threat model, memory budget, physics/RFC equations, API boundaries
-2. Invariants      -&gt; Zero-alloc, constant-time, alignment, bounds, determinism
-3. Oracles         -&gt; Analytical formulas, NIST/RFC KATs, reference interop, sanitizers
+        <pre>1. Specification   -&gt; Memory budget, physical/numerical equations, API boundaries
+2. Invariants      -&gt; Zero-alloc hot paths, alignment, bounds, determinism
+3. Oracles         -&gt; Analytical formulas, framework parity checks, stress tests, sanitizers
 4. Implementation  -&gt; AI coding agents generate scoped modules against the spec &amp; tests
 5. Audit &amp; Prune   -&gt; Adversarial review (edge cases, overflows, bloat) -&gt; CI gates</pre>
       </section>
@@ -60,8 +60,8 @@
             <dd>Exact Two-Ray PEC interference (3.02e-7 rel err), Brewster null, Bragg invariance, BVH vs brute-force parity, ASan/UBSan</dd>
             <dt>c-infer</dt>
             <dd>Numerical parity (&lt; 1e-5 abs) against PyTorch forward passes and GNU ld --wrap zero-malloc enforcement</dd>
-            <dt>spsc / balloc</dt>
-            <dd>Multi-threaded 2M-item FIFO + checksum stress tests, alignment/coalescing/overflow gates, strict -Wall -Wextra -Werror builds</dd>
+            <dt>spsc</dt>
+            <dd>Multi-threaded 2M-item FIFO + checksum stress tests across pinned producer/consumer threads</dd>
           </dl>
         </div>
       </section>
@@ -72,7 +72,7 @@
         </div>
         <div class="sec-body">
           <ul class="rfc-list">
-            <li><strong>Engineer (me):</strong> problem framing, data layouts (e.g. 32 B SAH BVH, Sans-IO state machines, arena lifecycles), trade-offs, security boundaries, oracle selection, and final audit.</li>
+            <li><strong>Engineer (me):</strong> problem framing, data layouts (e.g. 32 B SAH BVH, arena lifecycles, cache-line padding), trade-offs, memory/failure boundaries, oracle selection, and final audit.</li>
             <li><strong>AI agents:</strong> fast drafting of C/C++/Rust/Python modules, test harnesses, edge-case fuzzing/audits, and mechanical refactors bounded by the spec.</li>
           </ul>
         </div>
