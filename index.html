@@ -66,7 +66,6 @@
           <div class="filters" role="tablist" aria-label="Filter categories">
             <button type="button" role="tab" class="filter-btn active" data-filter="all" aria-selected="true">[all]</button>
             <button type="button" role="tab" class="filter-btn" data-filter="physics-ml" aria-selected="false">[physics &amp; ml]</button>
-            <button type="button" role="tab" class="filter-btn" data-filter="crypto-net" aria-selected="false">[crypto &amp; net]</button>
             <button type="button" role="tab" class="filter-btn" data-filter="systems" aria-selected="false">[systems]</button>
           </div>
         </div>
@@ -92,42 +91,27 @@
             </ul>
           </li>
           <li>
-            <a class="toc-section" href="#crypto-net">2. Cryptography &amp; Networking</a>
+            <a class="toc-section" href="#systems">2. Systems &amp; Storage</a>
             <ul class="rfc-toc-sub">
               <li class="toc-row">
-                <a href="#proj-xwing">2.1. c-xwing <span class="toc-star" title="Flagship project">*</span></a>
-                <span class="toc-desc">Hybrid post-quantum KEM (ML-KEM-768 + X25519)</span>
-                <span class="toc-lang">[C11]</span>
-              </li>
-              <li class="toc-row">
-                <a href="#proj-cesp">2.2. c-esp <span class="toc-star" title="Flagship project">*</span></a>
-                <span class="toc-desc">Zero-alloc IPsec ESP data-plane &amp; IKEv2 engine</span>
-                <span class="toc-lang">[C11]</span>
-              </li>
-            </ul>
-          </li>
-          <li>
-            <a class="toc-section" href="#systems">3. Systems &amp; Storage</a>
-            <ul class="rfc-toc-sub">
-              <li class="toc-row">
-                <a href="#proj-spsc">3.1. spsc</a>
+                <a href="#proj-spsc">2.1. spsc</a>
                 <span class="toc-desc">Lock-free SPSC ring buffer (498 Mops/s)</span>
                 <span class="toc-lang">[Rust]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-balloc">3.2. balloc</a>
+                <a href="#proj-balloc">2.2. balloc</a>
                 <span class="toc-desc">Bounded pre-allocated C allocators</span>
                 <span class="toc-lang">[C]</span>
               </li>
               <li class="toc-row">
-                <a href="#proj-vault">3.3. vault</a>
+                <a href="#proj-vault">2.3. vault</a>
                 <span class="toc-desc">Persistent key-value store + epoll server</span>
                 <span class="toc-lang">[C11]</span>
               </li>
             </ul>
           </li>
-          <li class="toc-meta-start"><a class="toc-section" href="#about">4. About</a></li>
-          <li><a class="toc-section" href="#contact">5. Contact</a></li>
+          <li class="toc-meta-start"><a class="toc-section" href="#about">3. About</a></li>
+          <li><a class="toc-section" href="#contact">4. Contact</a></li>
         </ul>
         <div class="toc-legend">* flagship projects</div>
       </nav>
@@ -273,125 +257,18 @@ ALL TESTS PASSED (8/8)</pre>
         </article>
       </section>
 
-      <!-- 2. Cryptography & Networking -->
-      <section class="category-section" id="crypto-net" data-category="crypto-net">
-        <div class="sec-head">
-          <h2>2. Cryptography &amp; Networking<a class="pilcrow" href="#crypto-net" aria-label="Link to section 2">&para;</a></h2>
-          <span class="sec-count">2 projects</span>
-        </div>
-
-        <!-- 2.1 c-xwing -->
-        <article class="project" id="proj-xwing">
-          <div class="project-head">
-            <h3>
-              2.1. <a class="proj-name" href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">c-xwing</a><span class="lang">[C11]</span><span class="flagship">[flagship]</span><a class="pilcrow" href="#proj-xwing" aria-label="Link to section 2.1">&para;</a>
-            </h3>
-            <div class="project-links">
-              <a href="docs/xwing-architecture.html">[notes]</a>
-              <a href="https://github.com/gcpino/c-xwing" target="_blank" rel="noopener">[code]</a>
-            </div>
-          </div>
-          <div class="project-body">
-          <p class="project-desc">
-            Freestanding, zero-allocation implementation of the X-Wing hybrid post-quantum KEM
-            (<code>ML-KEM-768 + X25519</code>), standalone NIST FIPS 203 ML-KEM-768, RFC 7748
-            X25519, and FIPS 202 SHA-3/SHAKE behind a crypto-agile vtable.
-          </p>
-          <dl class="facts">
-            <dt>Arithmetic</dt>
-            <dd>Division-free 40-bit Barrett mod 3329 + 5-limb radix-2^51 Curve25519, zero malloc/free</dd>
-            <dt>Benchmark</dt>
-            <dd>ML-KEM Encaps 55.1 us (133k cyc); X-Wing Encaps 126.0 us, Decaps 109.4 us (x86_64 -O3)</dd>
-            <dt>Verified</dt>
-            <dd>NIST ACVP FIPS 203, RFC 7748, IETF X-Wing KATs, dudect (|t| = 0.25), Cortex-M4 build</dd>
-          </dl>
-          <details>
-            <summary>+ benchmark &amp; verification output</summary>
-            <pre>$ make all test ct-check bench
-[PASS] test_fips202: NIST SHA3-256, SHAKE256, and streaming XOF verified
-[PASS] test_x25519:  RFC 7748 Sec 5.2 &amp; 1,000-iter Monte Carlo verified
-[PASS] test_mlkem:   NIST ACVP FIPS 203 KeyGen, Encaps, Decaps, Implicit-Reject &amp; KeyCheck
-[PASS] test_xwing:   IETF CFRG X-Wing (3/3 KATs) + hybrid tamper independence
-[PASS] test_vtable:  Crypto-agile dispatch verified across X-Wing, ML-KEM-768, X25519
-[DUDECT] X-Wing Decaps (valid vs reject) : |t| = 0.25 (threshold &lt;= 4.5, N = 40000)
-[DUDECT] X25519 Montgomery ladder        : |t| = 0.95 (threshold &lt;= 4.5, N = 40000)
-
-Scheme / Operation          |  pk (B) |  ct (B) |  sk (B) |  Cycles  |  us/op
-----------------------------+---------+---------+---------+----------+------
-X25519         KeyGen       |      32 |      32 |      32 |    84628 |  34.9
-ML-KEM-768     KeyGen       |    1184 |    1088 |    2400 |   114977 |  47.9
-ML-KEM-768     Encaps       |    1184 |    1088 |    2400 |   132866 |  55.1
-ML-KEM-768     Decaps       |    1184 |    1088 |    2400 |   171625 |  73.3
-X-Wing         Encaps       |    1216 |    1120 |      32 |   305008 | 126.0
-X-Wing (esk)   Decaps       |    1216 |    1120 |    2464 |   258186 | 109.4</pre>
-          </details>
-          </div>
-        </article>
-
-        <!-- 2.2 c-esp -->
-        <article class="project" id="proj-cesp">
-          <div class="project-head">
-            <h3>
-              2.2. <a class="proj-name" href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">c-esp</a><span class="lang">[C11]</span><span class="flagship">[flagship]</span><a class="pilcrow" href="#proj-cesp" aria-label="Link to section 2.2">&para;</a>
-            </h3>
-            <div class="project-links">
-              <a href="docs/cesp-architecture.html">[notes]</a>
-              <a href="https://github.com/gcpino/c-esp" target="_blank" rel="noopener">[code]</a>
-            </div>
-          </div>
-          <div class="project-body">
-          <p class="project-desc">
-            Freestanding, zero-allocation IPsec ESP data-plane and optional RFC 7296 IKEv2 control
-            plane (<code>libcesp_ike.a</code>) integrating <code>c-xwing</code> hybrid post-quantum
-            key exchange. Handles in-place encryption, 5-tuple SPD policy matching &amp; TS
-            narrowing, 1024-bit anti-replay with 64-bit ESN, DPD, and make-before-break key
-            rollover with zero OS or heap dependencies.
-          </p>
-          <dl class="facts">
-            <dt>Crypto</dt>
-            <dd>Constant-time ChaCha20-Poly1305 (6.81 cpb), table-free AES-256-GCM, X-Wing / ML-KEM-768 / X25519 IKEv2</dd>
-            <dt>Footprint</dt>
-            <dd>1,944 B ESP + 516 B SPD (libcesp.a); separate zero-alloc IKEv2 control plane (libcesp_ike.a)</dd>
-            <dt>Verified</dt>
-            <dd>Live Linux TUN/netns tunnel (587 Mbps iperf3, 298 live X-Wing rekeys, 0% loss), strongSwan 6.0.4 interop, TShark decrypt, dudect, ctgrind, libFuzzer</dd>
-          </dl>
-          <details>
-            <summary>+ benchmark &amp; verification output</summary>
-            <pre>$ make all test symbol-check ct-check benchmark
-[PASS] test_rfc_vectors: RFC 8439, RFC 7634 App A, NIST AES-256-GCM
-[PASS] test_replay_esn:  RFC 6479 1024-bit window &amp; 64-bit ESN wrap
-[PASS] test_rekey_fsm:   SA lifetimes, rollover, and key wipe
-[PASS] test_spd:         RFC 4301 5-tuple selector engine
-[PASS] test_ikev2:       X-Wing/ML-KEM-768/X25519 IKEv2, DPD, N(REKEY_SA), TS narrowing + SPD
-[PASS] Zero heap/OS symbols in build/libcesp.a and build/libcesp_ike.a
-[PASS] strongSwan 6.0.4 live interop: IKE_SA_INIT/AUTH, DPD, CREATE_CHILD_SA + N(REKEY_SA)
-[PASS] Linux TUN + ip netns: 587 Mbits/sec iperf3 (210 MB / 3s), 298 live X-Wing PFS rekeys, 0.115 ms RTT
-[DUDECT] |t| &lt;= 1.95 (threshold &lt;= 4.5)  |  [CTGRIND] 0 secret branches
-[BENCH]  1400 B MTU: 6.81 cpb (ChaCha20-Poly1305)
-
-Reorder Jitter | 64-bit Win | 256-bit Win | c-esp 1024-bit
----------------+------------+-------------+---------------
-sigma =   0.0  |    0.00%   |    0.00%    |     0.00%
-sigma =  32.0  |   13.64%   |    0.00%    |     0.00%
-sigma = 128.0  |   68.52%   |   14.80%    |     0.04%
-sigma = 384.0  |   88.64%   |   58.94%    |     6.45%</pre>
-          </details>
-          </div>
-        </article>
-      </section>
-
-      <!-- 3. Systems & Storage -->
+      <!-- 2. Systems & Storage -->
       <section class="category-section" id="systems" data-category="systems">
         <div class="sec-head">
-          <h2>3. Systems &amp; Storage<a class="pilcrow" href="#systems" aria-label="Link to section 3">&para;</a></h2>
+          <h2>2. Systems &amp; Storage<a class="pilcrow" href="#systems" aria-label="Link to section 2">&para;</a></h2>
           <span class="sec-count">3 projects</span>
         </div>
 
-        <!-- 3.1 spsc -->
+        <!-- 2.1 spsc -->
         <article class="project" id="proj-spsc">
           <div class="project-head">
             <h3>
-              3.1. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 3.1">&para;</a>
+              2.1. <a class="proj-name" href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">spsc</a><span class="lang">[Rust]</span><a class="pilcrow" href="#proj-spsc" aria-label="Link to section 2.1">&para;</a>
             </h3>
             <div class="project-links">
               <a href="https://github.com/gcpino/spsc" target="_blank" rel="noopener">[code]</a>
@@ -422,11 +299,11 @@ stress test: 2,000,000 items across 2 threads (FIFO + checksum)... ok</pre>
           </div>
         </article>
 
-        <!-- 3.2 balloc -->
+        <!-- 2.2 balloc -->
         <article class="project" id="proj-balloc">
           <div class="project-head">
             <h3>
-              3.2. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 3.2">&para;</a>
+              2.2. <a class="proj-name" href="https://github.com/gcpino/balloc" target="_blank" rel="noopener">balloc</a><span class="lang">[C]</span><a class="pilcrow" href="#proj-balloc" aria-label="Link to section 2.2">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/balloc-architecture.html">[notes]</a>
@@ -458,11 +335,11 @@ $ make test
           </div>
         </article>
 
-        <!-- 3.3 vault -->
+        <!-- 2.3 vault -->
         <article class="project" id="proj-vault">
           <div class="project-head">
             <h3>
-              3.3. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 3.3">&para;</a>
+              2.3. <a class="proj-name" href="https://github.com/gcpino/vault" target="_blank" rel="noopener">vault</a><span class="lang">[C11]</span><a class="pilcrow" href="#proj-vault" aria-label="Link to section 2.3">&para;</a>
             </h3>
             <div class="project-links">
               <a href="docs/vault-architecture.html">[notes]</a>
@@ -496,7 +373,7 @@ PASS: DEL</pre>
 
       <section id="about">
         <div class="sec-head">
-          <h2>4. About<a class="pilcrow" href="#about" aria-label="Link to section 4">&para;</a></h2>
+          <h2>3. About<a class="pilcrow" href="#about" aria-label="Link to section 3">&para;</a></h2>
         </div>
         <div class="sec-body prose">
           <p>
@@ -510,8 +387,8 @@ PASS: DEL</pre>
           </p>
           <p>
             I work with AI coding agents for implementation while owning the system architecture,
-            specifications, physical and cryptographic invariants, and verification gates
-            (analytical benchmarks, NIST/RFC test vectors, sanitizers, and live interop) — see
+            specifications, physical and numerical invariants, and verification gates
+            (analytical benchmarks, parity tests, and sanitizers) — see
             <a href="docs/workflow.html">[engineering workflow note]</a>.
           </p>
         </div>
@@ -519,7 +396,7 @@ PASS: DEL</pre>
 
       <section id="contact">
         <div class="sec-head">
-          <h2>5. Contact<a class="pilcrow" href="#contact" aria-label="Link to section 5">&para;</a></h2>
+          <h2>4. Contact<a class="pilcrow" href="#contact" aria-label="Link to section 4">&para;</a></h2>
         </div>
         <div class="sec-body">
           <dl class="facts">
